@@ -1,0 +1,60 @@
+{
+  "entity": "vendor",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Vendor name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Company",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Trade",
+      "type": "dropdown",
+      "options": [
+        "Civil",
+        "Electrical",
+        "Plumbing",
+        "Carpentry",
+        "Flooring",
+        "Painting",
+        "HVAC",
+        "Furniture",
+        "Lighting",
+        "Landscape",
+        "Other"
+      ]
+    },
+    {
+      "label": "Phone",
+      "type": "phone"
+    },
+    {
+      "label": "Email",
+      "type": "email"
+    },
+    {
+      "label": "City",
+      "validation": {
+        "maxLength": 100
+      }
+    }
+  ],
+  "listColumns": [
+    "name",
+    "company",
+    "trade",
+    "phone",
+    "city"
+  ]
+}

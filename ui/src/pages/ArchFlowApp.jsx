@@ -1,0 +1,89 @@
+// ArchFlow — the 7 Dec HTML application, unchanged, running inside this xeplr app.
+//
+// The HTML (ui/public/archflow/app.html) opens exactly as before; every page
+// and button works the way it did. What xeplr gives it:
+//   • the sign-in — the person signed in to xeplr is the person in ArchFlow;
+//   • the menu — xeplr's side rail opens the HTML's pages (/af/<page>);
+//   • the storage — the app saves through /api/archflow/state into the
+//     archflow_state table (api/migrations/0003), not into the browser.
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useParams } from 'react-router-dom'
+import { authFetch } from '@xeplr/ui-account'
+
+// The HTML's own menu, in its own order: rail path → the HTML's page.
+export const ARCHFLOW_PAGES = ['workspace', 'projects', 'templates', 'proposals', 'libraries', 'tpl', 'library', 'profile']
+// (2026-12-10) The rail no longer follows the HTML's own moves: opening a client's
+// project from Clients must stay under Clients, as in the HTML. Earlier version:
+// const OWNER = { client: 'workspace', clients: 'workspace', project: 'projects', folio: 'templates', portfolio: 'templates' }
+// const pageOfHash = (hash) => { const seg = String(hash || '').replace(/^#\/?/, '').split('/')[0]; return ARCHFLOW_PAGES.includes(seg) ? seg : (OWNER[seg] || null) }
+
+// Saves go one at a time, newest last: a save of ~1 s could otherwise finish AFTER a newer one and
+// put older data back. Kept outside the page, so leaving ArchFlow and coming back waits for them
+// before reading (2026-12-10).
+let saving = null      // the save on its way to the server
+let nextText = null    // the newest data waiting behind it (older waiting data is simply replaced)
+function queueSave(text) {
+  nextText = text
+  if (!saving) saving = sendNext()
+  return saving
+}
+async function sendNext() {
+  while (nextText !== null) {
+    const text = nextText
+    nextText = null
+    try {
+      await authFetch('/api/archflow/state', { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: text })
+    } catch (e) {
+      console.error('[archflow] could not save', e)
+    }
+  }
+  saving = null
+}
+async function loadAfterSaves() {
+  while (saving) await saving
+  return authFetch('/api/archflow/state')
+}
+
+export default function ArchFlowApp() {
+  const { page = 'workspace' } = useParams()
+  const location = useLocation()
+  const frame = useRef(null)
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState(null)
+
+  // What the HTML calls instead of the browser's storage (same origin, so it reaches window.parent).
+  useEffect(() => {
+    let alive = true
+    authFetch('/whoami').then((w) => {
+      if (!alive) return
+      const email = String((w && w.user && w.user.email) || '').toLowerCase()
+      const local = email.split('@')[0]
+      window.__archflowApi = {
+        me: { email, name: local ? local.charAt(0).toUpperCase() + local.slice(1) : '' },
+        // load: () => authFetch('/api/archflow/state'),
+        // save: (text) => authFetch('/api/archflow/state', { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: text })
+        //   .catch((e) => console.error('[archflow] could not save', e))
+        load: loadAfterSaves,
+        save: queueSave
+      }
+      setReady(true)
+    }, (e) => alive && setError(e.message))
+    return () => { alive = false }
+  }, [])
+
+  // A click on the rail (even on the item already open) shows that menu page in the HTML.
+  // Anything the HTML opens by itself — a client's project, a portfolio — stays where it is.
+  useEffect(() => {
+    const win = frame.current && frame.current.contentWindow
+    if (!win || !win.location || !win.location.href.includes('/archflow/app.html')) return
+    if (win.location.hash !== '#/' + page) win.location.hash = '#/' + page
+  }, [location.key])
+
+  if (error) return <div className="app-error">Could not open ArchFlow — {error}</div>
+  if (!ready) return null
+  return (
+    <div className="archflow-frame">
+      <iframe ref={frame} title="ArchFlow" src={'/archflow/app.html#/' + page} />
+    </div>
+  )
+}

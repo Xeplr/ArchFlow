@@ -1,0 +1,107 @@
+{
+  "entity": "project",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Project name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Client",
+      "type": "dropdown",
+      "table": "clients",
+      "required": true
+    },
+    {
+      "label": "Project type",
+      "type": "dropdown",
+      "options": [
+        "Residential",
+        "Commercial",
+        "Interior",
+        "Hospitality",
+        "Restaurant",
+        "Cultural",
+        "Landscape",
+        "Institutional",
+        "Other"
+      ]
+    },
+    {
+      "label": "Stage",
+      "type": "dropdown",
+      "options": [
+        "Enquiry",
+        "Design",
+        "Approvals",
+        "Construction",
+        "Handover"
+      ]
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Enquiry",
+        "Active",
+        "On hold",
+        "Completed",
+        "Not proceeding"
+      ],
+      "required": true
+    },
+    {
+      "label": "Location",
+      "validation": {
+        "maxLength": 200
+      }
+    },
+    {
+      "label": "Budget",
+      "type": "amount"
+    },
+    {
+      "label": "Professional fee",
+      "type": "amount"
+    },
+    {
+      "label": "Start date",
+      "type": "date"
+    },
+    {
+      "label": "Target end date",
+      "type": "date"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Reason not proceeding",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "label": "Closed on",
+      "type": "date"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "clientId",
+    "projectType",
+    "stage",
+    "status"
+  ]
+}

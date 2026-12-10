@@ -1,0 +1,48 @@
+{
+  "entity": "feedback",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "From",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Rating",
+      "type": "dropdown",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "label": "Comment",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Date",
+      "type": "date"
+    }
+  ],
+  "listColumns": [
+    "projectId",
+    "from",
+    "rating",
+    "date"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "entity": "rfq",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "What is needed",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Phase",
+      "type": "dropdown",
+      "table": "phases"
+    },
+    {
+      "label": "Library item",
+      "type": "dropdown",
+      "table": "library_items"
+    },
+    {
+      "label": "Trade",
+      "type": "dropdown",
+      "options": [
+        "Civil",
+        "Electrical",
+        "Plumbing",
+        "Carpentry",
+        "Flooring",
+        "Painting",
+        "HVAC",
+        "Furniture",
+        "Lighting",
+        "Landscape",
+        "Other"
+      ]
+    },
+    {
+      "label": "Quantity",
+      "type": "number",
+      "validation": {
+        "min": 0
+      }
+    },
+    {
+      "label": "Unit",
+      "validation": {
+        "maxLength": 30
+      }
+    },
+    {
+      "label": "Needed by",
+      "type": "date"
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Open",
+        "Quotes received",
+        "Awarded",
+        "Closed"
+      ],
+      "required": true
+    },
+    {
+      "label": "Description",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "trade",
+    "neededBy",
+    "status"
+  ]
+}

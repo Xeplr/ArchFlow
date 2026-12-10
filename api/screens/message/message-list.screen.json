@@ -1,0 +1,54 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "message_list",
+  "name": "Messages",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Messages",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "message_edit",
+        "columns": [
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "phaseId",
+            "label": "Phase"
+          },
+          {
+            "field": "from",
+            "label": "From"
+          },
+          {
+            "field": "via",
+            "label": "Via"
+          },
+          {
+            "field": "message",
+            "label": "Message"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "messages"
+}

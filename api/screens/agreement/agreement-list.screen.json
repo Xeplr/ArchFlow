@@ -1,0 +1,54 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "agreement_list",
+  "name": "Agreements",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Agreements",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "agreement_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Agreement name"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "status",
+            "label": "Status"
+          },
+          {
+            "field": "sentOn",
+            "label": "Sent on"
+          },
+          {
+            "field": "signedOn",
+            "label": "Signed on"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "agreements"
+}

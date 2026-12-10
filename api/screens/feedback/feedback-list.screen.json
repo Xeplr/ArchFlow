@@ -1,0 +1,50 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "feedback_list",
+  "name": "Feedbacks",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Feedbacks",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "feedback_edit",
+        "columns": [
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "from",
+            "label": "From"
+          },
+          {
+            "field": "rating",
+            "label": "Rating"
+          },
+          {
+            "field": "date",
+            "label": "Date"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "feedbacks"
+}

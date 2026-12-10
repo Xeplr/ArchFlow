@@ -1,0 +1,347 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "proposal_edit",
+  "name": "Add / edit proposal",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit proposal",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Proposal title",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "clientId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Client",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "clients"
+        },
+        "required": true,
+        "name": "clientId"
+      }
+    },
+    {
+      "id": "projectId",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Project",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "projects"
+        },
+        "required": false,
+        "name": "projectId"
+      }
+    },
+    {
+      "id": "status",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Status",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "draft",
+              "name": "Draft"
+            },
+            {
+              "id": "sent",
+              "name": "Sent"
+            },
+            {
+              "id": "approved",
+              "name": "Approved"
+            },
+            {
+              "id": "changes_asked",
+              "name": "Changes asked"
+            },
+            {
+              "id": "rejected",
+              "name": "Rejected"
+            }
+          ]
+        },
+        "required": true,
+        "name": "status"
+      }
+    },
+    {
+      "id": "version",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Version",
+        "validation": {
+          "maxLength": 20
+        },
+        "name": "version"
+      }
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "Site",
+        "validation": {
+          "maxLength": 200
+        },
+        "name": "site"
+      }
+    },
+    {
+      "id": "buildingType",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 8,
+      "props": {
+        "label": "Building type",
+        "validation": {
+          "maxLength": 100
+        },
+        "name": "buildingType"
+      }
+    },
+    {
+      "id": "natureOfWork",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 9,
+      "props": {
+        "label": "Nature of work",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "new_construction",
+              "name": "New construction"
+            },
+            {
+              "id": "renovation",
+              "name": "Renovation"
+            },
+            {
+              "id": "interior",
+              "name": "Interior"
+            },
+            {
+              "id": "extension",
+              "name": "Extension"
+            }
+          ]
+        },
+        "name": "natureOfWork"
+      }
+    },
+    {
+      "id": "area",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.63,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 10,
+      "props": {
+        "label": "Area",
+        "validation": {
+          "maxLength": 50
+        },
+        "name": "area"
+      }
+    },
+    {
+      "id": "floors",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.75,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 11,
+      "props": {
+        "label": "Floors",
+        "validation": {
+          "maxLength": 50
+        },
+        "name": "floors"
+      }
+    },
+    {
+      "id": "budget",
+      "type": "number",
+      "x": 0.5125,
+      "y": 0.75,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 12,
+      "props": {
+        "label": "Budget",
+        "placeholder": "0.00",
+        "validation": {
+          "min": 0
+        },
+        "preset": "amount",
+        "name": "budget"
+      }
+    },
+    {
+      "id": "timeline",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.87,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 13,
+      "props": {
+        "label": "Timeline",
+        "validation": {
+          "maxLength": 50
+        },
+        "name": "timeline"
+      }
+    },
+    {
+      "id": "professionalFee",
+      "type": "number",
+      "x": 0.5125,
+      "y": 0.87,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 14,
+      "props": {
+        "label": "Professional fee",
+        "placeholder": "0.00",
+        "validation": {
+          "min": 0
+        },
+        "preset": "amount",
+        "name": "professionalFee"
+      }
+    },
+    {
+      "id": "inclusions",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.99,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 15,
+      "props": {
+        "label": "Inclusions",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "inclusions"
+      }
+    },
+    {
+      "id": "exclusions",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 1.21,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 16,
+      "props": {
+        "label": "Exclusions",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "exclusions"
+      }
+    },
+    {
+      "id": "sentOn",
+      "type": "date",
+      "x": 0.04,
+      "y": 1.43,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 17,
+      "props": {
+        "label": "Sent on",
+        "name": "sentOn"
+      }
+    },
+    {
+      "id": "proposalFile",
+      "type": "file",
+      "x": 0.04,
+      "y": 1.55,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 18,
+      "props": {
+        "label": "Proposal file",
+        "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+        "maxSize": 25,
+        "name": "proposalFile"
+      }
+    }
+  ],
+  "source": "proposals"
+}

@@ -1,0 +1,204 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "message_edit",
+  "name": "Add / edit message",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit message",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "projectId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Project",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "projects"
+        },
+        "required": true,
+        "name": "projectId"
+      }
+    },
+    {
+      "id": "phaseId",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.15,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Phase",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "phases"
+        },
+        "name": "phaseId"
+      }
+    },
+    {
+      "id": "taskId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Task",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "work_tasks"
+        },
+        "name": "taskId"
+      }
+    },
+    {
+      "id": "from",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "From",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "me",
+              "name": "Me"
+            },
+            {
+              "id": "client",
+              "name": "Client"
+            },
+            {
+              "id": "team",
+              "name": "Team"
+            },
+            {
+              "id": "vendor",
+              "name": "Vendor"
+            }
+          ]
+        },
+        "required": true,
+        "name": "from"
+      }
+    },
+    {
+      "id": "via",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Via",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "message",
+              "name": "Message"
+            },
+            {
+              "id": "call",
+              "name": "Call"
+            },
+            {
+              "id": "email",
+              "name": "Email"
+            },
+            {
+              "id": "whatsapp",
+              "name": "WhatsApp"
+            },
+            {
+              "id": "meeting",
+              "name": "Meeting"
+            },
+            {
+              "id": "site_visit",
+              "name": "Site visit"
+            }
+          ]
+        },
+        "name": "via"
+      }
+    },
+    {
+      "id": "message",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 7,
+      "props": {
+        "label": "Message",
+        "required": true,
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "message"
+      }
+    },
+    {
+      "id": "dateAndTime",
+      "type": "datetime",
+      "x": 0.04,
+      "y": 0.73,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 8,
+      "props": {
+        "label": "Date and time",
+        "name": "dateAndTime"
+      }
+    },
+    {
+      "id": "attachment",
+      "type": "file",
+      "x": 0.04,
+      "y": 0.85,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 9,
+      "props": {
+        "label": "Attachment",
+        "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+        "maxSize": 25,
+        "name": "attachment"
+      }
+    }
+  ],
+  "source": "messages"
+}

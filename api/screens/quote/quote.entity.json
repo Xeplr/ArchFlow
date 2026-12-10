@@ -1,0 +1,67 @@
+{
+  "entity": "quote",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Quote reference",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "RFQ",
+      "type": "dropdown",
+      "table": "rfqs",
+      "required": true
+    },
+    {
+      "label": "Vendor",
+      "type": "dropdown",
+      "table": "vendors",
+      "required": true
+    },
+    {
+      "label": "Amount",
+      "type": "amount",
+      "required": true
+    },
+    {
+      "label": "Received on",
+      "type": "date"
+    },
+    {
+      "label": "Valid until",
+      "type": "date"
+    },
+    {
+      "label": "Selected",
+      "type": "yesNo"
+    },
+    {
+      "label": "Quote file",
+      "type": "file",
+      "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+      "maxSize": 25,
+      "width": "full"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "rfqId",
+    "vendorId",
+    "amount",
+    "selected"
+  ]
+}

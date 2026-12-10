@@ -1,0 +1,679 @@
+{
+  "generic": [
+    "users[].profile.beforeDemo3",
+    "users[].profile.portfolios[].data",
+    "users[].profile.clients[].req.data.byFloor",
+    "users[].profile.clients[].reqv[].data.byFloor"
+  ],
+  "maps": [
+    "users[].profile.works[].rfqs[].quotes",
+    "users[].profile.works[].tsnap",
+    "users[].profile.works[].subData",
+    "users[].profile.clients[].req.data.rooms",
+    "users[].profile.clients[].reqv[].data.rooms"
+  ],
+  "tables": {
+    "af_awards": {
+      "columns": {
+        "n": "text",
+        "y": "text"
+      }
+    },
+    "af_clients": {
+      "columns": {
+        "id": "num",
+        "name": "text",
+        "email": "text",
+        "code": "text",
+        "phone": "text",
+        "loc": "text",
+        "created": "text",
+        "req__v": "num",
+        "req__data__nature": "text",
+        "req__data__loc": "text",
+        "req__data__budget": "text",
+        "req__data__time": "text",
+        "req__data__build": "text",
+        "req__data__area": "text",
+        "req__data__unit": "text",
+        "req__data__floors": "text",
+        "req__data__basement": "bool",
+        "req__by": "text",
+        "req__at": "text",
+        "contact": "text",
+        "type": "text",
+        "notes": "text"
+      }
+    },
+    "af_clients_chat": {
+      "columns": {
+        "from": "text",
+        "text": "text",
+        "at": "text",
+        "via": "text"
+      }
+    },
+    "af_clients_log": {
+      "columns": {
+        "kind": "text",
+        "title": "text",
+        "text": "text",
+        "at": "text",
+        "by": "text",
+        "ref": "text",
+        "qDone": "bool"
+      }
+    },
+    "af_clients_questions": {
+      "columns": {
+        "q": "text",
+        "from": "text",
+        "at": "text",
+        "status": "text",
+        "via": "text",
+        "project": "text",
+        "reply": "text"
+      }
+    },
+    "af_clients_reqv": {
+      "columns": {
+        "v": "num",
+        "data__nature": "text",
+        "data__loc": "text",
+        "data__budget": "text",
+        "data__time": "text",
+        "data__build": "text",
+        "data__area": "text",
+        "data__unit": "text",
+        "data__floors": "text",
+        "data__basement": "bool",
+        "by": "text",
+        "at": "text",
+        "data__rooms": "text",
+        "data__style": "text",
+        "data__vastu": "text",
+        "data__notes": "text"
+      }
+    },
+    "af_engagements": {
+      "columns": {
+        "id": "num",
+        "clientId": "num",
+        "project__name": "text",
+        "project__type": "text",
+        "project__loc": "text",
+        "project__note": "text",
+        "stage": "text",
+        "status": "text",
+        "created": "text"
+      }
+    },
+    "af_flows": {
+      "columns": {
+        "id": "text",
+        "name": "text"
+      }
+    },
+    "af_libs_boq": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "cat": "text",
+        "unit": "text",
+        "rate": "text",
+        "note": "text"
+      }
+    },
+    "af_libs_consultants": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "field": "text",
+        "phone": "text",
+        "email": "text",
+        "city": "text"
+      }
+    },
+    "af_libs_materials": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "cat": "text",
+        "unit": "text",
+        "rate": "text",
+        "note": "text"
+      }
+    },
+    "af_libs_products": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "cat": "text",
+        "brand": "text",
+        "model": "text",
+        "rate": "text"
+      }
+    },
+    "af_libs_vendors": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "trade": "text",
+        "phone": "text",
+        "email": "text",
+        "city": "text"
+      }
+    },
+    "af_meetings": {
+      "columns": {
+        "id": "num",
+        "clientId": "num",
+        "client": "text",
+        "date": "text",
+        "time": "text",
+        "dur": "num",
+        "where": "text",
+        "agenda": "text",
+        "at": "text"
+      }
+    },
+    "af_portfolios": {
+      "columns": {
+        "id": "num",
+        "kind": "text",
+        "template": "text",
+        "project": "num",
+        "created": "text",
+        "updated": "text",
+        "starter": "bool"
+      }
+    },
+    "af_projects": {
+      "columns": {
+        "name": "text",
+        "type": "text",
+        "year": "text",
+        "city": "text",
+        "cover": "text"
+      }
+    },
+    "af_proposals": {
+      "columns": {
+        "id": "num",
+        "title": "text",
+        "clientId": "num",
+        "fromId": "text",
+        "status": "text",
+        "created": "text",
+        "updated": "text",
+        "info__client": "text",
+        "info__site": "text",
+        "info__type": "text",
+        "info__nature": "text",
+        "info__area": "text",
+        "info__floors": "text",
+        "info__budget": "text",
+        "info__time": "text",
+        "notes": "text",
+        "terms": "text",
+        "valid": "num",
+        "disc": "num",
+        "gst": "num",
+        "info__rooms": "text"
+      }
+    },
+    "af_proposals_log": {
+      "columns": {
+        "at": "text",
+        "t": "text"
+      }
+    },
+    "af_proposals_quote": {
+      "columns": {
+        "n": "text",
+        "d": "text",
+        "qty": "num",
+        "u": "text",
+        "rate": "num",
+        "src": "text",
+        "phase": "text",
+        "pord": "num"
+      }
+    },
+    "af_proposals_termsl": {
+      "columns": {
+        "t": "text",
+        "on": "bool"
+      }
+    },
+    "af_proposals_versions": {
+      "columns": {
+        "v": "num",
+        "at": "text",
+        "total": "num",
+        "items": "num",
+        "via": "text"
+      }
+    },
+    "af_services": {
+      "columns": {
+        "n": "text",
+        "d": "text"
+      }
+    },
+    "af_studio_photos": {
+      "columns": {
+        "src": "text",
+        "name": "text"
+      }
+    },
+    "af_tpls_contract": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "body": "text"
+      }
+    },
+    "af_tpls_email": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "body": "text"
+      }
+    },
+    "af_tpls_invoice": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "body": "text"
+      }
+    },
+    "af_tpls_title": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "body": "text"
+      }
+    },
+    "af_tpls_whatsapp": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "body": "text"
+      }
+    },
+    "af_users": {
+      "columns": {
+        "name": "text",
+        "studio": "text",
+        "email": "text",
+        "phone": "text",
+        "city": "text",
+        "photo": "text",
+        "pass": "text",
+        "created": "text",
+        "profile__jasmeenDemo": "bool",
+        "profile__jasmeenDemo2": "bool",
+        "profile__nikitaDemo": "bool",
+        "profile__demo3Done": "bool",
+        "profile__anuragDemo": "bool",
+        "profile__jainPending": "bool",
+        "profile__vinayak2Done": "bool",
+        "profile__restore20261204": "bool",
+        "profile__mo20261205": "bool",
+        "profile__rohan20261207": "bool",
+        "profile__about__role": "text",
+        "profile__about__intro": "text",
+        "profile__about__degree": "text",
+        "profile__about__college": "text",
+        "profile__about__experience": "text",
+        "profile__about__registration": "text",
+        "profile__about__registeredWith": "text",
+        "profile__studio__heroTitle": "text",
+        "profile__studio__heroSub": "text",
+        "profile__studio__about": "text",
+        "profile__studio__city": "text",
+        "profile__studio__founded": "text",
+        "profile__studio__team": "text",
+        "profile__setupDone": "text",
+        "profile__oldImported": "text",
+        "profile__starterAdded": "bool",
+        "updatedAt": "text"
+      }
+    },
+    "af_works": {
+      "columns": {
+        "id": "num",
+        "clientId": "num",
+        "client": "text",
+        "parentId": "text",
+        "name": "text",
+        "type": "text",
+        "loc": "text",
+        "created": "text",
+        "status": "text",
+        "info__want": "text",
+        "info__btype": "text",
+        "info__kind": "text",
+        "info__nature": "text",
+        "info__exArea": "text",
+        "info__plotU": "text",
+        "info__size": "text",
+        "info__budget": "text",
+        "info__end": "text",
+        "info__timeline": "text",
+        "info__lead": "text",
+        "info__team": "text",
+        "info__workflow": "text",
+        "info__contract": "text",
+        "info__consultants": "text",
+        "info__subs": "text",
+        "fee": "num",
+        "escDays": "num",
+        "workFilled": "bool",
+        "teamFilled": "bool",
+        "propFilled": "bool",
+        "findFilled": "bool",
+        "subsFilled": "bool",
+        "subDataFilled": "bool",
+        "ssMoved": "bool",
+        "wholeFix": "bool",
+        "fixPre": "bool",
+        "fixPay": "bool",
+        "info__plotA": "text",
+        "info__plotW": "text",
+        "info__plotL": "text",
+        "info__dimU": "text",
+        "info__height": "text",
+        "info__road": "text",
+        "info__facing": "text",
+        "info__age": "text",
+        "info__exFloors": "text",
+        "info__struct": "text",
+        "info__renoParts": "text",
+        "info__occupied": "text",
+        "info__deliverables": "text",
+        "info__dims": "text",
+        "pre__portfolio": "text",
+        "pre__meeting": "text",
+        "pre__quest": "text",
+        "pre__agr__name": "text",
+        "pre__agr__via": "text",
+        "pre__agr__sent": "text",
+        "pre__agr__signed": "text",
+        "pre__agr__how": "text",
+        "pre__adv__amount": "num",
+        "pre__adv__on": "text",
+        "pre__adv__mode": "text",
+        "fromProposal": "text",
+        "started": "text",
+        "close__approved__by": "text",
+        "close__approved__on": "text",
+        "close__approved__how": "text",
+        "closedOn": "text",
+        "engId": "num",
+        "p70": "bool",
+        "p70clean": "bool"
+      }
+    },
+    "af_works_apprs": {
+      "columns": {
+        "id": "text",
+        "phase": "text",
+        "what": "text",
+        "to": "text",
+        "sent": "text",
+        "status": "text",
+        "on": "text",
+        "how": "text",
+        "gate": "bool"
+      }
+    },
+    "af_works_docs2": {
+      "columns": {
+        "id": "text",
+        "title": "text",
+        "no": "text",
+        "folder": "text",
+        "phase": "text",
+        "task": "text"
+      }
+    },
+    "af_works_docs2_comments": {
+      "columns": {
+        "by": "text",
+        "at": "text",
+        "r": "text",
+        "text": "text"
+      }
+    },
+    "af_works_docs2_revs": {
+      "columns": {
+        "r": "text",
+        "file__name": "text",
+        "file__path": "text",
+        "file__type": "text",
+        "file__size": "num",
+        "file__data": "text",
+        "at": "text",
+        "note": "text",
+        "status": "text",
+        "byUp": "text",
+        "prev": "text",
+        "by": "text",
+        "on": "text",
+        "issued": "text"
+      }
+    },
+    "af_works_issues": {
+      "columns": {
+        "id": "text",
+        "kind": "text",
+        "due": "text",
+        "title": "text",
+        "where": "text",
+        "loc": "text",
+        "to": "text",
+        "doc": "text",
+        "note": "text",
+        "on": "text",
+        "status": "text",
+        "answer": "text"
+      }
+    },
+    "af_works_locs": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "common": "bool"
+      }
+    },
+    "af_works_maint": {
+      "columns": {
+        "id": "text",
+        "task": "text",
+        "every": "text",
+        "next": "text"
+      }
+    },
+    "af_works_meets": {
+      "columns": {
+        "id": "text",
+        "phase": "text",
+        "title": "text",
+        "date": "text",
+        "time": "text",
+        "where": "text",
+        "with": "text",
+        "notes": "text"
+      }
+    },
+    "af_works_msgs": {
+      "columns": {
+        "id": "text",
+        "at": "text",
+        "from": "text",
+        "via": "text",
+        "phase": "text",
+        "task": "text",
+        "text": "text",
+        "place": "text",
+        "who": "text",
+        "ask": "bool",
+        "ans": "text"
+      }
+    },
+    "af_works_msgs_files": {
+      "columns": {
+        "name": "text",
+        "type": "text",
+        "size": "num",
+        "data": "text",
+        "path": "text"
+      }
+    },
+    "af_works_pays": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "pct": "num",
+        "phase": "text",
+        "status": "text",
+        "invNo": "text",
+        "invOn": "text",
+        "paidOn": "text",
+        "paidAmt": "num",
+        "mode": "text",
+        "amount": "num"
+      }
+    },
+    "af_works_phases": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "std": "bool",
+        "start": "text",
+        "end": "text",
+        "lead": "text",
+        "signedOff": "text"
+      }
+    },
+    "af_works_phases_tasks": {
+      "columns": {
+        "id": "text",
+        "act": "text",
+        "name": "text",
+        "who": "text",
+        "due": "text",
+        "done": "bool",
+        "prog": "num",
+        "notNeeded": "bool",
+        "loc": "text",
+        "sub": "text",
+        "prio": "text",
+        "doneAt": "text",
+        "doneOn": "text",
+        "src": "text",
+        "note": "text",
+        "oldName": "text"
+      }
+    },
+    "af_works_phases_tasks_subs": {
+      "columns": {
+        "id": "text",
+        "name": "text",
+        "done": "bool"
+      }
+    },
+    "af_works_rfqs": {
+      "columns": {
+        "id": "text",
+        "title": "text",
+        "qty": "text",
+        "unit": "text",
+        "specs": "text",
+        "due": "text",
+        "phase": "text",
+        "sent": "text",
+        "chosen": "text"
+      }
+    },
+    "af_works_rfqs_quotes": {
+      "columns": {
+        "amount": "num",
+        "days": "text",
+        "note": "text",
+        "at": "text"
+      }
+    },
+    "af_works_scope": {
+      "columns": {
+        "id": "text",
+        "name": "text"
+      }
+    },
+    "af_works_scope_items": {
+      "columns": {
+        "id": "text",
+        "name": "text"
+      }
+    },
+    "af_works_subdata": {
+      "columns": {}
+    },
+    "af_works_subdata_stages": {
+      "columns": {
+        "name": "text",
+        "prog": "num"
+      }
+    },
+    "af_works_subdata_ups": {
+      "columns": {
+        "at": "text",
+        "text": "text"
+      }
+    },
+    "af_works_subdata_ups_files": {
+      "columns": {
+        "name": "text",
+        "path": "text",
+        "type": "text",
+        "size": "num",
+        "data": "text"
+      }
+    },
+    "af_works_tsnap": {
+      "columns": {
+        "who": "text",
+        "done": "bool",
+        "prog": "num",
+        "place": "text",
+        "name": "text"
+      }
+    },
+    "af_works_visits": {
+      "columns": {
+        "id": "text",
+        "date": "text",
+        "by": "text",
+        "purpose": "text"
+      }
+    },
+    "af_works_visits_obs": {
+      "columns": {
+        "id": "text",
+        "text": "text",
+        "task": "text"
+      }
+    },
+    "af_works_warranty": {
+      "columns": {
+        "id": "text",
+        "item": "text",
+        "vendor": "text",
+        "until": "text",
+        "note": "text"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "entity": "message",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Phase",
+      "type": "dropdown",
+      "table": "phases"
+    },
+    {
+      "label": "Task",
+      "type": "dropdown",
+      "table": "work_tasks"
+    },
+    {
+      "label": "From",
+      "type": "dropdown",
+      "options": [
+        "Me",
+        "Client",
+        "Team",
+        "Vendor"
+      ],
+      "required": true
+    },
+    {
+      "label": "Via",
+      "type": "dropdown",
+      "options": [
+        "Message",
+        "Call",
+        "Email",
+        "WhatsApp",
+        "Meeting",
+        "Site visit"
+      ]
+    },
+    {
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Date and time",
+      "type": "datetime"
+    },
+    {
+      "label": "Attachment",
+      "type": "file",
+      "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+      "maxSize": 25,
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "projectId",
+    "phaseId",
+    "from",
+    "via",
+    "message"
+  ]
+}

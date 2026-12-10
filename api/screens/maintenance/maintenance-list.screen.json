@@ -1,0 +1,50 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "maintenance_list",
+  "name": "Maintenances",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Maintenances",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "maintenance_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Maintenance task"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "every",
+            "label": "Every"
+          },
+          {
+            "field": "nextDue",
+            "label": "Next due"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "maintenances"
+}

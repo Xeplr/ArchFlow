@@ -1,0 +1,184 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "quote_edit",
+  "name": "Add / edit quote",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit quote",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Quote reference",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "rfqId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "RFQ",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "rfqs"
+        },
+        "required": true,
+        "name": "rfqId"
+      }
+    },
+    {
+      "id": "vendorId",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Vendor",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "vendors"
+        },
+        "required": true,
+        "name": "vendorId"
+      }
+    },
+    {
+      "id": "amount",
+      "type": "number",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Amount",
+        "placeholder": "0.00",
+        "validation": {
+          "min": 0
+        },
+        "preset": "amount",
+        "required": true,
+        "name": "amount"
+      }
+    },
+    {
+      "id": "receivedOn",
+      "type": "date",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Received on",
+        "name": "receivedOn"
+      }
+    },
+    {
+      "id": "validUntil",
+      "type": "date",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "Valid until",
+        "name": "validUntil"
+      }
+    },
+    {
+      "id": "selected",
+      "type": "radio",
+      "x": 0.5125,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.065,
+      "z": 8,
+      "props": {
+        "label": "Selected",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "yes",
+              "name": "Yes"
+            },
+            {
+              "id": "no",
+              "name": "No"
+            }
+          ]
+        },
+        "layout": "horizontal",
+        "preset": "yesNo",
+        "name": "selected"
+      }
+    },
+    {
+      "id": "quoteFile",
+      "type": "file",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 9,
+      "props": {
+        "label": "Quote file",
+        "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+        "maxSize": 25,
+        "name": "quoteFile"
+      }
+    },
+    {
+      "id": "note",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.77,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 10,
+      "props": {
+        "label": "Note",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "note"
+      }
+    }
+  ],
+  "source": "quotes"
+}

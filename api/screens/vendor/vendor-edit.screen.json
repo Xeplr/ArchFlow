@@ -1,0 +1,179 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "vendor_edit",
+  "name": "Add / edit vendor",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit vendor",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Vendor name",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "company",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Company",
+        "validation": {
+          "maxLength": 150
+        },
+        "name": "company"
+      }
+    },
+    {
+      "id": "trade",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Trade",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "civil",
+              "name": "Civil"
+            },
+            {
+              "id": "electrical",
+              "name": "Electrical"
+            },
+            {
+              "id": "plumbing",
+              "name": "Plumbing"
+            },
+            {
+              "id": "carpentry",
+              "name": "Carpentry"
+            },
+            {
+              "id": "flooring",
+              "name": "Flooring"
+            },
+            {
+              "id": "painting",
+              "name": "Painting"
+            },
+            {
+              "id": "hvac",
+              "name": "HVAC"
+            },
+            {
+              "id": "furniture",
+              "name": "Furniture"
+            },
+            {
+              "id": "lighting",
+              "name": "Lighting"
+            },
+            {
+              "id": "landscape",
+              "name": "Landscape"
+            },
+            {
+              "id": "other",
+              "name": "Other"
+            }
+          ]
+        },
+        "name": "trade"
+      }
+    },
+    {
+      "id": "phone",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Phone",
+        "inputType": "tel",
+        "placeholder": "+1 555 010 9999",
+        "validation": {
+          "maxLength": 20,
+          "pattern": "^\\+?[0-9][0-9 ().\\-]{5,18}[0-9]$",
+          "patternMessage": "Enter a phone number — digits, spaces, + ( ) and - only"
+        },
+        "preset": "phone",
+        "name": "phone"
+      }
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Email",
+        "inputType": "email",
+        "placeholder": "name@example.com",
+        "validation": {
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "patternMessage": "Enter an email address, like name@example.com"
+        },
+        "preset": "email",
+        "name": "email"
+      }
+    },
+    {
+      "id": "city",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "City",
+        "validation": {
+          "maxLength": 100
+        },
+        "name": "city"
+      }
+    }
+  ],
+  "source": "vendors"
+}

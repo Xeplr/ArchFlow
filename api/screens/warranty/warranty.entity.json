@@ -1,0 +1,52 @@
+{
+  "entity": "warranty",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Item",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Vendor",
+      "type": "dropdown",
+      "table": "vendors"
+    },
+    {
+      "label": "Valid until",
+      "type": "date"
+    },
+    {
+      "label": "Warranty card",
+      "type": "file",
+      "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+      "maxSize": 25,
+      "width": "full"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "vendorId",
+    "validUntil"
+  ]
+}

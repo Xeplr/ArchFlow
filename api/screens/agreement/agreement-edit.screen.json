@@ -1,0 +1,187 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "agreement_edit",
+  "name": "Add / edit agreement",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit agreement",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Agreement name",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "projectId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Project",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "projects"
+        },
+        "required": true,
+        "name": "projectId"
+      }
+    },
+    {
+      "id": "proposalId",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Proposal",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "proposals"
+        },
+        "name": "proposalId"
+      }
+    },
+    {
+      "id": "sentVia",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Sent via",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "email",
+              "name": "Email"
+            },
+            {
+              "id": "whatsapp",
+              "name": "WhatsApp"
+            },
+            {
+              "id": "by_hand",
+              "name": "By hand"
+            },
+            {
+              "id": "courier",
+              "name": "Courier"
+            }
+          ]
+        },
+        "name": "sentVia"
+      }
+    },
+    {
+      "id": "sentOn",
+      "type": "date",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Sent on",
+        "name": "sentOn"
+      }
+    },
+    {
+      "id": "signedOn",
+      "type": "date",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "Signed on",
+        "name": "signedOn"
+      }
+    },
+    {
+      "id": "status",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 8,
+      "props": {
+        "label": "Status",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "draft",
+              "name": "Draft"
+            },
+            {
+              "id": "sent",
+              "name": "Sent"
+            },
+            {
+              "id": "signed",
+              "name": "Signed"
+            }
+          ]
+        },
+        "required": true,
+        "name": "status"
+      }
+    },
+    {
+      "id": "agreementFile",
+      "type": "file",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 9,
+      "props": {
+        "label": "Agreement file",
+        "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+        "maxSize": 25,
+        "name": "agreementFile"
+      }
+    }
+  ],
+  "source": "agreements"
+}

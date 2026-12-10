@@ -1,0 +1,58 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "work_task_list",
+  "name": "Work tasks",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Work tasks",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "work_task_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Task"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "phaseId",
+            "label": "Phase"
+          },
+          {
+            "field": "assignedTo",
+            "label": "Assigned to"
+          },
+          {
+            "field": "dueDate",
+            "label": "Due date"
+          },
+          {
+            "field": "status",
+            "label": "Status"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "work_tasks"
+}

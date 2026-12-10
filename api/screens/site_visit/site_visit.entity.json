@@ -1,0 +1,51 @@
+{
+  "entity": "site_visit",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "label": "Visited by",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Purpose",
+      "validation": {
+        "maxLength": 200
+      }
+    },
+    {
+      "label": "Observations",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Photos",
+      "type": "file",
+      "accept": ".png,.jpg,.jpeg,.pdf",
+      "maxSize": 25,
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "projectId",
+    "date",
+    "visitedBy",
+    "purpose"
+  ]
+}

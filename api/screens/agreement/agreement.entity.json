@@ -1,0 +1,69 @@
+{
+  "entity": "agreement",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Agreement name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Proposal",
+      "type": "dropdown",
+      "table": "proposals"
+    },
+    {
+      "label": "Sent via",
+      "type": "dropdown",
+      "options": [
+        "Email",
+        "WhatsApp",
+        "By hand",
+        "Courier"
+      ]
+    },
+    {
+      "label": "Sent on",
+      "type": "date"
+    },
+    {
+      "label": "Signed on",
+      "type": "date"
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Draft",
+        "Sent",
+        "Signed"
+      ],
+      "required": true
+    },
+    {
+      "label": "Agreement file",
+      "type": "file",
+      "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+      "maxSize": 25,
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "status",
+    "sentOn",
+    "signedOn"
+  ]
+}

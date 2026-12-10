@@ -1,0 +1,54 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "payment_list",
+  "name": "Payments",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Payments",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "payment_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Payment name"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "amount",
+            "label": "Amount"
+          },
+          {
+            "field": "status",
+            "label": "Status"
+          },
+          {
+            "field": "paidOn",
+            "label": "Paid on"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "payments"
+}

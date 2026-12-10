@@ -1,0 +1,80 @@
+{
+  "entity": "issue",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Issue",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Kind",
+      "type": "dropdown",
+      "options": [
+        "Snag",
+        "Defect",
+        "Client request",
+        "Site issue"
+      ]
+    },
+    {
+      "label": "Location",
+      "type": "dropdown",
+      "table": "locations"
+    },
+    {
+      "label": "Assigned to",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Due date",
+      "type": "date"
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Open",
+        "In progress",
+        "Fixed",
+        "Closed"
+      ],
+      "required": true
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Photo",
+      "type": "file",
+      "accept": ".png,.jpg,.jpeg,.pdf",
+      "maxSize": 25,
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "kind",
+    "assignedTo",
+    "status"
+  ]
+}

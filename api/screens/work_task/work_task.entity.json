@@ -1,0 +1,85 @@
+{
+  "entity": "work_task",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Task",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Phase",
+      "type": "dropdown",
+      "table": "phases"
+    },
+    {
+      "label": "Location",
+      "type": "dropdown",
+      "table": "locations"
+    },
+    {
+      "label": "Assigned to",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Due date",
+      "type": "date"
+    },
+    {
+      "label": "Progress",
+      "type": "percentage"
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "To do",
+        "In progress",
+        "Waiting",
+        "Done"
+      ],
+      "required": true
+    },
+    {
+      "label": "Waiting for",
+      "validation": {
+        "maxLength": 200
+      }
+    },
+    {
+      "label": "Reason stuck",
+      "validation": {
+        "maxLength": 300
+      }
+    },
+    {
+      "label": "Checklist",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "phaseId",
+    "assignedTo",
+    "dueDate",
+    "status"
+  ]
+}

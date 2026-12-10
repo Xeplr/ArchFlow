@@ -1,0 +1,58 @@
+{
+  "entity": "library_item",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Service or item",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Code",
+      "validation": {
+        "maxLength": 30
+      }
+    },
+    {
+      "label": "Type",
+      "type": "dropdown",
+      "options": [
+        "Service",
+        "Material",
+        "Item"
+      ]
+    },
+    {
+      "label": "Category",
+      "validation": {
+        "maxLength": 100
+      }
+    },
+    {
+      "label": "Unit",
+      "validation": {
+        "maxLength": 30
+      }
+    },
+    {
+      "label": "Description",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "code",
+    "type",
+    "category",
+    "unit"
+  ]
+}

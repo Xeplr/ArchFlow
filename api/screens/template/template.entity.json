@@ -1,0 +1,51 @@
+{
+  "entity": "template",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Template name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Building type",
+      "type": "dropdown",
+      "options": [
+        "Residential",
+        "Commercial",
+        "Interior",
+        "Hospitality",
+        "Restaurant",
+        "Cultural",
+        "Landscape",
+        "Institutional",
+        "Other"
+      ]
+    },
+    {
+      "label": "Phases (one per line)",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "buildingType"
+  ]
+}

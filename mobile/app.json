@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Archflow",
+    "slug": "archflow",
+    "scheme": "archflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.archflow" },
+    "android": { "package": "com.example.archflow" },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "@react-native-community/datetimepicker",
+      ["expo-camera", { "cameraPermission": "Archflow uses the camera to take photos and read barcodes", "recordAudioAndroid": false, "barcodeScannerEnabled": true }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}

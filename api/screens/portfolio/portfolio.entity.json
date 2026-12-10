@@ -1,0 +1,58 @@
+{
+  "entity": "portfolio",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Portfolio name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": false
+    },
+    {
+      "label": "Template",
+      "type": "dropdown",
+      "table": "templates"
+    },
+    {
+      "label": "Shared with",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Shared on",
+      "type": "date"
+    },
+    {
+      "label": "Cover image",
+      "type": "file",
+      "accept": ".png,.jpg,.jpeg",
+      "maxSize": 25,
+      "width": "full"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "sharedWith",
+    "sharedOn"
+  ]
+}

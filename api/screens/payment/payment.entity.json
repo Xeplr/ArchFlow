@@ -1,0 +1,80 @@
+{
+  "entity": "payment",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Payment name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Phase",
+      "type": "dropdown",
+      "table": "phases"
+    },
+    {
+      "label": "Share of fee",
+      "type": "percentage"
+    },
+    {
+      "label": "Amount",
+      "type": "amount",
+      "required": true
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Planned",
+        "Invoiced",
+        "Part paid",
+        "Paid"
+      ],
+      "required": true
+    },
+    {
+      "label": "Paid amount",
+      "type": "amount"
+    },
+    {
+      "label": "Paid on",
+      "type": "date"
+    },
+    {
+      "label": "Mode",
+      "type": "dropdown",
+      "options": [
+        "Bank transfer",
+        "UPI",
+        "Cheque",
+        "Cash"
+      ]
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "amount",
+    "status",
+    "paidOn"
+  ]
+}

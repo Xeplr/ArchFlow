@@ -1,0 +1,125 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "maintenance_edit",
+  "name": "Add / edit maintenance",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit maintenance",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Maintenance task",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "projectId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Project",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "projects"
+        },
+        "required": true,
+        "name": "projectId"
+      }
+    },
+    {
+      "id": "every",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Every",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "month",
+              "name": "Month"
+            },
+            {
+              "id": "3_months",
+              "name": "3 months"
+            },
+            {
+              "id": "6_months",
+              "name": "6 months"
+            },
+            {
+              "id": "year",
+              "name": "Year"
+            }
+          ]
+        },
+        "name": "every"
+      }
+    },
+    {
+      "id": "nextDue",
+      "type": "date",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Next due",
+        "name": "nextDue"
+      }
+    },
+    {
+      "id": "note",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 6,
+      "props": {
+        "label": "Note",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "note"
+      }
+    }
+  ],
+  "source": "maintenances"
+}

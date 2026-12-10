@@ -1,0 +1,137 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "library_item_edit",
+  "name": "Add / edit library item",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit library item",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Service or item",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "code",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Code",
+        "validation": {
+          "maxLength": 30
+        },
+        "name": "code"
+      }
+    },
+    {
+      "id": "type",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Type",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "service",
+              "name": "Service"
+            },
+            {
+              "id": "material",
+              "name": "Material"
+            },
+            {
+              "id": "item",
+              "name": "Item"
+            }
+          ]
+        },
+        "name": "type"
+      }
+    },
+    {
+      "id": "category",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Category",
+        "validation": {
+          "maxLength": 100
+        },
+        "name": "category"
+      }
+    },
+    {
+      "id": "unit",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Unit",
+        "validation": {
+          "maxLength": 30
+        },
+        "name": "unit"
+      }
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 7,
+      "props": {
+        "label": "Description",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "description"
+      }
+    }
+  ],
+  "source": "library_items"
+}

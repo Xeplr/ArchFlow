@@ -1,0 +1,129 @@
+/* ArchFlow's own screens — the look of the 7 Dec HTML app (cream, olive, serif headings).
+   Everything behind these screens is xeplr: records through the factory API, tables from
+   xeplr screens, menus from migrations-auth. Only what people see is ours. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap');
+
+.af {
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --bg: #f5f2ec;
+  --ink: #23241d;
+  margin: -24px -28px;               /* fill .main edge to edge */
+  min-height: calc(100vh - 0px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.af *, .af *::before, .af *::after { box-sizing: border-box; }
+
+/* ── Clients list ─────────────────────────────────────────────────────── */
+.af .cl { padding: 26px 3vw 40px; }
+.af .cl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.af .cl-top h1 { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0; color: #2b2521; }
+.af .cl-top p { margin: 4px 0 0; font-size: 14.5px; color: #6f655d; }
+.af .cl-tools { display: flex; gap: 12px; align-items: center; }
+.af .cl-search { position: relative; }
+.af .cl-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8a7f72; }
+.af .cl-search input { width: 240px; height: 40px; padding: 0 12px 0 36px; font: inherit; font-size: 14px; color: #2b2521; border: 1px solid #ddd5c8; border-radius: 8px; background: #fff; outline: none; }
+.af .cl-search input:focus { border-color: #45452a; }
+.af .cl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 7px; background: #45452a; color: #fff; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.af .cl-btn:hover { background: #38381f; }
+.af .cl-btn:disabled { opacity: .5; cursor: default; }
+.af .cl-btn.ln { background: #fff; color: #2b2521; border: 1px solid #cfc6b5; }
+.af .cl-btn.ln:hover { border-color: #2b2521; }
+.af .cl-tbl { background: #fff; border: 1px solid #e6dfd2; border-radius: 12px; }
+.af .cl-tr { display: grid; grid-template-columns: 2fr 2fr 1fr 150px 40px; align-items: center; gap: 12px; padding: 16px 22px; border-top: 1px solid #efe9df; }
+.af .cl-tr.hd { border-top: 0; padding: 14px 22px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4a423c; }
+.af .cl-go { cursor: pointer; }
+.af .cl-go:hover { background: #fbf9f5; }
+.af .cl-tr b { font-size: 15px; font-weight: 600; color: #2b2521; }
+.af .cl-tr small { display: block; font-size: 12.5px; color: #8a7f72; }
+.af .cl-st { font-size: 14.5px; color: #3d332c; }
+.af .cl-chip { justify-self: start; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e9ecd9; color: #45452a; }
+.af .cl-pj { justify-self: start; padding: 6px 12px; border: 1px solid #cfc6b5; border-radius: 7px; background: #fff; color: #2b2521; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.af .cl-pj:hover { border-color: #2b2521; }
+.af .cl-pj.go { border-color: #45452a; color: #45452a; }
+.af .cl-empty { margin: 0; padding: 34px; text-align: center; color: #6f655d; font-size: 14.5px; }
+.af .cl-more { position: relative; }
+.af .cl-more > button { width: 32px; height: 32px; border: 0; border-radius: 7px; background: none; font-size: 18px; color: #4a423c; cursor: pointer; }
+.af .cl-more > button:hover { background: #f1ece3; }
+.af .cl-menu { position: absolute; right: 0; top: 36px; z-index: 30; min-width: 140px; padding: 6px; background: #fff; border: 1px solid #e3dccf; border-radius: 9px; box-shadow: 0 16px 34px -16px rgba(40,30,20,.4); }
+.af .cl-menu button { width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 14px; color: #a03b2a; cursor: pointer; }
+.af .cl-menu button:hover { background: #f6f2ea; }
+.af .af-err { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #e3b4aa; border-radius: 8px; background: #fbefec; color: #a03b2a; font-size: 14px; }
+
+/* ── Create New Engagement ────────────────────────────────────────────── */
+.af .ne { padding: 16px 3vw 110px; }
+.af .ne-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13.5px; color: #6f655d; }
+.af .ne-crumb button { padding: 0; border: 0; background: none; font: inherit; color: #4a423c; cursor: pointer; }
+.af .ne-crumb button:hover { text-decoration: underline; }
+.af .ne-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px; border: 1px solid #e1dcc8; border-radius: 14px; background: linear-gradient(90deg,#f1efe3,#e8e8d6); }
+.af .ne-head h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; margin: 0; color: #2b2521; line-height: 1.15; }
+.af .ne-head p { margin: 4px 0 0; font-size: 14px; color: #4a423c; }
+.af .ne-steps { display: flex; align-items: flex-start; }
+.af .ne-step { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; font-size: 13px; color: #6f655d; text-align: center; }
+.af .ne-step i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 13px; background: #fff; border: 1.5px solid #d6ccba; color: #4a423c; }
+.af .ne-step.on { color: #2b2521; font-weight: 600; }
+.af .ne-step.on i { background: #45452a; border-color: #45452a; color: #fff; box-shadow: 0 0 0 5px rgba(69,69,42,.14); }
+.af .ne-step.done i { background: #6b6a44; border-color: #6b6a44; color: #fff; }
+.af .ne-line { flex: none; width: 52px; height: 1.5px; margin-top: 17px; background: #d6ccba; }
+.af .ne-line.done { background: #6b6a44; }
+.af .ne-bar { display: flex; align-items: center; gap: 12px; margin: 16px 0; padding: 14px 18px; background: #fff; border: 1px solid #e6dfd2; border-radius: 12px; }
+.af .ne-bar b { font-size: 15px; color: #2b2521; }
+.af .ne-bar .n { padding: 1px 9px; border-radius: 999px; background: #e9ecd9; color: #45452a; font-size: 12px; font-weight: 600; }
+.af .ne-bar small { font-size: 13.5px; color: #6f655d; }
+.af .ne-bar .cl-btn { margin-left: auto; }
+.af .ne-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.af .ne-card { background: #fff; border: 1px solid #e6dfd2; border-radius: 14px; padding: 20px 22px; }
+.af .ne-card h3 { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0 0 14px; color: #2b2521; }
+.af .ne-card h3::before { content: ""; width: 3px; height: 22px; background: #45452a; border-radius: 2px; }
+.af .ne-find { position: relative; margin-bottom: 12px; }
+.af .ne-find svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8a7f72; }
+.af .ne-find input { width: 100%; height: 40px; padding: 0 12px 0 36px; font: inherit; font-size: 14px; border: 1px solid #ddd5c8; border-radius: 8px; background: #faf8f3; outline: none; }
+.af .ne-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow: auto; padding-right: 2px; }
+.af .ne-cli { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #e6dfd2; border-radius: 10px; background: #fff; cursor: pointer; text-align: left; font: inherit; width: 100%; }
+.af .ne-cli:hover { border-color: #cfc6b5; }
+.af .ne-cli.on { border-color: #45452a; box-shadow: 0 0 0 1px #45452a; }
+.af .ne-av { flex: none; width: 38px; height: 38px; border-radius: 8px; background: #eceadb; display: grid; place-items: center; font-weight: 600; color: #45452a; }
+.af .ne-cli span.t { flex: 1; min-width: 0; }
+.af .ne-cli b { display: block; font-size: 14.5px; color: #2b2521; }
+.af .ne-cli small { font-size: 12.5px; color: #6f655d; }
+.af .ne-pc { flex: none; padding: 2px 9px; border-radius: 999px; background: #e9ecd9; color: #45452a; font-size: 11.5px; font-weight: 600; }
+.af .ne-radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #c9bfa8; }
+.af .ne-cli.on .ne-radio { border: 5px solid #45452a; }
+.af .ne-side { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(180deg,#f6f3ec,#efebe1); border: 1px solid #e6dfd2; border-radius: 14px; padding: 22px; }
+.af .ne-side img { width: min(100%, 330px); border-radius: 12px; mix-blend-mode: multiply; }
+.af .ne-side h4 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 10px 0 6px; color: #2b2521; }
+.af .ne-side p { margin: 0; font-size: 14px; line-height: 1.55; color: #6f655d; max-width: 340px; }
+.af .ne-recent { margin-top: 20px; width: 100%; }
+.af .ne-recent small.k { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6f655d; }
+.af .ne-recent small.k::before, .af .ne-recent small.k::after { content: ""; flex: 1; height: 1px; background: #ddd5c8; }
+.af .ne-rav { display: flex; justify-content: center; gap: 26px; margin-top: 14px; }
+.af .ne-rav div { text-align: center; font-size: 12.5px; color: #2b2521; }
+.af .ne-rav i { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 6px; border-radius: 50%; font-style: normal; font-family: var(--serif); font-size: 22px; color: #fff; }
+.af .ne-rav small { display: block; color: #8a7f72; font-size: 11.5px; }
+.af .ne-det { width: 100%; text-align: left; }
+.af .ne-det .ne-av { width: 54px; height: 54px; font-size: 22px; border-radius: 12px; }
+.af .ne-det h4 { margin: 12px 0 2px; }
+.af .ne-det ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: #3d332c; }
+.af .ne-det ul li { display: flex; gap: 10px; align-items: center; }
+.af .ne-det ul svg { width: 16px; height: 16px; color: #8a7f72; flex: none; }
+.af .ne-det .pj { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e3dccf; }
+.af .ne-det .pj b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6f655d; margin-bottom: 8px; }
+.af .ne-det .pj span { display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid #e3dccf; font-size: 13px; }
+.af .ne-f label { display: block; font-size: 13.5px; font-weight: 600; margin: 0 0 6px; color: #2b2521; }
+.af .ne-f label i { font-style: normal; color: #b3412e; }
+.af .ne-f input, .af .ne-f select, .af .ne-f textarea { width: 100%; margin-bottom: 14px; padding: 0 12px; height: 42px; font: inherit; font-size: 14px; color: #2b2521; background: #faf8f3; border: 1px solid #ddd5c8; border-radius: 8px; outline: none; }
+.af .ne-f textarea { height: auto; min-height: 90px; padding: 10px 12px; resize: vertical; }
+.af .ne-f input:focus, .af .ne-f select:focus, .af .ne-f textarea:focus { border-color: #45452a; background: #fff; }
+.af .ne-f .bad { border-color: #b3412e; }
+.af .ne-ph { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }
+.af .ne-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.af .ne-2 .full { grid-column: 1 / -1; }
+.af .ne-sub { margin: -6px 0 12px; font-size: 13px; color: #6f655d; }
+.af .ne-foot { position: fixed; left: var(--app-rail-width, 240px); right: 0; bottom: 0; z-index: 10; display: flex; justify-content: flex-end; gap: 12px; padding: 14px 3vw; background: rgba(243,239,232,.95); border-top: 1px solid #e3dccf; backdrop-filter: blur(6px); }
+
+/* Phone rules for these screens are at the bottom of index.css (the app's rule). */

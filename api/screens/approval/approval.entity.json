@@ -1,0 +1,76 @@
+{
+  "entity": "approval",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "What needs approval",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Phase",
+      "type": "dropdown",
+      "table": "phases"
+    },
+    {
+      "label": "Document",
+      "type": "dropdown",
+      "table": "documents"
+    },
+    {
+      "label": "Sent to",
+      "validation": {
+        "maxLength": 150
+      }
+    },
+    {
+      "label": "Sent on",
+      "type": "date"
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Waiting",
+        "Approved",
+        "Changes asked",
+        "Rejected"
+      ],
+      "required": true
+    },
+    {
+      "label": "Blocks next work",
+      "type": "yesNo"
+    },
+    {
+      "label": "Decided on",
+      "type": "date"
+    },
+    {
+      "label": "Reply",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "sentTo",
+    "sentOn",
+    "status"
+  ]
+}

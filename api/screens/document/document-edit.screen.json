@@ -1,0 +1,212 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "document_edit",
+  "name": "Add / edit document",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit document",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Document name",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "projectId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Project",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "projects"
+        },
+        "required": true,
+        "name": "projectId"
+      }
+    },
+    {
+      "id": "phaseId",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Phase",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "phases"
+        },
+        "name": "phaseId"
+      }
+    },
+    {
+      "id": "category",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Category",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "drawing",
+              "name": "Drawing"
+            },
+            {
+              "id": "3d_view",
+              "name": "3D view"
+            },
+            {
+              "id": "boq",
+              "name": "BOQ"
+            },
+            {
+              "id": "agreement",
+              "name": "Agreement"
+            },
+            {
+              "id": "approval",
+              "name": "Approval"
+            },
+            {
+              "id": "photo",
+              "name": "Photo"
+            },
+            {
+              "id": "report",
+              "name": "Report"
+            },
+            {
+              "id": "other",
+              "name": "Other"
+            }
+          ]
+        },
+        "name": "category"
+      }
+    },
+    {
+      "id": "version",
+      "type": "text",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Version",
+        "validation": {
+          "maxLength": 20
+        },
+        "name": "version"
+      }
+    },
+    {
+      "id": "status",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "Status",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "draft",
+              "name": "Draft"
+            },
+            {
+              "id": "shared",
+              "name": "Shared"
+            },
+            {
+              "id": "approved",
+              "name": "Approved"
+            },
+            {
+              "id": "superseded",
+              "name": "Superseded"
+            }
+          ]
+        },
+        "name": "status"
+      }
+    },
+    {
+      "id": "file",
+      "type": "file",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.92,
+      "h": 0.1,
+      "z": 8,
+      "props": {
+        "label": "File",
+        "accept": ".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dwg",
+        "maxSize": 25,
+        "name": "file"
+      }
+    },
+    {
+      "id": "note",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.77,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 9,
+      "props": {
+        "label": "Note",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "note"
+      }
+    }
+  ],
+  "source": "documents"
+}

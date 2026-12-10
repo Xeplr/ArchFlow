@@ -1,0 +1,318 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "project_edit",
+  "name": "Add / edit project",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "label",
+      "type": "label",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.07,
+      "z": 1,
+      "props": {
+        "text": "Add / edit project",
+        "variant": "heading"
+      }
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.15,
+      "w": 0.92,
+      "h": 0.08,
+      "z": 2,
+      "props": {
+        "label": "Project name",
+        "name": "name",
+        "required": true,
+        "validation": {
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "id": "clientId",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 3,
+      "props": {
+        "label": "Client",
+        "placeholder": "Select…",
+        "data": {
+          "source": "table",
+          "table": "clients"
+        },
+        "required": true,
+        "name": "clientId"
+      }
+    },
+    {
+      "id": "projectType",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.27,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 4,
+      "props": {
+        "label": "Project type",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "residential",
+              "name": "Residential"
+            },
+            {
+              "id": "commercial",
+              "name": "Commercial"
+            },
+            {
+              "id": "interior",
+              "name": "Interior"
+            },
+            {
+              "id": "hospitality",
+              "name": "Hospitality"
+            },
+            {
+              "id": "restaurant",
+              "name": "Restaurant"
+            },
+            {
+              "id": "cultural",
+              "name": "Cultural"
+            },
+            {
+              "id": "landscape",
+              "name": "Landscape"
+            },
+            {
+              "id": "institutional",
+              "name": "Institutional"
+            },
+            {
+              "id": "other",
+              "name": "Other"
+            }
+          ]
+        },
+        "name": "projectType"
+      }
+    },
+    {
+      "id": "stage",
+      "type": "dropdown",
+      "x": 0.04,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 5,
+      "props": {
+        "label": "Stage",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "enquiry",
+              "name": "Enquiry"
+            },
+            {
+              "id": "design",
+              "name": "Design"
+            },
+            {
+              "id": "approvals",
+              "name": "Approvals"
+            },
+            {
+              "id": "construction",
+              "name": "Construction"
+            },
+            {
+              "id": "handover",
+              "name": "Handover"
+            }
+          ]
+        },
+        "name": "stage"
+      }
+    },
+    {
+      "id": "status",
+      "type": "dropdown",
+      "x": 0.5125,
+      "y": 0.39,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 6,
+      "props": {
+        "label": "Status",
+        "placeholder": "Select…",
+        "data": {
+          "source": "static",
+          "options": [
+            {
+              "id": "enquiry",
+              "name": "Enquiry"
+            },
+            {
+              "id": "active",
+              "name": "Active"
+            },
+            {
+              "id": "on_hold",
+              "name": "On hold"
+            },
+            {
+              "id": "completed",
+              "name": "Completed"
+            },
+            {
+              "id": "not_proceeding",
+              "name": "Not proceeding"
+            }
+          ]
+        },
+        "required": true,
+        "name": "status"
+      }
+    },
+    {
+      "id": "location",
+      "type": "text",
+      "x": 0.04,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 7,
+      "props": {
+        "label": "Location",
+        "validation": {
+          "maxLength": 200
+        },
+        "name": "location"
+      }
+    },
+    {
+      "id": "budget",
+      "type": "number",
+      "x": 0.5125,
+      "y": 0.51,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 8,
+      "props": {
+        "label": "Budget",
+        "placeholder": "0.00",
+        "validation": {
+          "min": 0
+        },
+        "preset": "amount",
+        "name": "budget"
+      }
+    },
+    {
+      "id": "professionalFee",
+      "type": "number",
+      "x": 0.04,
+      "y": 0.63,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 9,
+      "props": {
+        "label": "Professional fee",
+        "placeholder": "0.00",
+        "validation": {
+          "min": 0
+        },
+        "preset": "amount",
+        "name": "professionalFee"
+      }
+    },
+    {
+      "id": "startDate",
+      "type": "date",
+      "x": 0.5125,
+      "y": 0.63,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 10,
+      "props": {
+        "label": "Start date",
+        "name": "startDate"
+      }
+    },
+    {
+      "id": "targetEndDate",
+      "type": "date",
+      "x": 0.04,
+      "y": 0.75,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 11,
+      "props": {
+        "label": "Target end date",
+        "name": "targetEndDate"
+      }
+    },
+    {
+      "id": "note",
+      "type": "textarea",
+      "x": 0.04,
+      "y": 0.87,
+      "w": 0.92,
+      "h": 0.18,
+      "z": 12,
+      "props": {
+        "label": "Note",
+        "validation": {
+          "maxLength": 4000
+        },
+        "name": "note"
+      }
+    },
+    {
+      "id": "reasonNotProceeding",
+      "type": "text",
+      "x": 0.04,
+      "y": 1.09,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 13,
+      "props": {
+        "label": "Reason not proceeding",
+        "validation": {
+          "maxLength": 300
+        },
+        "name": "reasonNotProceeding"
+      }
+    },
+    {
+      "id": "closedOn",
+      "type": "date",
+      "x": 0.5125,
+      "y": 1.09,
+      "w": 0.4475,
+      "h": 0.08,
+      "z": 14,
+      "props": {
+        "label": "Closed on",
+        "name": "closedOn"
+      }
+    }
+  ],
+  "source": "projects"
+}

@@ -1,0 +1,81 @@
+{
+  "entity": "meeting",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Meeting title",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Client",
+      "type": "dropdown",
+      "table": "clients"
+    },
+    {
+      "label": "Date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "label": "Time",
+      "validation": {
+        "maxLength": 20
+      }
+    },
+    {
+      "label": "Duration",
+      "type": "dropdown",
+      "options": [
+        "30 minutes",
+        "1 hour",
+        "1.5 hours",
+        "2 hours"
+      ]
+    },
+    {
+      "label": "Where",
+      "type": "dropdown",
+      "options": [
+        "Office",
+        "Site",
+        "Online",
+        "Client's place"
+      ]
+    },
+    {
+      "label": "Agenda",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Minutes",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "date",
+    "time",
+    "where"
+  ]
+}

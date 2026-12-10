@@ -1,0 +1,62 @@
+{
+  "entity": "phase",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Phase name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Order",
+      "type": "number",
+      "validation": {
+        "min": 0
+      }
+    },
+    {
+      "label": "Status",
+      "type": "dropdown",
+      "options": [
+        "Not started",
+        "In progress",
+        "Done"
+      ],
+      "required": true
+    },
+    {
+      "label": "Start date",
+      "type": "date"
+    },
+    {
+      "label": "End date",
+      "type": "date"
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "order",
+    "status",
+    "endDate"
+  ]
+}

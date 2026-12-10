@@ -1,0 +1,13 @@
+{
+  "entity": "client",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    { "label": "Name", "required": true, "validation": { "maxLength": 150 } },
+    { "label": "Client code", "validation": { "maxLength": 30 } },
+    { "label": "Email", "type": "email" },
+    { "label": "Phone", "type": "phone" },
+    { "label": "Location", "validation": { "maxLength": 200 }, "width": "full" }
+  ],
+  "listColumns": ["name", "clientCode", "phone", "email", "location"]
+}

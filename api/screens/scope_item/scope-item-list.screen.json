@@ -1,0 +1,50 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "scope_item_list",
+  "name": "Scope items",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Scope items",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "scope_item_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Scope item"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "phaseId",
+            "label": "Phase"
+          },
+          {
+            "field": "libraryItemId",
+            "label": "Library item"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "scope_items"
+}

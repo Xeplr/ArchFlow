@@ -1,0 +1,63 @@
+{
+  "entity": "studio_profile",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Studio name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Phone",
+      "type": "phone"
+    },
+    {
+      "label": "Email",
+      "type": "email"
+    },
+    {
+      "label": "Website",
+      "type": "url"
+    },
+    {
+      "label": "City",
+      "validation": {
+        "maxLength": 100
+      }
+    },
+    {
+      "label": "About",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Awards",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Logo",
+      "type": "file",
+      "accept": ".png,.jpg,.jpeg,.svg",
+      "maxSize": 25,
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "phone",
+    "email",
+    "city"
+  ]
+}

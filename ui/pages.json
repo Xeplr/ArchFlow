@@ -1,0 +1,412 @@
+{
+  "routes": [
+    "src/App.jsx"
+  ],
+  "documents": [
+    {
+      "path": "/tasks",
+      "menu": "Tasks",
+      "screen": "task_list"
+    },
+    {
+      "path": "/tasks/new",
+      "screen": "task_edit"
+    },
+    {
+      "path": "/tasks/:id",
+      "screen": "task_edit"
+    },
+    {
+      "path": "/clients/:id",
+      "screen": "client_edit"
+    },
+    {
+      "path": "/projects",
+      "menu": "Projects",
+      "screen": "project_list"
+    },
+    {
+      "path": "/projects/new",
+      "screen": "project_edit"
+    },
+    {
+      "path": "/projects/:id",
+      "screen": "project_edit"
+    },
+    {
+      "path": "/portfolios",
+      "menu": "Portfolios",
+      "screen": "portfolio_list"
+    },
+    {
+      "path": "/portfolios/new",
+      "screen": "portfolio_edit"
+    },
+    {
+      "path": "/portfolios/:id",
+      "screen": "portfolio_edit"
+    },
+    {
+      "path": "/proposals",
+      "menu": "Proposals",
+      "screen": "proposal_list"
+    },
+    {
+      "path": "/proposals/new",
+      "screen": "proposal_edit"
+    },
+    {
+      "path": "/proposals/:id",
+      "screen": "proposal_edit"
+    },
+    {
+      "path": "/libraries",
+      "menu": "Libraries",
+      "screen": "library_item_list"
+    },
+    {
+      "path": "/libraries/new",
+      "screen": "library_item_edit"
+    },
+    {
+      "path": "/libraries/:id",
+      "screen": "library_item_edit"
+    },
+    {
+      "path": "/templates",
+      "menu": "Templates",
+      "screen": "template_list"
+    },
+    {
+      "path": "/templates/new",
+      "screen": "template_edit"
+    },
+    {
+      "path": "/templates/:id",
+      "screen": "template_edit"
+    },
+    {
+      "path": "/global-library",
+      "menu": "GlobalLibrary",
+      "screen": "global_library_item_list"
+    },
+    {
+      "path": "/global-library/new",
+      "screen": "global_library_item_edit"
+    },
+    {
+      "path": "/global-library/:id",
+      "screen": "global_library_item_edit"
+    },
+    {
+      "path": "/my-profile",
+      "menu": "MyProfile",
+      "screen": "studio_profile_list"
+    },
+    {
+      "path": "/my-profile/new",
+      "screen": "studio_profile_edit"
+    },
+    {
+      "path": "/my-profile/:id",
+      "screen": "studio_profile_edit"
+    },
+    {
+      "path": "/phases",
+      "menu": "Phases",
+      "screen": "phase_list"
+    },
+    {
+      "path": "/phases/new",
+      "screen": "phase_edit"
+    },
+    {
+      "path": "/phases/:id",
+      "screen": "phase_edit"
+    },
+    {
+      "path": "/project-tasks",
+      "menu": "ProjectTasks",
+      "screen": "work_task_list"
+    },
+    {
+      "path": "/project-tasks/new",
+      "screen": "work_task_edit"
+    },
+    {
+      "path": "/project-tasks/:id",
+      "screen": "work_task_edit"
+    },
+    {
+      "path": "/follow-ups",
+      "menu": "FollowUps",
+      "screen": "follow_up_list"
+    },
+    {
+      "path": "/follow-ups/new",
+      "screen": "follow_up_edit"
+    },
+    {
+      "path": "/follow-ups/:id",
+      "screen": "follow_up_edit"
+    },
+    {
+      "path": "/messages",
+      "menu": "Messages",
+      "screen": "message_list"
+    },
+    {
+      "path": "/messages/new",
+      "screen": "message_edit"
+    },
+    {
+      "path": "/messages/:id",
+      "screen": "message_edit"
+    },
+    {
+      "path": "/meetings",
+      "menu": "Meetings",
+      "screen": "meeting_list"
+    },
+    {
+      "path": "/meetings/new",
+      "screen": "meeting_edit"
+    },
+    {
+      "path": "/meetings/:id",
+      "screen": "meeting_edit"
+    },
+    {
+      "path": "/feedback",
+      "menu": "Feedback",
+      "screen": "feedback_list"
+    },
+    {
+      "path": "/feedback/new",
+      "screen": "feedback_edit"
+    },
+    {
+      "path": "/feedback/:id",
+      "screen": "feedback_edit"
+    },
+    {
+      "path": "/documents",
+      "menu": "Documents",
+      "screen": "document_list"
+    },
+    {
+      "path": "/documents/new",
+      "screen": "document_edit"
+    },
+    {
+      "path": "/documents/:id",
+      "screen": "document_edit"
+    },
+    {
+      "path": "/approvals",
+      "menu": "Approvals",
+      "screen": "approval_list"
+    },
+    {
+      "path": "/approvals/new",
+      "screen": "approval_edit"
+    },
+    {
+      "path": "/approvals/:id",
+      "screen": "approval_edit"
+    },
+    {
+      "path": "/site-visits",
+      "menu": "SiteVisits",
+      "screen": "site_visit_list"
+    },
+    {
+      "path": "/site-visits/new",
+      "screen": "site_visit_edit"
+    },
+    {
+      "path": "/site-visits/:id",
+      "screen": "site_visit_edit"
+    },
+    {
+      "path": "/locations",
+      "menu": "Locations",
+      "screen": "location_list"
+    },
+    {
+      "path": "/locations/new",
+      "screen": "location_edit"
+    },
+    {
+      "path": "/locations/:id",
+      "screen": "location_edit"
+    },
+    {
+      "path": "/scope",
+      "menu": "Scope",
+      "screen": "scope_item_list"
+    },
+    {
+      "path": "/scope/new",
+      "screen": "scope_item_edit"
+    },
+    {
+      "path": "/scope/:id",
+      "screen": "scope_item_edit"
+    },
+    {
+      "path": "/rfqs",
+      "menu": "RFQs",
+      "screen": "rfq_list"
+    },
+    {
+      "path": "/rfqs/new",
+      "screen": "rfq_edit"
+    },
+    {
+      "path": "/rfqs/:id",
+      "screen": "rfq_edit"
+    },
+    {
+      "path": "/vendors",
+      "menu": "Vendors",
+      "screen": "vendor_list"
+    },
+    {
+      "path": "/vendors/new",
+      "screen": "vendor_edit"
+    },
+    {
+      "path": "/vendors/:id",
+      "screen": "vendor_edit"
+    },
+    {
+      "path": "/quotes",
+      "menu": "Quotes",
+      "screen": "quote_list"
+    },
+    {
+      "path": "/quotes/new",
+      "screen": "quote_edit"
+    },
+    {
+      "path": "/quotes/:id",
+      "screen": "quote_edit"
+    },
+    {
+      "path": "/agreements",
+      "menu": "Agreements",
+      "screen": "agreement_list"
+    },
+    {
+      "path": "/agreements/new",
+      "screen": "agreement_edit"
+    },
+    {
+      "path": "/agreements/:id",
+      "screen": "agreement_edit"
+    },
+    {
+      "path": "/payments",
+      "menu": "Payments",
+      "screen": "payment_list"
+    },
+    {
+      "path": "/payments/new",
+      "screen": "payment_edit"
+    },
+    {
+      "path": "/payments/:id",
+      "screen": "payment_edit"
+    },
+    {
+      "path": "/issues",
+      "menu": "Issues",
+      "screen": "issue_list"
+    },
+    {
+      "path": "/issues/new",
+      "screen": "issue_edit"
+    },
+    {
+      "path": "/issues/:id",
+      "screen": "issue_edit"
+    },
+    {
+      "path": "/warranties",
+      "menu": "Warranties",
+      "screen": "warranty_list"
+    },
+    {
+      "path": "/warranties/new",
+      "screen": "warranty_edit"
+    },
+    {
+      "path": "/warranties/:id",
+      "screen": "warranty_edit"
+    },
+    {
+      "path": "/maintenance",
+      "menu": "Maintenance",
+      "screen": "maintenance_list"
+    },
+    {
+      "path": "/maintenance/new",
+      "screen": "maintenance_edit"
+    },
+    {
+      "path": "/maintenance/:id",
+      "screen": "maintenance_edit"
+    },
+    {
+      "path": "/forms/:form",
+      "screen": "every form's list"
+    },
+    {
+      "path": "/journey/:flow",
+      "screen": "a flow's screens"
+    },
+    {
+      "path": "/journey/:flow/:run",
+      "screen": "a flow's screens"
+    },
+    {
+      "path": "/flows",
+      "menu": "Flows",
+      "screen": "the journeys to start — NativeFlows on a phone"
+    }
+  ],
+  "webOnly": [
+    { "path": "/af/:page", "menu": "Clients", "reason": "The whole ArchFlow HTML application (7 Dec), unchanged, inside xeplr: the owner wants it to open and work exactly as the HTML did. Its data is saved through /api/archflow/state into archflow_state (xeplr migration)." },
+    { "path": "/clients", "menu": "Clients", "reason": "ArchFlow's own Clients page in the look of the HTML app (the owner chose own screens over designer screens on 2026-12-10); its records are xeplr's client_list / project_list." },
+    { "path": "/clients/new", "reason": "ArchFlow's two-step Create New Engagement (client, then project details) in the HTML app's look; saves through xeplr's client_edit and project_edit screens." },
+    {
+      "path": "/home",
+      "menu": "Home",
+      "reason": "The starter page that proves sign-in and the API work — replace it with your first page."
+    },
+    {
+      "path": "/configure/flows/:flow",
+      "reason": "The flow designer is a tool for building, used on a computer."
+    },
+    {
+      "path": "/settings/connections",
+      "menu": "Connections",
+      "reason": "Saving logins to other systems (key files, passwords) — an admin tool, used on a computer."
+    },
+    {
+      "path": "/settings/app",
+      "menu": "App settings",
+      "reason": "The install's own settings (database login, mail, folders) — a Super Admin tool, used on a computer."
+    },
+    {
+      "path": "/configure",
+      "menu": "Configure UI",
+      "reason": "The form designer and menu settings are tools for building, used on a computer."
+    },
+    {
+      "path": "/configure/forms/:form/design/:part",
+      "reason": "The form designer is a tool for building, used on a computer."
+    }
+  ]
+}

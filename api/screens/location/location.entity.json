@@ -1,0 +1,41 @@
+{
+  "entity": "location",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Location name",
+      "name": "name",
+      "required": true,
+      "validation": {
+        "maxLength": 200
+      },
+      "width": "full"
+    },
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Part of",
+      "validation": {
+        "maxLength": 200
+      }
+    },
+    {
+      "label": "Note",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    }
+  ],
+  "listColumns": [
+    "name",
+    "projectId",
+    "partOf"
+  ]
+}

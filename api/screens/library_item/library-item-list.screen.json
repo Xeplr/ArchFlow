@@ -1,0 +1,54 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "library_item_list",
+  "name": "Library items",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Library items",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "library_item_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "Service or item"
+          },
+          {
+            "field": "code",
+            "label": "Code"
+          },
+          {
+            "field": "type",
+            "label": "Type"
+          },
+          {
+            "field": "category",
+            "label": "Category"
+          },
+          {
+            "field": "unit",
+            "label": "Unit"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "library_items"
+}

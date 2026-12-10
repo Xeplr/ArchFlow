@@ -1,0 +1,50 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "site_visit_list",
+  "name": "Site visits",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Site visits",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "site_visit_edit",
+        "columns": [
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "date",
+            "label": "Date"
+          },
+          {
+            "field": "visitedBy",
+            "label": "Visited by"
+          },
+          {
+            "field": "purpose",
+            "label": "Purpose"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "site_visits"
+}

@@ -1,0 +1,47 @@
+{
+  "entity": "follow_up",
+  "columns": 2,
+  "openIn": "page",
+  "fields": [
+    {
+      "label": "Project",
+      "type": "dropdown",
+      "table": "projects",
+      "required": true
+    },
+    {
+      "label": "Date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "label": "Via",
+      "type": "dropdown",
+      "options": [
+        "Call",
+        "Message",
+        "WhatsApp",
+        "Email",
+        "Meeting"
+      ]
+    },
+    {
+      "label": "What was said",
+      "type": "textarea",
+      "validation": {
+        "maxLength": 4000
+      },
+      "width": "full"
+    },
+    {
+      "label": "Next follow-up",
+      "type": "date"
+    }
+  ],
+  "listColumns": [
+    "projectId",
+    "date",
+    "via",
+    "nextFollowUp"
+  ]
+}

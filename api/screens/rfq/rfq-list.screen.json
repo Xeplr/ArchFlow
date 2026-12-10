@@ -1,0 +1,54 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "rfq_list",
+  "name": "Rfqs",
+  "units": "fraction",
+  "aspect": 1,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "list",
+      "type": "list",
+      "x": 0.04,
+      "y": 0.04,
+      "w": 0.92,
+      "h": 0.8,
+      "z": 1,
+      "props": {
+        "title": "Rfqs",
+        "pageSize": 10,
+        "actions": [
+          "new",
+          "edit",
+          "delete"
+        ],
+        "openIn": "page",
+        "editScreen": "rfq_edit",
+        "columns": [
+          {
+            "field": "name",
+            "label": "What is needed"
+          },
+          {
+            "field": "projectId",
+            "label": "Project"
+          },
+          {
+            "field": "trade",
+            "label": "Trade"
+          },
+          {
+            "field": "neededBy",
+            "label": "Needed by"
+          },
+          {
+            "field": "status",
+            "label": "Status"
+          }
+        ]
+      }
+    }
+  ],
+  "source": "rfqs"
+}
