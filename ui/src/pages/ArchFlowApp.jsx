@@ -64,7 +64,12 @@ export default function ArchFlowApp() {
         // save: (text) => authFetch('/api/archflow/state', { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: text })
         //   .catch((e) => console.error('[archflow] could not save', e))
         load: loadAfterSaves,
-        save: queueSave
+        save: queueSave,
+        // XEPLR (2026-12-11): the architect's team — invite once, through xeplr's own invite (api/routes/archflow.js).
+        team: () => authFetch('/api/archflow/team'),
+        // invite: (name, email) => authFetch('/api/archflow/team', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email }) }),
+        invite: (name, email, role) => authFetch('/api/archflow/team', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, role }) }),
+        resend: (id) => authFetch('/api/archflow/team/' + encodeURIComponent(id) + '/resend', { method: 'POST' })
       }
       setReady(true)
     }, (e) => alive && setError(e.message))
@@ -79,11 +84,30 @@ export default function ArchFlowApp() {
     if (win.location.hash !== '#/' + page) win.location.hash = '#/' + page
   }, [location.key])
 
+  // Refresh keeps you where you were (2026-12-11, the user: a refresh inside a project went back to the Projects list).
+  // The HTML's own address (#/project/123) is copied into the browser's address after the rail path,
+  // e.g. /af/projects#/project/123, and used again when the page loads. replaceState: no new history step, the rail does not move.
+  const startHash = useRef(window.location.hash && window.location.hash.length > 2 ? window.location.hash : '')
+  const onFrameLoad = () => {
+    const win = frame.current && frame.current.contentWindow
+    if (!win) return
+    const copy = () => {
+      try {
+        const h = win.location.hash || ''
+        if (window.location.pathname.indexOf('/af/') !== 0) return
+        if (h && h !== window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + h)
+      } catch (e) { /* not the HTML page */ }
+    }
+    win.addEventListener('hashchange', copy)
+    copy()
+  }
+
   if (error) return <div className="app-error">Could not open ArchFlow — {error}</div>
   if (!ready) return null
   return (
     <div className="archflow-frame">
-      <iframe ref={frame} title="ArchFlow" src={'/archflow/app.html#/' + page} />
+      {/* <iframe ref={frame} title="ArchFlow" src={'/archflow/app.html#/' + page} /> */}
+      <iframe ref={frame} title="ArchFlow" src={'/archflow/app.html' + (startHash.current || '#/' + page)} onLoad={onFrameLoad} />
     </div>
   )
 }
