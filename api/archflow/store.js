@@ -19,6 +19,11 @@
 //   • "__keys" keeps each object's own keys, in order, so it comes back the same.
 'use strict';
 
+var crypto = require('crypto');
+// XEPLR Phase 2 (2026-12-12): a record's row key (__id) is STABLE - a fingerprint of where the record sits and its own id -
+// so a save can write only the records that changed (see save below). Before, keys were r1, r2… in walk order.
+function fp(prefix, s) { return prefix + crypto.createHash('sha1').update(s).digest('hex').slice(0, 32); }
+
 var SCHEMA = require('./schema.json');
 
 var SEP = '\u001f';                       // between entries of __keys
@@ -48,16 +53,20 @@ var COLTYPE = { s: 'text', n: 'num', b: 'bool' };
  */
 function Walker(email, schema, sink) {
   var n = 0;
-  var nextId = function() { return 'r' + (++n); };
+  // var nextId = function() { return 'r' + (++n); };   (walk-order keys, before Phase 2)
+  var nextId = function() { return 'r' + (++n); };     // still used by the plan mode only
+  var seenSp = {};
   var hasTable = function(path) { return !schema || !!schema.tables[tableName(path)]; };
 
-  function node(owner, field, parentNode, pos, key, v) {
-    var id = nextId();
+  function node(owner, field, parentNode, pos, key, v, chain) {
+    // var id = nextId();   (before Phase 2)
+    chain = (chain || (owner.sp + '|' + field)) + '/' + (key !== null && key !== undefined ? 'k' + key : pos);
+    var id = schema ? fp('n', chain) : nextId();
     var kind = Array.isArray(v) ? 'a' : isObj(v) ? 'o' : kindOf(v);
     sink.node({ userEmail: email, id: id, ownerTable: owner.table, ownerId: owner.id, field: field,
       parentNode: parentNode, pos: pos, key: key, kind: kind, value: (kind === 'a' || kind === 'o') ? null : enc(v) });
-    if (kind === 'a') v.forEach(function(x, i) { node(owner, field, id, i, null, x); });
-    if (kind === 'o') Object.keys(v).forEach(function(k, i) { node(owner, field, id, i, k, v[k]); });
+    if (kind === 'a') v.forEach(function(x, i) { node(owner, field, id, i, null, x, chain); });
+    if (kind === 'o') Object.keys(v).forEach(function(k, i) { node(owner, field, id, i, k, v[k], chain); });
   }
   function value(owner, field, kind, pos, key, v) {
     sink.value({ userEmail: email, ownerTable: owner.table, ownerId: owner.id, field: field, kind: kind,
@@ -68,10 +77,14 @@ function Walker(email, schema, sink) {
   function record(path, obj, parent, pos, key) {
     var table = tableName(path);
     // Bookkeeping columns start with "__" so they never meet a field of the app's own (records have their own "id").
-    var row = { userEmail: email, __id: nextId(), __parentTable: parent ? parent.table : null,
+    // where this record sits: its parent, the field, and its own id (else its map key, else its place)
+    var seg = (isObj(obj) && obj.id !== undefined && obj.id !== null && obj.id !== '') ? 'i:' + obj.id : (key !== null && key !== undefined ? 'k:' + key : 'p:' + pos);
+    var sp = (parent ? parent.sp + '/' + parent.field : 'u') + '/' + seg;
+    if (seenSp[sp]) sp += '#' + pos; seenSp[sp] = 1;          // two records with the same id in one list: keep both
+    var row = { userEmail: email, __id: schema ? fp('r', sp) : nextId(), __parentTable: parent ? parent.table : null,
       __parentId: parent ? parent.id : null, __parentField: parent ? parent.field : null, __pos: pos, __key: key, __keys: null };
     var keys = [];
-    var me = { table: table, id: row.__id };
+    var me = { table: table, id: row.__id, sp: sp };
     (function fill(o, prefix) {
       Object.keys(o).forEach(function(k) {
         var field = prefix + k, v = o[k], sub = path + '.' + field;
@@ -79,7 +92,7 @@ function Walker(email, schema, sink) {
         if (Array.isArray(v)) {
           if (v.length && v.every(isObj) && hasTable(sub + '[]')) {
             keys.push(field + ':at');
-            v.forEach(function(x, i) { record(sub + '[]', x, { table: table, id: row.__id, field: field }, i, null); });
+            v.forEach(function(x, i) { record(sub + '[]', x, { table: table, id: row.__id, field: field, sp: sp }, i, null); });
           } else if (v.every(function(x) { return !isObj(x) && !Array.isArray(x); })) {
             keys.push(field + ':al');
             v.forEach(function(x, i) { value(me, field, 'l', i, null, x); });
@@ -94,7 +107,7 @@ function Walker(email, schema, sink) {
               ks.forEach(function(x, i) { value(me, field, 'm', i, x, v[x]); });
             } else if (ks.every(function(x) { return isObj(v[x]); }) && hasTable(sub + '{}')) {
               keys.push(field + ':mt');
-              ks.forEach(function(x, i) { record(sub + '{}', v[x], { table: table, id: row.__id, field: field }, i, x); });
+              ks.forEach(function(x, i) { record(sub + '{}', v[x], { table: table, id: row.__id, field: field, sp: sp }, i, x); });
             } else { keys.push(field + ':g'); node(me, field, null, 0, null, v); }
             return;
           }
@@ -192,6 +205,11 @@ function compose(rowsByTable, values, nodes) {
 // ── the database ─────────────────────────────────────────────────────────
 var BASE = ['userEmail', '__id', '__parentTable', '__parentId', '__parentField', '__pos', '__key', '__keys'];
 
+// XEPLR Phase 2 (2026-12-12): a save writes ONLY what changed, record by record. Every record has a stable key
+// (__id, see fp above), so each row is compared with the one stored: new → insert, changed → update, gone → delete.
+// The plain values (af_values) and free-form parts (af_nodes) of a record are rewritten only when that record's own
+// set changed. One transaction, so a save is all or nothing. Before Phase 2 every save deleted and re-wrote everything:
+/*
 async function save(knex, email, users) {
   var d = decompose(email, users, SCHEMA);
   await knex.transaction(async function(trx) {
@@ -201,6 +219,53 @@ async function save(knex, email, users) {
     if (d.values.length) await trx.batchInsert('af_values', d.values, 500);
     if (d.nodes.length) await trx.batchInsert('af_nodes', d.nodes, 500);
   });
+}
+*/
+var SAME = function(a, b) { return (a === null || a === undefined ? '' : String(a)) === (b === null || b === undefined ? '' : String(b)); };
+function ownerKey(x) { return x.ownerTable + '|' + x.ownerId; }
+function groupBy(list, keyFn) { var g = {}; list.forEach(function(x) { var k = keyFn(x); (g[k] = g[k] || []).push(x); }); return g; }
+function setSig(list, cols) { return list.map(function(x) { return cols.map(function(c) { return x[c] === null || x[c] === undefined ? '' : String(x[c]); }).join('\u0001'); }).sort().join('\u0002'); }
+
+async function save(knex, email, users) {
+  var d = decompose(email, users, SCHEMA);
+  var stats = { inserted: 0, updated: 0, deleted: 0 };
+  await knex.transaction(async function(trx) {
+    var tables = Object.keys(SCHEMA.tables);
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i], cols = BASE.slice(1).concat(Object.keys(SCHEMA.tables[t].columns));
+      var have = await trx(t).where({ userEmail: email }), byId = {};
+      have.forEach(function(r) { byId[r.__id] = r; });
+      var want = d.rows[t] || [], ins = [];
+      for (var j = 0; j < want.length; j++) {
+        var w = want[j], h = byId[w.__id];
+        if (!h) { ins.push(w); continue; }
+        delete byId[w.__id];
+        var patch = {}, changed = false;
+        cols.forEach(function(c) { if (c === '__id') return; var nv = w[c] === undefined ? null : w[c]; if (!SAME(nv, h[c])) { patch[c] = nv; changed = true; } });
+        if (changed) { await trx(t).where({ userEmail: email, __id: w.__id }).update(patch); stats.updated++; }
+      }
+      if (ins.length) { await trx.batchInsert(t, ins, 300); stats.inserted += ins.length; }
+      var gone = Object.keys(byId);
+      for (var g = 0; g < gone.length; g += 500) { await trx(t).where({ userEmail: email }).whereIn('__id', gone.slice(g, g + 500)).del(); }
+      stats.deleted += gone.length;
+    }
+    // plain values and free-form parts: per owner record
+    var VCOLS = ['field', 'kind', 'pos', 'key', 'type', 'value'], NCOLS = ['id', 'field', 'parentNode', 'pos', 'key', 'kind', 'value'];
+    async function perOwner(table, list, sigCols) {
+      var have = groupBy(await trx(table).where({ userEmail: email }), ownerKey), want = groupBy(list, ownerKey);
+      var owners = Object.keys(Object.assign({}, have, want));
+      for (var k = 0; k < owners.length; k++) {
+        var o = owners[k], hv = have[o] || [], wv = want[o] || [];
+        if (setSig(hv, sigCols) === setSig(wv, sigCols)) continue;
+        var p = o.split('|');
+        if (hv.length) { await trx(table).where({ userEmail: email, ownerTable: p[0], ownerId: p[1] }).del(); stats.deleted += hv.length; }
+        if (wv.length) { await trx.batchInsert(table, wv, 500); stats.inserted += wv.length; }
+      }
+    }
+    await perOwner('af_values', d.values, VCOLS);
+    await perOwner('af_nodes', d.nodes, NCOLS);
+  });
+  return stats;
 }
 
 async function load(knex, email) {

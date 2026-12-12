@@ -26,6 +26,14 @@ module.exports = {
   // Publish order is worked out for you: a table before the dropdowns that
   // point at it, lists last.
   documents: [
+    // ArchFlow pages (2026-12-12): each menu page is a screen document whose one node is the "component" control
+    // (@xeplr/ui-factory 1.35) - the app hands in its own page under the name "archflow" (ui/src/pages/ArchFlowApp.jsx).
+    require('./archflow_pages/archflow-workspace.screen.json'),
+    require('./archflow_pages/archflow-projects.screen.json'),
+    require('./archflow_pages/archflow-templates.screen.json'),
+    require('./archflow_pages/archflow-tpl.screen.json'),
+    require('./archflow_pages/archflow-library.screen.json'),
+    require('./archflow_pages/archflow-profile.screen.json'),
     require('./task/task-edit.screen.json'),
     require('./task/task-list.screen.json'),
     require('./client/client-edit.screen.json'),

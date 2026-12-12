@@ -377,9 +377,20 @@
     }
   ],
   "webOnly": [
-    { "path": "/af/:page", "menu": "Clients", "reason": "The whole ArchFlow HTML application (7 Dec), unchanged, inside xeplr: the owner wants it to open and work exactly as the HTML did. Its data is saved through /api/archflow/state into archflow_state (xeplr migration)." },
-    { "path": "/clients", "menu": "Clients", "reason": "ArchFlow's own Clients page in the look of the HTML app (the owner chose own screens over designer screens on 2026-12-10); its records are xeplr's client_list / project_list." },
-    { "path": "/clients/new", "reason": "ArchFlow's two-step Create New Engagement (client, then project details) in the HTML app's look; saves through xeplr's client_edit and project_edit screens." },
+    {
+      "path": "/af/:page",
+      "menu": "Clients",
+      "reason": "Each ArchFlow menu page is a xeplr screen document (api/screens/archflow_pages, e.g. archflow_projects) drawn by FactoryScreen; its one node is the component control (@xeplr/ui-factory 1.35) that draws the ArchFlow page, so its look and flow stay exactly as before. Web only because the component is."
+    },
+    {
+      "path": "/clients",
+      "menu": "Clients",
+      "reason": "ArchFlow's own Clients page in the look of the HTML app (the owner chose own screens over designer screens on 2026-12-10); its records are xeplr's client_list / project_list."
+    },
+    {
+      "path": "/clients/new",
+      "reason": "ArchFlow's two-step Create New Engagement (client, then project details) in the HTML app's look; saves through xeplr's client_edit and project_edit screens."
+    },
     {
       "path": "/home",
       "menu": "Home",

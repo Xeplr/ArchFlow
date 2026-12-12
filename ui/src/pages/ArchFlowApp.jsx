@@ -9,6 +9,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import { authFetch } from '@xeplr/ui-account'
+import { FactoryScreen } from '@xeplr/ui-factory'
+import { factory } from '../api/factory.js'
 
 // The HTML's own menu, in its own order: rail path → the HTML's page.
 export const ARCHFLOW_PAGES = ['workspace', 'projects', 'templates', 'proposals', 'libraries', 'tpl', 'library', 'profile']
@@ -44,7 +46,27 @@ async function loadAfterSaves() {
   return authFetch('/api/archflow/state')
 }
 
+// XEPLR JSON SCREENS (2026-12-12): each ArchFlow menu page is a xeplr screen document (api/screens/archflow_pages/,
+// e.g. archflow_projects) whose one node is the "component" control (@xeplr/ui-factory 1.35). This page loads that
+// document and FactoryScreen draws it; the document names the component "archflow", handed in below = the page as it
+// was (ArchFlowPage), so it looks and works exactly the same. If the document cannot be loaded, the page is drawn directly.
+const COMPONENTS = { archflow: ArchFlowPage }
 export default function ArchFlowApp() {
+  const { page = 'workspace' } = useParams()
+  const [doc, setDoc] = useState(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let alive = true
+    factory.loadScreen('archflow_' + page).then((d) => { if (alive) { setDoc(d); setFailed(false) } }, () => { if (alive) setFailed(true) })
+    return () => { alive = false }
+  }, [page])
+  if (failed) return <ArchFlowPage />
+  if (!doc) return null
+  return <FactoryScreen document={doc} {...factory.screenProps} components={COMPONENTS} />
+}
+
+// export default function ArchFlowApp() {   (before 2026-12-12: this was the page itself)
+function ArchFlowPage() {
   const { page = 'workspace' } = useParams()
   const location = useLocation()
   const frame = useRef(null)
