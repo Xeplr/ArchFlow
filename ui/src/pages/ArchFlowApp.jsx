@@ -118,11 +118,53 @@ function ArchFlowPage() {
         const h = win.location.hash || ''
         if (window.location.pathname.indexOf('/af/') !== 0) return
         if (h && h !== window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + h)
+        // XEPLR 2026-12-12: inside a project the project menu replaces xeplr's menu (on a computer; see index.css)
+        document.documentElement.classList.toggle('af-in-project', /^#\/project\//.test(h))
       } catch (e) { /* not the HTML page */ }
     }
     win.addEventListener('hashchange', copy)
     copy()
   }
+
+  useEffect(() => () => document.documentElement.classList.remove('af-in-project'), [])
+  // XEPLR 2026-12-12: on a phone, xeplr's ☰ inside a project opens the PROJECT menu (the page shows it), not the app menu
+  useEffect(() => {
+    const onMenu = (e) => {
+      if (!document.documentElement.classList.contains('af-in-project')) return
+      const t = e.target && e.target.closest && e.target.closest('.xeplr-nav-drawer-toggle, .xeplr-nav-drawer-burger')
+      if (!t) return
+      // 2026-12-12 (bug the user found): the « inside xeplr's open menu must still CLOSE that menu – only the ☰ of a closed menu opens the project menu
+      // if (t.closest('.xeplr-nav-drawer')) return   (first try: the ☰ sits inside the drawer too)
+      const dr = t.closest('.xeplr-nav-drawer')
+      if (dr && !dr.classList.contains('xeplr-nav-drawer-collapsed')) return   // menu is open: let « close it
+      const tg = t.closest('.xeplr-nav-drawer-toggle')
+      if (tg && tg.getAttribute('aria-expanded') === 'true') return
+      const win = frame.current && frame.current.contentWindow
+      if (!win) return
+      e.preventDefault(); e.stopPropagation()
+      win.postMessage({ af: 'pm-open' }, window.location.origin)
+    }
+    document.addEventListener('click', onMenu, true)
+    return () => document.removeEventListener('click', onMenu, true)
+  }, [])
+  // XEPLR 2026-12-12 (user): on a phone the project menu reaches the very top of the screen. While it is open the frame covers the
+  // whole screen (above xeplr's top bar); the page inside moves down by the same amount, so nothing jumps.
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (e.origin !== window.location.origin || !e.data || e.data.af !== 'pm-full') return
+      const f = frame.current; const win = f && f.contentWindow
+      if (!f || !win || e.source !== win) return
+      if (e.data.on) {
+        const r = f.getBoundingClientRect(), top = Math.round(r.top), left = Math.round(r.left)
+        f.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2000'
+        win.postMessage({ af: 'pm-full-top', top, left }, window.location.origin)
+      } else {
+        f.style.cssText = ''
+      }
+    }
+    window.addEventListener('message', onMsg)
+    return () => { window.removeEventListener('message', onMsg); if (frame.current) frame.current.style.cssText = '' }
+  }, [])
 
   if (error) return <div className="app-error">Could not open ArchFlow — {error}</div>
   if (!ready) return null

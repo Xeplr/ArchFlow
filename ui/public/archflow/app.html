@@ -2061,6 +2061,9 @@
   .ne-crumb{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px;color:#6f655d}
   .ne-crumb a{color:#4a423c;text-decoration:none}
   .ne-crumb a:hover{text-decoration:underline}
+  /* 2026-12-12: the current view in the path */
+  .ne-crumb b{color:#2b2521;font-weight:600}.ne-crumb a[data-mode]{text-decoration:underline;text-underline-offset:2px}
+  .ne-crumb a.ne-bk{text-decoration:none;font-size:16px;padding:2px 4px;margin-right:-4px}
   .ne-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 28px;border:1px solid #e1dcc8;border-radius:14px;background:linear-gradient(90deg,#f1efe3,#e8e8d6)}
   .ne-head h1{font-family:var(--serif);font-weight:600;font-size:32px;margin:0;color:#2b2521}
   .ne-head p{margin:4px 0 0;font-size:14px;color:#4a423c}
@@ -2153,6 +2156,13 @@
     .cl-tr{grid-template-columns:1fr auto 40px}.cl-tr .cl-st{grid-column:1/-1;order:3;font-size:13px}.cl-tr.hd{display:none}
     .ne-head{flex-direction:column;align-items:flex-start}.ne-grid,.ne-cg,.ne-share,.ne-2{grid-template-columns:1fr}.ne-share img{justify-self:center}
     .ne-foot{left:0}.ne-side{order:-1}
+    /* 2026-12-12: the client list card fits the screen (long emails made the column wider than a phone and cut its right edge) */
+    .ne-grid{grid-template-columns:minmax(0,1fr) !important}.ne-grid > *{min-width:0}.ne-list *{overflow-wrap:anywhere}
+    /* 2026-12-12: Existing client, the client list comes first; the empty "Pick a client" picture is hidden; a picked client's details show below the list */
+    .ne-grid:has(.ne-list) .ne-side{order:0}
+    .ne-grid:has(.ne-list) .ne-side:not(:has(.ne-det)){display:none}
+    /* 2026-12-12: New client, the form comes first; the "A new engagement begins" picture is hidden on phone and tablet */
+    .ne-grid:has(.ne-f) > .ne-side{display:none}
   }
 
   .ne-side img,.ne-share img{-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent 100%)}
@@ -6079,6 +6089,9 @@
   .a2-side button i{font-style:normal;font-size:12px;color:#8a7f72}
   .a2-side svg{width:16px;height:16px;color:#8a7f72;flex:none}
   .a2-side .a2-addf{margin-top:6px;border-top:1px solid #f1ece2;border-radius:0;color:#45452a;font-weight:600}
+  /* XEPLR 2026-12-12: Upload – two big choices */
+  .a2-upc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.a2-upc button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:120px;padding:18px;border:1px solid #e3dccf;border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer}.a2-upc button:hover{border-color:#45452a;box-shadow:0 0 0 3px rgba(69,69,42,.08)}.a2-upc svg{width:26px;height:26px;color:#45452a}.a2-upc b{font-size:16px;color:#2b2521}.a2-upc small{font-size:13px;line-height:1.4;color:#6f655d}
+  @media (max-width:560px){.a2-upc{grid-template-columns:1fr}.a2-upc button{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.a2-upc small{flex-basis:100%}}
   /* XEPLR (2026-12-11): Documents by place: breadcrumb, folder cards, type filter */
   .a2-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 14px;font-size:14px;color:#6b6358}
   .a2-crumb button{border:0;background:none;padding:4px 6px;border-radius:6px;font:inherit;color:#45452a;font-weight:600;cursor:pointer}
@@ -6945,7 +6958,10 @@
     .cq-r > span:nth-child(2){grid-column:2;grid-row:1}
     .cq-cv,.cq-fc{grid-column:1 / -1}
     .cq-a{grid-column:1 / -1;justify-content:flex-start}
-    .cq-new{width:100%;justify-content:center}
+    /* .cq-new{width:100%;justify-content:center}   (2026-12-12, user: should not cover the full width, a normal button) */
+    .cq-new{height:40px;padding:0 14px;font-size:14px;flex:none;white-space:nowrap}
+    /* .cq-ch{flex-wrap:nowrap}.cq-ch h3{min-width:0}   (the heading broke into two lines) */
+    .cq-ch{flex-wrap:wrap;row-gap:10px}.cq-ch h3{white-space:nowrap}
   }
   .cq{padding-top:16px}
   .cq-tp{display:inline-block;margin:0 0 5px;padding:2px 9px;border-radius:99px;background:#eef0e2;color:#45452a;font-style:normal;font-size:12px;font-weight:600}
@@ -11030,7 +11046,9 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
   function drawClients(u, q){
     wsUser(u);
     var d = clData(u); q = (q || '').toLowerCase();
-    var rows = d.clients.map(function(c){
+    // var rows = d.clients.map(function(c){
+    // 2026-12-12 (user: "newest to oldest, top to bottom"): clients are listed like Projects, the newest first
+    var rows = d.clients.slice().sort(function(a, b){ return String(a.created || '') < String(b.created || '') ? 1 : -1; }).map(function(c){
       var e = d.engs.filter(function(x){ return x.clientId === c.id; }).sort(function(a, b){ return a.created < b.created ? 1 : -1; })[0];
       // return { c:c, e:e };
       // XEPLR (2026-12-11): once the project has started, the row shows the PROJECT's real stage and status (the same as
@@ -11102,7 +11120,13 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       var n = k + 1, cls = n === st ? 'on' : n < st ? 'done' : '';
       return (k ? '<span class="ne-line' + (n <= st ? ' done' : '') + '"></span>' : '') + '<div class="ne-step ' + cls + '"><i>' + (n < st ? '&#10003;' : n) + '</i>' + t + '</div>';
     }).join('') + '</div>';
-    var h = '<div class="ne"><div class="ne-crumb"><a href="#/workspace" data-back="#/workspace">&larr; Clients</a><span>/ Create New Engagement</span></div>'
+    /* 2026-12-12 (old line): var h = '<div class="ne"><div class="ne-crumb"><a href="#/workspace" data-back="#/workspace">&larr; Clients</a><span>/ Create New Engagement</span></div>' */
+    /* now: the path names the view too (Clients / Create New Engagement / Existing client or New client); on New client, Create New Engagement goes back to Existing client */
+    var crumbEnd = st !== 1 ? '<span>/ Create New Engagement</span>' : (NE.mode === 'new' && d.clients.length ? '<span>/</span><a href="#/clients/new" data-mode="existing">Create New Engagement</a><span>/</span><b>New client</b>' : '<span>/ Create New Engagement</span><span>/</span><b>' + (NE.mode === 'new' ? 'New client' : 'Existing client') + '</b>');
+    /* 2026-12-12 (old line): var h = '<div class="ne"><div class="ne-crumb"><a href="#/workspace" data-back="#/workspace">&larr; Clients</a>' + crumbEnd + '</div>' */
+    /* now: on New client the arrow goes back one step, to Existing client; the word Clients still goes to Clients */
+    var crumbStart = st === 1 && NE.mode === 'new' && d.clients.length ? '<a href="#/clients/new" data-mode="existing" class="ne-bk" aria-label="Back to Existing client" title="Back to Existing client">&larr;</a><a href="#/workspace" data-back="#/workspace">Clients</a>' : '<a href="#/workspace" data-back="#/workspace">&larr; Clients</a>';
+    var h = '<div class="ne"><div class="ne-crumb">' + crumbStart + crumbEnd + '</div>'
       + '<div class="ne-head"><div><h1>Create New Engagement</h1><p>Add a new client or select an existing client to start a new project engagement.</p></div>' + stepper + '</div>';
     var foot = '';
     var client = NE.client && d.clients.find(function(c){ return c.id === NE.client; });
@@ -11166,7 +11190,17 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
     h += '<div class="ne-foot">' + foot + '</div></div>';
     $('ws-main').innerHTML = h;
     // wiring
-    document.querySelectorAll('[data-mode]').forEach(function(b){ b.onclick = function(){ NE.mode = b.dataset.mode; drawNewEng(current()); }; });
+    /* 2026-12-12 (old line): document.querySelectorAll('[data-mode]').forEach(function(b){ b.onclick = function(){ NE.mode = b.dataset.mode; drawNewEng(current()); }; }); */
+    /* now: going to New client adds a step to the browser history, so the browser / phone Back button returns to Existing client */
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.onclick = function(e){ if (e) e.preventDefault();
+      var m = b.dataset.mode;
+      if (m === 'existing' && history.state && history.state.neMode === 'new') { history.back(); return; }
+      if (m === 'new' && NE.mode !== 'new') { try { history.pushState({ neMode:'new' }, '', location.href); } catch(e){} }
+      NE.mode = m; drawNewEng(current());
+    }; });
+    if (!window.__neBack) { window.__neBack = true; window.addEventListener('popstate', function(e){
+      if (location.hash === '#/clients/new' && NE.mode === 'new' && !(e.state && e.state.neMode === 'new') && clData(current()).clients.length) { NE.mode = 'existing'; drawNewEng(current()); }
+    }); }
     document.querySelectorAll('[data-cli]').forEach(function(b){ b.onclick = function(){ NE.client = +b.dataset.cli; drawNewEng(current()); }; });
     var qi = $('ne-q'); if (qi) qi.oninput = function(){ var pos = qi.selectionStart; NE.q = qi.value; drawNewEng(current()); var n = $('ne-q'); n.focus(); n.setSelectionRange(pos, pos); };
     var keep = function(){
@@ -12944,7 +12978,9 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
   var PJL = { f:'all', q:'' };
   function drawProjects(u){
     wsUser(u); $('ws-main').classList.remove('site'); $('ws-main').classList.add('epm');
-    var all = wkList().slice().sort(function(a, b){ return a.created < b.created ? 1 : -1; });
+    // var all = wkList().slice().sort(function(a, b){ return a.created < b.created ? 1 : -1; });
+    // 2026-12-12 (user): a project marked pinned stays at the top; the rest newest to oldest
+    var all = wkList().slice().sort(function(a, b){ if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1; return a.created < b.created ? 1 : -1; });
     // var prog = function(W){ var un = []; (W.phases || []).forEach(function(P){ P.tasks.forEach(function(t){ un = un.concat(t.subs && t.subs.length ? t.subs : [t]); }); }); return un.length ? Math.round(un.filter(function(x){ return x.done; }).length * 100 / un.length) : 0; };
     // XEPLR (2026-12-11): counted like the project page — the enquiry phase is not part of the work — so every page shows the same %.
     var prog = function(W){ var PH = (W.phases || []).filter(function(P){ return P.id !== 'pre'; }); if (!PH.length) PH = W.phases || []; var un = []; PH.forEach(function(P){ P.tasks.forEach(function(t){ un = un.concat(t.subs && t.subs.length ? t.subs : [t]); }); }); return un.length ? Math.round(un.filter(function(x){ return x.done; }).length * 100 / un.length) : 0; };
@@ -13498,7 +13534,10 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
     if (S.tab === 'phases') {
       // var P = W.phases.find(function(x){ return x.id === S.ph; }) || cur, K = P ? phK(P) : null;   (before 2026-12-07)
       var P = WPH.find(function(x){ return x.id === S.ph; }) || cur, K = P ? phK(P) : null;
-      h += '<section class="pv2-c pv2-wf"><div class="pv2-ch"><h3>' + svgI(IC.layers) + 'Workflow</h3><button class="pv2-sb" data-addph>' + svgI(IC.plus) + 'Add phase</button></div><div class="pv2-steps">' + WPH.map(function(Q, i){ var k = phK(Q); return '<button data-ph="' + Q.id + '" class="' + (k.st === 'Completed' ? 'done' : '') + (Q === cur ? ' now' : '') + (Q === P ? ' sel' : '') + '"><i>' + (k.st === 'Completed' ? tk : i + 1) + '</i><span>' + esc(Q.name) + '</span>' + (W.fromProposal && Q.inProposal === false ? '<em class="ph-np">Not in proposal</em>' : '') + '</button>'; }).join('') + '</div></section>'
+      // h += '<section class="pv2-c pv2-wf"><div class="pv2-ch"><h3>' + svgI(IC.layers) + 'Workflow</h3><button class="pv2-sb" data-addph>' + svgI(IC.plus) + 'Add phase</button></div><div class="pv2-steps">'
+      // 2026-12-12 (user's reference): "Project Workflow", a short line (phases · % done) and Edit Workflow (rename, reorder, add, remove phases); Add phase is inside it
+      var wfA = 0, wfN = 0; WPH.forEach(function(Q){ var k = phK(Q); wfA += k.a; wfN += k.n; });
+      h += '<section class="pv2-c pv2-wf"><div class="pv2-ch"><div class="wf-tt"><h3>' + svgI(IC.layers) + 'Project Workflow</h3><small>' + WPH.length + ' phase' + (WPH.length === 1 ? '' : 's') + ' · ' + (wfA ? Math.round(wfN * 100 / wfA) : 0) + '% completed</small></div><button class="pv2-sb" data-wfedit>' + svgI('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'Edit Workflow</button></div><div class="pv2-steps">' + WPH.map(function(Q, i){ var k = phK(Q); return '<button data-ph="' + Q.id + '" class="' + (k.st === 'Completed' ? 'done' : '') + (Q === cur ? ' now' : '') + (Q === P ? ' sel' : '') + '"><i>' + (k.st === 'Completed' ? tk : i + 1) + '</i><span>' + esc(Q.name) + '</span>' + (W.fromProposal && Q.inProposal === false ? '<em class="ph-np">Not in proposal</em>' : '') + '</button>'; }).join('') + '</div></section>'
         + '<section class="pv2-pt"><div class="pt-left">' + hierCard() + '<aside class="pv2-c pv2-pl">' + WPH.map(function(Q, i){ var k = phK(Q); return '<button data-ph="' + Q.id + '" class="' + (Q === P ? 'on' : '') + '"><i class="' + (k.st === 'Completed' ? 'done' : Q === cur ? 'now' : '') + '">' + (k.st === 'Completed' ? tk : i + 1) + '</i><span><b>' + esc(Q.name) + '</b><small>' + k.st + (W.fromProposal && Q.inProposal === false ? ' · Not in proposal' : '') + '</small></span><em>' + k.a + '</em></button>'; }).join('') + '</aside></div>'
         + (S.hn ? hnCard() : P ? '<div class="pv2-pd pd-wrap"><div class="pd-two"><div class="pv2-c pd-tasks"><div class="pv2-ch"><div><h2>' + esc(P.name) + '</h2><small>' + (P.start || P.end ? (P.start ? fmtD(P.start) + ' ' + new Date(P.start).getFullYear() : '…') + ' – ' + (P.end ? fmtD(P.end) + ' ' + new Date(P.end).getFullYear() : '…') + ' · ' : '') + K.n + ' of ' + K.a + ' tasks done</small></div><span class="pv2-pill ' + (K.st === 'Completed' ? 'ok' : K.st === 'In progress' ? 'ip' : '') + '">' + K.st + (K.a ? ' · ' + K.pct + '%' : '') + '</span>' + '<button class="cp-b ol" data-addtask="' + P.id + '">' + svgI(IC.plus) + 'Add task</button>' + '</div>'
           + (function(){ var nT2 = P.tasks.length, nC = (P.checklist || []).length, nF = allDocs().filter(function(d){ return d.phase === P.id; }).length, pin = S.pin2 || 'tasks';
@@ -13872,19 +13911,28 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       if ((b = e.target.closest('[data-chk]'))) { var cq = b.dataset.chk.split('|'), CP = W.phases.find(function(x){ return x.id === cq[0]; }), CI = CP && (CP.checklist || []).find(function(x){ return x.id === cq[1]; }); if (CI) { CI.done = !CI.done; CI.at = CI.done ? new Date().toISOString() : ''; if (CI.done) W.msgs.push({ id:nid(), at:CI.at, from:'me', via:'Message', phase:CP.id, text:'Checked: ' + CI.name }); save(); } return; }
       if ((b = e.target.closest('[data-chkdel]'))) { var dq = b.dataset.chkdel.split('|'), DP = W.phases.find(function(x){ return x.id === dq[0]; }); if (DP) { DP.checklist = DP.checklist.filter(function(x){ return x.id !== dq[1]; }); save(); } return; }
       if ((b = e.target.closest('[data-chkadd]'))) { var AP2 = W.phases.find(function(x){ return x.id === b.dataset.chkadd; }); afModal('Add checklist items', [{ label:'Items (one per line)', area:true, req:true }], function(v){ AP2.checklist = AP2.checklist || []; String(v[0]).split('\n').map(function(x){ return x.trim(); }).filter(Boolean).forEach(function(nm){ AP2.checklist.push({ id:nid(), name:nm, done:false }); }); save(); }, { primary:'Add' }); return; }
-      if ((b = e.target.closest('[data-phfile]'))) { var fq = b.dataset.phfile.split('|'), FP = W.phases.find(function(x){ return x.id === fq[1]; }); afPick({ folder:fq[0] === 'folder' }, function(fs){ if (!fs.length) return; var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
-          W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:FP.id, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' file' + (fs.length === 1 ? '' : 's')), files:fs }); save(); }); return; }
+//       if ((b = e.target.closest('[data-phfile]'))) { var fq = b.dataset.phfile.split('|'), FP = W.phases.find(function(x){ return x.id === fq[1]; }); afPick({ folder:fq[0] === 'folder' }, function(fs){ if (!fs.length) return; var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
+//           W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:FP.id, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' file' + (fs.length === 1 ? '' : 's')), files:fs }); save(); }); return; }
+      // XEPLR 2026-12-12 (user): phase files go through the same upload (which folder, named and numbered); the message keeps the files.
+      if ((b = e.target.closest('[data-phfile]'))) { var fq = b.dataset.phfile.split('|'), FP = W.phases.find(function(x){ return x.id === fq[1]; }); AF2.upload(AFX(), { kind:fq[0] === 'folder' ? 'folder' : 'files', phase:FP.id, done:function(fs, where){ var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
+          W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:FP.id, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' file' + (fs.length === 1 ? '' : 's')) + ' to ' + where, files:fs }); save(); } }); return; }
       if ((b = e.target.closest('[data-phedit]'))) { var EP = W.phases.find(function(x){ return x.id === b.dataset.phedit; }); afModal('Phase details · ' + EP.name, [{ label:'Start date', type:'date', value:EP.start || '', half:true }, { label:'End date', type:'date', value:EP.end || '', half:true }, { label:'Phase lead', options:people, value:EP.lead || 'You' }, { label:'Notes', area:true, opt:true, value:EP.note || '' }], function(v){ EP.start = v[0]; EP.end = v[1]; EP.lead = v[2]; EP.note = v[3]; save(); }, { primary:'Save' }); return; }
       if ((b = e.target.closest('[data-pin]'))) { S.pin = b.dataset.pin; drawWork2(u, id); return; }
       if ((b = e.target.closest('[data-cf2]'))) { S.cf = b.dataset.cf2; drawWork2(u, id); return; }
       var keepDraft = function(){ document.querySelectorAll('[data-ck]').forEach(function(x){ S.draft[x.dataset.ck] = x.value; }); };
       if ((b = e.target.closest('[data-att]'))) { var q2 = b.dataset.att.split('|'); keepDraft();
         if (q2[0] === 'shot') { afPick({ accept:'image/*' }, function(fs){ if (!fs[0] || !fs[0].data) return; afMarkup(fs[0].data, fs[0].name, function(f2, note){ S.pend[q2[1]] = (S.pend[q2[1]] || []).concat([f2]); if (note) S.draft[q2[1]] = ((S.draft[q2[1]] || '') + ' ' + note).trim(); drawWork2(u, id); }); }); return; }
+        // afPick({ folder:q2[0] === 'folder', accept:{ media:'image/*,video/*', camera:'image/*', audio:'audio/*' }[q2[0]], capture:q2[0] === 'camera' }, function(fs){ S.pend[q2[1]] = (S.pend[q2[1]] || []).concat(fs); drawWork2(u, id); if (fs.some(function(x){ return x.big; })) mpToast('Files over 12 MB are listed by name only'); }); return; }
+        // XEPLR 2026-12-12 (user): Attach files / Upload folder ask which folder and are named and numbered too; photo, camera and voice stay one tap.
+        if (q2[0] === 'files' || q2[0] === 'folder') { AF2.upload(AFX(), { kind:q2[0], phase:q2[1] === 'all' ? (S.cf || (cur && cur.id)) : q2[1], done:function(fs){ S.pend[q2[1]] = (S.pend[q2[1]] || []).concat(fs); wkPut(W); drawWork2(u, id); } }); return; }
         afPick({ folder:q2[0] === 'folder', accept:{ media:'image/*,video/*', camera:'image/*', audio:'audio/*' }[q2[0]], capture:q2[0] === 'camera' }, function(fs){ S.pend[q2[1]] = (S.pend[q2[1]] || []).concat(fs); drawWork2(u, id); if (fs.some(function(x){ return x.big; })) mpToast('Files over 12 MB are listed by name only'); }); return; }
       if ((b = e.target.closest('[data-pclr]'))) { keepDraft(); S.pend[b.dataset.pclr] = []; drawWork2(u, id); return; }
       if ((b = e.target.closest('[data-mk]'))) { var F = FREG[b.dataset.mk]; if (!F) return; afMarkup(F.data, F.name, function(f2, note){ W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:F._ph || (cur && cur.id), task:F._task || '', text:'Marked up “' + F.name + '”' + (note ? ' — ' + note : ''), files:[f2] }); save(); }); return; }
-      if ((b = e.target.closest('[data-tfile]'))) { var g2 = find(b.dataset.tfile), asF = confirm('Upload a whole folder?\n\nOK = folder (keeps its files and names)\nCancel = choose files'); afPick({ folder:asF }, function(fs){ if (!fs.length) return; g2.T.files = (g2.T.files || []).concat(fs); var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
-          W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:g2.P.id, task:g2.T.name, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' document' + (fs.length === 1 ? '' : 's')), files:fs }); S.open = g2.T.id; save(); }); return; }
+//       if ((b = e.target.closest('[data-tfile]'))) { var g2 = find(b.dataset.tfile), asF = confirm('Upload a whole folder?\n\nOK = folder (keeps its files and names)\nCancel = choose files'); afPick({ folder:asF }, function(fs){ if (!fs.length) return; g2.T.files = (g2.T.files || []).concat(fs); var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
+//           W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:g2.P.id, task:g2.T.name, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' document' + (fs.length === 1 ? '' : 's')), files:fs }); S.open = g2.T.id; save(); }); return; }
+      // XEPLR 2026-12-12 (user): task files: the same two buttons (files / folder) instead of the OK / Cancel box, then which folder; named and numbered.
+      if ((b = e.target.closest('[data-tfile]'))) { var g2 = find(b.dataset.tfile); AF2.upload(AFX(), { phase:g2.P.id, task:g2.T.name, done:function(fs, where){ g2.T.files = (g2.T.files || []).concat(fs); var dn = fs[0].path && fs[0].path.indexOf('/') > 0 ? fs[0].path.split('/')[0] : '';
+          W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:g2.P.id, task:g2.T.name, text:'Uploaded ' + (dn ? 'folder “' + dn + '” (' + fs.length + ' files)' : fs.length + ' document' + (fs.length === 1 ? '' : 's')) + ' to ' + where, files:fs }); S.open = g2.T.id; save(); } }); return; }
       if ((b = e.target.closest('[data-emot]'))) { keepDraft(); S.emo = S.emo === b.dataset.emot ? '' : b.dataset.emot; S.attm = ''; drawWork2(u, id); return; }
       if ((b = e.target.closest('[data-attm]'))) { keepDraft(); S.attm = S.attm === b.dataset.attm ? '' : b.dataset.attm; S.emo = ''; drawWork2(u, id); return; }
       if ((b = e.target.closest('[data-emo]'))) { var eq = b.dataset.emo.split('|'); keepDraft(); S.draft[eq[0]] = (S.draft[eq[0]] || '') + eq[1]; drawWork2(u, id); var tx = document.querySelector('[data-ck="' + eq[0] + '"]'); if (tx) { tx.focus(); tx.selectionStart = tx.selectionEnd = tx.value.length; } return; }
@@ -13951,6 +13999,39 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       if ((b = e.target.closest('[data-tdone]'))) { var f = find(b.dataset.tdone), on = !tDone(f.T); units(f.T).forEach(function(x){ x.done = on; }); f.T.done = on; f.T.prog = on ? 100 : 0; f.T.doneOn = on ? new Date().toISOString() : ''; W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:f.P.id, task:f.T.name, text:on ? 'Task completed' : 'Task re-opened' }); save(); return; }
       if ((b = e.target.closest('[data-sdone]'))) { var g = find(b.dataset.sdone); g.Z.done = !g.Z.done; g.T.done = g.T.subs.every(function(x){ return x.done; }); save(); return; }
       if ((b = e.target.closest('[data-topen]'))) { S.open = S.open === b.dataset.topen ? '' : b.dataset.topen; drawWork2(u, id); return; }
+      // 2026-12-12: Edit Workflow – one popup: rename, move up / down, remove (only a phase without tasks), add; saved together and recorded
+      if (e.target.closest('[data-wfedit]')) {
+        if (!document.getElementById('wfe-css')) { var cs = document.createElement('style'); cs.id = 'wfe-css'; cs.textContent = '.wf-tt{display:flex;flex-direction:column;gap:2px}.wf-tt small{margin-left:30px;font-size:12.5px;color:#7a6f63}'
+          + '.wfe-l{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}.wfe-r{display:flex;align-items:center;gap:8px}.wfe-r > i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#f1eedf;font-style:normal;font-size:12.5px;font-weight:600;color:#45452a}'
+          + '.wfe-r input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #e0d8c8;border-radius:10px;font:inherit;font-size:16px;background:#fff}.wfe-r small{flex:none;font-size:12px;color:#8a7f72;min-width:52px;text-align:right}'
+          + '.wfe-r button{flex:none;width:36px;height:36px;border:1px solid #e0d8c8;border-radius:9px;background:#fff;font-size:15px;color:#45452a;cursor:pointer}.wfe-r button:disabled{opacity:.35;cursor:not-allowed}.wfe-r button.del:not(:disabled):hover{border-color:#b3412e;color:#b3412e}'
+          + '.wfe-add{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:1px dashed #cdc3b0;border-radius:10px;background:none;font:inherit;font-size:14px;color:#45452a;cursor:pointer;width:100%}.wfe-add:hover{background:#faf8f3}'
+          + '.wfe-ft{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #eee6d8}.wfe-ft button{height:42px;padding:0 18px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.wfe-ft .x{border:1px solid #e0d8c8;background:#fff;color:#2b2521}.wfe-ft .ok{border:0;background:#45452a;color:#fff}'
+          + '.wfe-note{margin:0 0 12px;font-size:13px;color:#6f655d}@media (max-width:560px){.wfe-r small{display:none}.wfe-r{gap:6px}.wfe-r button{width:34px;height:34px}}'; document.head.appendChild(cs); }
+        var RW = WPH.map(function(Q){ return { id:Q.id, name:Q.name, n:Q.tasks.length, Q:Q }; });
+        var md = document.createElement('div'); md.className = 'af-m a2-m'; document.body.appendChild(md);
+        var drawE = function(){ md.innerHTML = '<div class="a2-mb"><div class="a2-mh"><h3>Edit workflow</h3><button class="a2-ix" data-wfx aria-label="Close">&times;</button></div><div class="a2-mbd"><p class="wfe-note">Rename, reorder, add or remove phases. A phase that has tasks cannot be removed.</p><div class="wfe-l">'
+          + RW.map(function(r, i){ return '<div class="wfe-r" data-i="' + i + '"><i>' + (i + 1) + '</i><input value="' + esc(r.name) + '" placeholder="Phase name" aria-label="Phase ' + (i + 1) + ' name"><small>' + (r.n ? r.n + ' task' + (r.n === 1 ? '' : 's') : 'No tasks') + '</small><button type="button" data-wfm="-1" aria-label="Move up"' + (i ? '' : ' disabled') + '>&uarr;</button><button type="button" data-wfm="1" aria-label="Move down"' + (i < RW.length - 1 ? '' : ' disabled') + '>&darr;</button><button type="button" class="del" data-wfd aria-label="Remove phase"' + (r.n ? ' disabled title="This phase has tasks"' : '') + '>&times;</button></div>'; }).join('')
+          + '</div><button type="button" class="wfe-add" data-wfa>+ Add phase</button><div class="wfe-ft"><button type="button" class="x" data-wfx>Cancel</button><button type="button" class="ok" data-wfs>Save workflow</button></div></div></div>'; };
+        var keepE = function(){ [].forEach.call(md.querySelectorAll('.wfe-r'), function(rw){ RW[+rw.dataset.i].name = rw.querySelector('input').value; }); };
+        drawE();
+        md.addEventListener('click', function(ev){ var t = ev.target;
+          if (t === md || t.closest('[data-wfx]')) { md.remove(); return; }
+          var rw = t.closest('.wfe-r'), i = rw ? +rw.dataset.i : -1;
+          if (t.closest('[data-wfm]')) { keepE(); var j = i + +t.closest('[data-wfm]').dataset.wfm; if (j < 0 || j >= RW.length) return; var tmp = RW[i]; RW[i] = RW[j]; RW[j] = tmp; drawE(); return; }
+          if (t.closest('[data-wfd]')) { keepE(); if (RW[i].n) return; RW.splice(i, 1); drawE(); return; }
+          if (t.closest('[data-wfa]')) { keepE(); RW.push({ id:'', name:'', n:0 }); drawE(); var ins = md.querySelectorAll('.wfe-r input'); if (ins.length) ins[ins.length - 1].focus(); return; }
+          if (t.closest('[data-wfs]')) { keepE(); var bad = RW.find(function(r){ return !String(r.name).trim(); }); if (bad) { mpToast('Every phase needs a name'); var bi = md.querySelectorAll('.wfe-r input')[RW.indexOf(bad)]; if (bi) bi.focus(); return; }
+            var ch = []; RW.forEach(function(r, k){ if (!r.Q) ch.push('added ' + r.name.trim()); else if (r.Q.name !== r.name.trim()) ch.push(r.Q.name + ' renamed to ' + r.name.trim()); });
+            WPH.forEach(function(Q){ if (!RW.some(function(r){ return r.Q === Q; })) ch.push('removed ' + Q.name); });
+            var before = WPH.map(function(Q){ return Q.id; }).join(','), NEWL = RW.map(function(r){ if (r.Q) { r.Q.name = r.name.trim(); return r.Q; } return { id:nid(), name:r.name.trim(), tasks:[] }; });
+            if (!ch.length && NEWL.map(function(Q){ return Q.id; }).join(',') !== before) ch.push('phases reordered');
+            var pre = W.phases.filter(function(Q){ return Q.id === 'pre'; }); W.phases = (WPH === W.phases ? [] : pre).concat(NEWL);
+            if (!W.phases.some(function(Q){ return Q.id === S.ph; })) S.ph = (NEWL[0] || {}).id;
+            if (ch.length) W.msgs.push({ id:nid(), at:new Date().toISOString(), from:'me', via:'Message', phase:(NEWL[0] || {}).id || '', text:'Workflow edited: ' + ch.join('; ') });
+            md.remove(); save(); mpToast(ch.length ? 'Workflow saved' : 'No changes'); return; }
+        });
+        return; }
       if (e.target.closest('[data-addph]')) { afModal('Add phase', [{ label:'Phase name', req:true }, { label:'Add after', options:['At the end'].concat(W.phases.map(function(x){ return x.name; })), value:'At the end' }], function(v){ var i = W.phases.findIndex(function(x){ return x.name === v[1]; }), N = { id:nid(), name:v[0], tasks:[] }; if (i < 0) W.phases.push(N); else W.phases.splice(i + 1, 0, N); S.ph = N.id; save(); }, { primary:'Add phase' }); return; }
       if (e.target.closest('[data-addsub]')) { afModal('Add sub-project', [{ label:'Sub-project name', req:true }], function(v){ W.info = W.info || {}; var L2 = String(W.info.subs || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); if (L2.map(function(x){ return x.toLowerCase(); }).indexOf(v[0].toLowerCase()) < 0) L2.push(v[0]); W.info.subs = L2.join(', '); save(); }, { primary:'Add' }); return; }
     };
@@ -15326,9 +15407,12 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       var head = q ? '<h4 class="a2-dhd">' + L.length + ' found for “' + esc(S.a2q.trim()) + '”</h4>' : (L.length ? '<h4 class="a2-dhd">' + (CO ? 'Documents in ' + esc(CO.n.name) : 'General documents (not in a folder)') + '</h4>' : '');
       var tbl = L.length ? '<div class="a2-tw"><table class="a2-t a2-dt"><thead><tr><th>No.</th><th>Document</th><th>Phase</th><th>Revision</th><th>Status</th><th>Issued</th><th>Approved by</th></tr></thead><tbody>' + L.map(function(d){ var r = dlast(d), P = W.phases.find(function(p){ return p.id === d.phase; }), ap = dappr(d), where = lPathTxt(W, d.loc); return '<tr class="a2-click" data-a2="dopen|' + d.id + '"><td><b>' + esc(d.no || '—') + '</b></td><td>' + esc(d.title) + '<small class="a2-sub">' + esc(d.folder) + (q ? ' · ' + esc(where || 'Not in a folder') : '') + (r.note ? ' · ' + esc(r.note) : '') + '</small></td><td>' + (P ? '<span class="pc-ph">' + esc(P.name) + '</span>' : '—') + '</td><td><b>' + r.r + '</b><small class="a2-sub">' + d.revs.length + ' version' + (d.revs.length > 1 ? 's' : '') + '</small></td><td>' + pill(r.status, DST[r.status]) + '</td><td>' + fd(r.issued) + '</td><td>' + (ap ? esc(ap.by || '—') + '<small class="a2-sub">' + ap.r + ' · ' + fd(ap.on) + '</small>' : '<span class="a2-mu">Not approved yet</span>') + '</td></tr>'; }).join('') + '</tbody></table></div>'
         : q ? empty('Nothing found for “' + esc(S.a2q.trim()) + '”.') : (cur || !kids.length ? empty('No documents in this folder yet. Click <b>Upload document</b> to add one.') : '');
-      var other = X.allDocs ? X.allDocs() : [];
+      // var other = X.allDocs ? X.allDocs() : [];
+      var other = (X.allDocs ? X.allDocs() : []).filter(function(q){ return !(q.f && q.f.doc); });   // XEPLR 2026-12-12: files uploaded through A.upload are already in their folder
       return '<div class="a2-docs">' + side + '<div class="a2-dm">' + card('Documents', '<span class="a2-ra"><label class="a2-srch sm">' + I('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>') + '<input data-a2q placeholder="Search documents" value="' + esc(S.a2q || '') + '"></label>' + disc + btn('dup', 'Upload document', IC2.up, 'pri') + '</span>', (q ? '' : crumbs) + fgrid + head + tbl)
-        + (other.length ? '<details class="a2-c a2-other"><summary><h3>Other files shared in tasks and discussion <i>' + other.length + '</i></h3></summary>' + other.map(function(o, i){ var P = W.phases.find(function(p){ return p.id === o.phase; }); return '<div class="a2-row"><span class="a2-ic">' + I('<path d="M6 3h9l4 4v14H6z"/>') + '</span><div class="a2-rb"><b>' + esc(o.f.name) + '</b><small>' + (P ? esc(P.name) + ' · ' : '') + (o.task ? esc(o.task) + ' · ' : '') + esc(o.from) + ' · ' + fd(o.at) + '</small></div>' + (o.f.data ? '<button class="a2-b sm" data-tpfv="' + X.freg(o.f) + '">Open</button>' : '') + '</div>'; }).join('') + '</details>' : '') + '</div></div>'; };
+        // 2026-12-12 (old line, the section started closed): + (other.length ? '<details class="a2-c a2-other"><summary><h3>Other files shared in tasks and discussion <i>' + other.length + '</i></h3></summary>' + other.map(function(o, i){ var P = W.phases.find(function(p){ return p.id === o.phase; }); return '<div class="a2-row"><span class="a2-ic">' + I('<path d="M6 3h9l4 4v14H6z"/>') + '</span><div class="a2-rb"><b>' + esc(o.f.name) + '</b><small>' + (P ? esc(P.name) + ' · ' : '') + (o.task ? esc(o.task) + ' · ' : '') + esc(o.from) + ' · ' + fd(o.at) + '</small></div>' + (o.f.data ? '<button class="a2-b sm" data-tpfv="' + X.freg(o.f) + '">Open</button>' : '') + '</div>'; }).join('') + '</details>' : '') + '</div></div>'; };
+        /* now: open by default; closing it is remembered until it is opened again */
+        + (other.length ? '<details class="a2-c a2-other"' + (sessionStorage.getItem('af-other-closed') === '1' ? '' : ' open') + '><summary><h3>Other files shared in tasks and discussion <i>' + other.length + '</i></h3></summary>' + other.map(function(o, i){ var P = W.phases.find(function(p){ return p.id === o.phase; }); return '<div class="a2-row"><span class="a2-ic">' + I('<path d="M6 3h9l4 4v14H6z"/>') + '</span><div class="a2-rb"><b>' + esc(o.f.name) + '</b><small>' + (P ? esc(P.name) + ' · ' : '') + (o.task ? esc(o.task) + ' · ' : '') + esc(o.from) + ' · ' + fd(o.at) + '</small></div>' + (o.f.data ? '<button class="a2-b sm" data-tpfv="' + X.freg(o.f) + '">Open</button>' : '') + '</div>'; }).join('') + '</details>' : '') + '</div></div>'; };
     function docPop(X, id){ var W = X.W, D = (W.docs2 || []).find(function(d){ return d.id === id; }); if (!D) return;
       var old = document.querySelector('.a2-dpop'); if (old) old.remove();
       var r = dlast(D), ap = dappr(D), P = W.phases.find(function(p){ return p.id === D.phase; }), lt = D.task ? taskById(X, D.task) : null, rfis = (W.issues || []).filter(function(x){ return x.doc === D.id; });
@@ -15442,6 +15526,60 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       if (!late.length) return '';
       return '<section class="pv2-c a2-rem"><div class="pv2-ch"><h3>' + I(IC2.bell) + 'Late tasks</h3><button class="pv2-lk" data-a2="escset">Tell lead after ' + esc0 + ' day' + (esc0 > 1 ? 's' : '') + '</button></div>' + late.slice(0, 5).map(function(x){ var t = x.o.t; return '<div class="a2-row"><div class="a2-rb"><b>' + esc(t.name) + '</b><small>' + esc(t.who || 'You') + ' · ' + x.d + ' day' + (x.d > 1 ? 's' : '') + ' late' + (t.remOn ? ' · reminded ' + fd(t.remOn) : '') + (t.escOn ? ' · lead told' : '') + '</small></div><button class="a2-b sm" data-a2="remind|' + x.o.P.id + '|' + t.id + '">' + I(IC2.bell) + 'Remind</button></div>'; }).join('') + '</section>'; };
 
+    // XEPLR 2026-12-12 (user): ONE upload, used everywhere files come in (Documents, phase files, discussion, task files).
+    // 1) Upload files or Upload a folder (skipped when the button already says which).
+    // 2) Files: which folder they go into (any folder, or + Create new folder).
+    //    Folder: as a new folder at the main level, inside any existing folder, or inside a new folder made now.
+    // 3) Every file is named from its folder (toilet-doc-1) and numbered (A-101) by the system and saved in Documents.
+    //    A folder upload keeps its subfolders; a subfolder with the same name as one already there is joined, not doubled.
+    // o: { kind:'files'|'folder', phase:<phase id>, task:<task name>, done:function(files, where, docs) } — with done, the caller
+    // records the message (the files go with it); without done, one history line is written here.
+    A.upload = function(X, o){ o = o || {}; var W = X.W, S = X.S;
+      var LO = lAll(W).map(function(q){ return { id:q.n.id, label:q.path.map(function(x){ return x.name; }).join(' › '), common:q.n.common }; });
+      var labOf = function(id){ var q = LO.find(function(q){ return q.id === id; }); return q ? q.label : 'Main level'; }, idOf = function(lab){ var q = LO.find(function(q){ return q.label === lab; }); return q ? q.id : ''; };
+      var c0 = lFind(W, S.a2loc) ? S.a2loc : ((LO.find(function(q){ return q.common; }) || LO[0] || {}).id || '');
+      var NEW = '+ Create new folder', MAIN = 'As a new folder (main level)', FO = folders(W).filter(function(x){ return x !== 'Issued' && x !== 'Archived'; });
+      var P2 = (o.phase && W.phases.find(function(p){ return p.id === o.phase; })) || X.cur || W.phases[0];
+      var newLoc = function(name, parentId){ var Pn = parentId && lFind(W, parentId), L = Pn ? (Pn.n.kids = Pn.n.kids || []) : (W.locs = W.locs || []);
+        var hit = L.find(function(x){ return String(x.name).trim().toLowerCase() === String(name).trim().toLowerCase(); }); if (hit) return hit.id;   // same name here: join it
+        var nn = { id:'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), name:name, kids:[] }; L.push(nn); return nn.id; };
+      var save = function(Fs, placeOf, where){ W.docs2 = W.docs2 || []; var made = [];
+        Fs.forEach(function(f){ var lid = placeOf(f), orig = String(f.name || ''), ext = dExt(orig), t = dAutoName(W, lid), ty = dGuessFolder(orig.replace(/[_.-]+/g, ' '), FO); f.orig = orig; f.name = t + ext;
+          var D = { id:nid('d'), title:t, no:dNextNo(W, ty, orig), folder:ty, phase:P2.id, loc:lid, revs:[{ r:'R0', file:f, at:new Date().toISOString(), note:'', status:'Draft', byUp:me().name || 'You' }], comments:[] };
+          if (o.task) D.task = o.task; f.doc = D.id; W.docs2.push(D); made.push(D); S.a2loc = lid; });
+        S.a2q = '';
+        if (o.done) o.done(Fs, where, made);
+        else { msg(X, P2, 'Uploaded ' + made.length + ' document' + (made.length > 1 ? 's' : '') + ' to ' + where + ': ' + made.map(function(D){ return D.title + ' (' + D.no + ')'; }).join(', ')); X.save(); }
+        mpToast(made.length + ' document' + (made.length > 1 ? 's' : '') + ' saved in ' + where); };
+      var step2 = function(kind){
+        var files = kind === 'files', opts = (files ? [] : [MAIN]).concat(LO.map(function(q){ return q.label; })).concat([NEW]);
+        afModal(files ? 'Upload files' : 'Upload a folder', [
+            { label:files ? 'Which folder should these files go into?' : 'Where should this folder go?', options:opts, value:files ? (LO.length ? labOf(c0) : NEW) : (lFind(W, S.a2loc) ? labOf(S.a2loc) : MAIN) },
+            { label:'New folder name', ph:'e.g. Basement, Toilet, Client drawings' },
+            { label:'Make it inside', options:['Main level'].concat(LO.map(function(q){ return q.label; })), value:'Main level' }],
+          function(v){
+            var isNew = v[0] === NEW, nf = String(v[1] || '').trim();
+            if (isNew && !nf) { var e2 = document.querySelector('.af-m #afm1'); if (e2) { e2.classList.add('bad'); e2.focus(); } mpToast('Write a name for the new folder'); return false; }
+            afPick({ folder:!files }, function(Fs){
+              Fs = (Fs || []).filter(function(f){ return f && f.name; }); if (!Fs.length) return;
+              var base = isNew ? newLoc(nf, v[2] === 'Main level' ? '' : idOf(v[2])) : (v[0] === MAIN ? '' : idOf(v[0]));
+              if (files) { if (!base && !LO.length) base = newLoc('General', ''); save(Fs, function(){ return base; }, lPathTxt(W, base) || 'Main level'); return; }
+              // a folder: its own name becomes a folder inside the chosen one, and its subfolders follow it
+              var made = {}, placeOf = function(f){ var parts = String(f.path || f.name).split('/'); parts.pop(); var pid = base, key = '';
+                parts.forEach(function(nm){ key += '/' + nm; if (!made[key]) made[key] = newLoc(nm, pid); pid = made[key]; }); return pid || base; };
+              var top = String(Fs[0].path || '').split('/')[0] || 'folder';
+              save(Fs, placeOf, (base ? lPathTxt(W, base) + ' › ' : '') + top);
+            });
+          },
+          { primary:files ? 'Choose files' : 'Choose folder', desc:(files ? 'Next, your computer asks which files to upload.' : 'Next, your computer asks which folder to upload. Its subfolders come with it.') + ' Each file is named and numbered by the system.' });
+        var M = [].slice.call(document.querySelectorAll('.af-m')).pop(), sel = M && M.querySelector('#afm0'), nIn = M && M.querySelector('#afm1'), nWrap = nIn && nIn.closest('.af-f'), pIn = M && M.querySelector('#afm2'), pWrap = pIn && pIn.closest('.af-f');
+        var upd = function(){ var on = sel.value === NEW; if (nWrap) nWrap.style.display = on ? '' : 'none'; if (pWrap) pWrap.style.display = on && LO.length ? '' : 'none'; };
+        if (sel) { sel.addEventListener('change', function(){ upd(); if (sel.value === NEW && nIn) nIn.focus(); }); upd(); }
+      };
+      if (o.kind) { step2(o.kind); return; }
+      var d0 = pop('Upload', '<div class="a2-upc"><button type="button" data-upk="files">' + I('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>') + '<b>Upload files</b><small>One or more files into a folder</small></button><button type="button" data-upk="folder">' + I('<path d="M3 6h6l2 2h10v11H3z"/>') + '<b>Upload a folder</b><small>A whole folder from your computer, with its subfolders</small></button></div>');
+      d0.addEventListener('click', function(e){ var b = e.target.closest('[data-upk]'); if (!b) return; d0.remove(); step2(b.dataset.upk); });
+    };
     // ------------------------------------------------------------------ one click handler for everything above
     A.click = function(e, X, b0){ var b = b0 || e.target.closest('[data-a2]'); if (!b) return false; var a = b.dataset.a2.split('|'), W = X.W, S = X.S, k = a[0];
       var findL = function(L, id){ return (L || []).find(function(x){ return x.id === id; }); };
@@ -15491,21 +15629,105 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
         // XEPLR (2026-12-11): upload by PLACE. The file first; then: where is it for (the place folder, the open one by default),
         // its type (discipline), phase, and an optional note. The system names it after the place (toilet-doc-1.pdf, then toilet-doc-2.pdf)
         // and keeps the name it was uploaded with; the drawing number is given too. Nothing is typed for either.
-        case 'dup': pickFile(function(f){
-            var LO = lAll(W).map(function(o){ return { id:o.n.id, label:o.path.map(function(x){ return x.name; }).join(' › '), common:o.n.common }; });
-            var labOf = function(id){ var o = LO.find(function(o){ return o.id === id; }); return o ? o.label : 'Not in a folder'; }, idOf = function(lab){ var o = LO.find(function(o){ return o.label === lab; }); return o ? o.id : ''; };
-            var c0 = lFind(W, S.a2loc) ? S.a2loc : ((LO.find(function(o){ return o.common; }) || LO[0] || {}).id || '');
-            var orig = String(f.name || ''), ext = dExt(orig), FO = folders(W).filter(function(x){ return x !== 'Issued' && x !== 'Archived'; });
-            var foTouched = !!(S.a2f && FO.indexOf(S.a2f) >= 0), fo0 = foTouched ? S.a2f : dGuessFolder(orig.replace(/[_.-]+/g, ' '), FO);
-            afModal('Upload document', [{ label:'Where is this for?', options:LO.map(function(o){ return o.label; }).concat(LO.length ? [] : ['Not in a folder']), value:labOf(c0) }, { label:'Type', options:FO, value:fo0, half:true }, { label:'Phase', options:phaseOpts(X), value:(X.cur || W.phases[0]).name, half:true }, { label:'What is this upload for?', opt:true, ph:'e.g. Tile layout for client approval' }],
-              function(v){ W.docs2 = W.docs2 || []; var lid = idOf(v[0]), P2 = phByName(X, v[2]) || W.phases[0], t = dAutoName(W, lid); f.orig = orig; f.name = t + ext;
-                var D = { id:nid('d'), title:t, no:dNextNo(W, v[1], (v[3] || '') + ' ' + orig), folder:v[1], phase:P2.id, loc:lid, revs:[{ r:'R0', file:f, at:new Date().toISOString(), note:v[3], status:'Draft', byUp:me().name || 'You' }], comments:[] };
-                W.docs2.push(D); S.a2loc = lid; S.a2q = ''; msg(X, P2, 'Uploaded ' + t + ' (' + D.no + ') to ' + labOf(lid) + ' R0'); refresh(); mpToast('Saved as ' + t + ' · ' + D.no); },
-              { primary:'Save document', desc:'Your file: <b>' + esc(orig) + '</b><br>Will be saved as <b class="a2-dnm">' + esc(dAutoName(W, c0) + ext) + '</b>, drawing number <b class="a2-dno">' + esc(dNextNo(W, fo0, orig)) + '</b><br><span style="color:#8a7f72">Both are given automatically.</span>' });
-            var M = [].slice.call(document.querySelectorAll('.af-m')).pop(), wSel = M && M.querySelector('#afm0'), fSel = M && M.querySelector('#afm1'), nIn = M && M.querySelector('#afm3'), outN = M && M.querySelector('.a2-dnm'), outD = M && M.querySelector('.a2-dno');
-            var upd = function(){ if (outN) outN.textContent = dAutoName(W, idOf(wSel.value)) + ext; if (outD) outD.textContent = dNextNo(W, fSel.value, (nIn.value || '') + ' ' + orig); };
-            if (wSel && fSel && nIn) { wSel.addEventListener('change', upd); fSel.addEventListener('change', function(){ foTouched = true; upd(); }); nIn.addEventListener('input', function(){ if (!foTouched) fSel.value = dGuessFolder(nIn.value + ' ' + orig.replace(/[_.-]+/g, ' '), FO); upd(); }); }
-          }); return true;
+        // (2026-12-12, before: the computer's file picker opened first and only one file could be chosen)
+        // case 'dup': pickFile(function(f){
+        // var LO = lAll(W).map(function(o){ return { id:o.n.id, label:o.path.map(function(x){ return x.name; }).join(' › '), common:o.n.common }; });
+        // var labOf = function(id){ var o = LO.find(function(o){ return o.id === id; }); return o ? o.label : 'Not in a folder'; }, idOf = function(lab){ var o = LO.find(function(o){ return o.label === lab; }); return o ? o.id : ''; };
+        // var c0 = lFind(W, S.a2loc) ? S.a2loc : ((LO.find(function(o){ return o.common; }) || LO[0] || {}).id || '');
+        // var orig = String(f.name || ''), ext = dExt(orig), FO = folders(W).filter(function(x){ return x !== 'Issued' && x !== 'Archived'; });
+        // var foTouched = !!(S.a2f && FO.indexOf(S.a2f) >= 0), fo0 = foTouched ? S.a2f : dGuessFolder(orig.replace(/[_.-]+/g, ' '), FO);
+        // afModal('Upload document', [{ label:'Where is this for?', options:LO.map(function(o){ return o.label; }).concat(LO.length ? [] : ['Not in a folder']), value:labOf(c0) }, { label:'Type', options:FO, value:fo0, half:true }, { label:'Phase', options:phaseOpts(X), value:(X.cur || W.phases[0]).name, half:true }, { label:'What is this upload for?', opt:true, ph:'e.g. Tile layout for client approval' }],
+        // function(v){ W.docs2 = W.docs2 || []; var lid = idOf(v[0]), P2 = phByName(X, v[2]) || W.phases[0], t = dAutoName(W, lid); f.orig = orig; f.name = t + ext;
+        // var D = { id:nid('d'), title:t, no:dNextNo(W, v[1], (v[3] || '') + ' ' + orig), folder:v[1], phase:P2.id, loc:lid, revs:[{ r:'R0', file:f, at:new Date().toISOString(), note:v[3], status:'Draft', byUp:me().name || 'You' }], comments:[] };
+        // W.docs2.push(D); S.a2loc = lid; S.a2q = ''; msg(X, P2, 'Uploaded ' + t + ' (' + D.no + ') to ' + labOf(lid) + ' R0'); refresh(); mpToast('Saved as ' + t + ' · ' + D.no); },
+        // { primary:'Save document', desc:'Your file: <b>' + esc(orig) + '</b><br>Will be saved as <b class="a2-dnm">' + esc(dAutoName(W, c0) + ext) + '</b>, drawing number <b class="a2-dno">' + esc(dNextNo(W, fo0, orig)) + '</b><br><span style="color:#8a7f72">Both are given automatically.</span>' });
+        // var M = [].slice.call(document.querySelectorAll('.af-m')).pop(), wSel = M && M.querySelector('#afm0'), fSel = M && M.querySelector('#afm1'), nIn = M && M.querySelector('#afm3'), outN = M && M.querySelector('.a2-dnm'), outD = M && M.querySelector('.a2-dno');
+        // var upd = function(){ if (outN) outN.textContent = dAutoName(W, idOf(wSel.value)) + ext; if (outD) outD.textContent = dNextNo(W, fSel.value, (nIn.value || '') + ' ' + orig); };
+        // if (wSel && fSel && nIn) { wSel.addEventListener('change', upd); fSel.addEventListener('change', function(){ foTouched = true; upd(); }); nIn.addEventListener('input', function(){ if (!foTouched) fSel.value = dGuessFolder(nIn.value + ' ' + orig.replace(/[_.-]+/g, ' '), FO); upd(); }); }
+        // }); return true;
+        // XEPLR 2026-12-12 (user): Upload document first asks WHAT (files or a whole folder) and WHERE (a folder of the project, or a new
+        // folder with its own name); then the computer's picker opens. Every file is named and numbered by the system as before.
+        // (2026-12-12, first version: one long form with Type, Phase and a note – the user wanted two simple steps)
+        // case 'dup': {
+        // var LO = lAll(W).map(function(o){ return { id:o.n.id, label:o.path.map(function(x){ return x.name; }).join(' › '), common:o.n.common }; });
+        // var labOf = function(id){ var o = LO.find(function(o){ return o.id === id; }); return o ? o.label : 'Not in a folder'; }, idOf = function(lab){ var o = LO.find(function(o){ return o.label === lab; }); return o ? o.id : ''; };
+        // var c0 = lFind(W, S.a2loc) ? S.a2loc : ((LO.find(function(o){ return o.common; }) || LO[0] || {}).id || '');
+        // var NEWF = '+ Make a new folder', AUTO = 'Find from the file name', FO = folders(W).filter(function(x){ return x !== 'Issued' && x !== 'Archived'; });
+        // var Cp = lFind(W, S.a2loc);
+        // afModal('Upload documents', [
+        // { label:'What do you want to upload?', options:['Files', 'A whole folder from my computer'], value:'Files' },
+        // { label:'Put it in', options:LO.map(function(o){ return o.label; }).concat([NEWF]), value:LO.length ? labOf(c0) : NEWF },
+        // { label:'New folder name', ph:Cp ? 'e.g. Toilet, Wardrobe (inside ' + Cp.n.name + ')' : 'e.g. Basement, Second floor' },
+        // { label:'Type', options:[AUTO].concat(FO), value:S.a2f && FO.indexOf(S.a2f) >= 0 ? S.a2f : AUTO, half:true },
+        // { label:'Phase', options:phaseOpts(X), value:(X.cur || W.phases[0]).name, half:true },
+        // { label:'What is this upload for?', opt:true, ph:'e.g. Tile layout for client approval' }],
+        // function(v){
+        // var mkNew = v[1] === NEWF, nf = String(v[2] || '').trim();
+        // if (mkNew && !nf) { var e2 = document.querySelector('.af-m #afm2'); if (e2) { e2.classList.add('bad'); e2.focus(); } mpToast('Write a name for the new folder'); return false; }
+        // var whole = /folder/.test(v[0]);
+        // afPick({ folder:whole }, function(Fs){
+        // Fs = (Fs || []).filter(function(f){ return f && f.name; }); if (!Fs.length) return;
+        // var lid = idOf(v[1]);
+        // if (mkNew) { var nn = { id:'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), name:nf, kids:[] }; var C2 = lFind(W, S.a2loc); if (C2) (C2.n.kids = C2.n.kids || []).push(nn); else (W.locs = W.locs || []).push(nn); lid = nn.id; }
+        // W.docs2 = W.docs2 || []; var P2 = phByName(X, v[4]) || W.phases[0], made = [];
+        // Fs.forEach(function(f){ var orig = String(f.name || ''), ext = dExt(orig), t = dAutoName(W, lid), ty = v[3] === AUTO ? dGuessFolder(orig.replace(/[_.-]+/g, ' '), FO) : v[3]; f.orig = orig; f.name = t + ext;
+        // var D = { id:nid('d'), title:t, no:dNextNo(W, ty, (v[5] || '') + ' ' + orig), folder:ty, phase:P2.id, loc:lid, revs:[{ r:'R0', file:f, at:new Date().toISOString(), note:v[5], status:'Draft', byUp:me().name || 'You' }], comments:[] };
+        // W.docs2.push(D); made.push(D); });
+        // S.a2loc = lid; S.a2q = '';
+        // msg(X, P2, 'Uploaded ' + made.length + ' document' + (made.length > 1 ? 's' : '') + ' to ' + labOf(lid) + (mkNew ? ' (new folder)' : '') + ': ' + made.map(function(D){ return D.title + ' (' + D.no + ')'; }).join(', '));
+        // refresh(); mpToast(made.length + ' document' + (made.length > 1 ? 's' : '') + ' saved in ' + labOf(lid));
+        // });
+        // },
+        // { primary:'Choose files', desc:'Next, your computer asks which ' + 'files to upload. Each one is named and numbered automatically.' });
+        // var M = [].slice.call(document.querySelectorAll('.af-m')).pop(), wSel = M && M.querySelector('#afm0'), pSel = M && M.querySelector('#afm1'), nIn = M && M.querySelector('#afm2'), okB = M && M.querySelector('[data-ok]');
+        // var nWrap = nIn && (nIn.closest('.f, .fld, div') || nIn.parentNode);
+        // var upd = function(){ if (nWrap) nWrap.style.display = pSel.value === NEWF ? '' : 'none'; if (okB) okB.textContent = /folder/.test(wSel.value) ? 'Choose folder' : 'Choose files'; };
+        // if (wSel && pSel) { wSel.addEventListener('change', upd); pSel.addEventListener('change', function(){ upd(); if (pSel.value === NEWF && nIn) nIn.focus(); }); upd(); }
+        // return true; }
+        // XEPLR 2026-12-12 (user): two simple steps. 1) Upload files or Upload a folder. 2) Files: which folder they go into;
+        // folder: which folder it goes inside (or the main level). Both lists end with "Other" = a new folder with its own name.
+        // Type and phase are filled in by the system (type from the file name, the current phase); every file is named and numbered as before.
+//         case 'dup': {
+//             var LO = lAll(W).map(function(o){ return { id:o.n.id, label:o.path.map(function(x){ return x.name; }).join(' › '), common:o.n.common }; });
+//             var labOf = function(id){ var o = LO.find(function(o){ return o.id === id; }); return o ? o.label : 'Main level'; }, idOf = function(lab){ var o = LO.find(function(o){ return o.label === lab; }); return o ? o.id : ''; };
+//             var c0 = lFind(W, S.a2loc) ? S.a2loc : ((LO.find(function(o){ return o.common; }) || LO[0] || {}).id || '');
+//             var OTHER = 'Other (make a new folder)', MAIN = 'Main level (not inside a folder)', FO = folders(W).filter(function(x){ return x !== 'Issued' && x !== 'Archived'; });
+//             var newLoc = function(name, parentId){ var nn = { id:'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), name:name, kids:[] }, Pn = parentId && lFind(W, parentId); if (Pn) (Pn.n.kids = Pn.n.kids || []).push(nn); else (W.locs = W.locs || []).push(nn); return nn.id; };
+//             var save = function(Fs, placeOf, where){ W.docs2 = W.docs2 || []; var P2 = X.cur || W.phases[0], made = [];
+//               Fs.forEach(function(f){ var lid = placeOf(f), orig = String(f.name || ''), ext = dExt(orig), t = dAutoName(W, lid), ty = dGuessFolder(orig.replace(/[_.-]+/g, ' '), FO); f.orig = orig; f.name = t + ext;
+//                 var D = { id:nid('d'), title:t, no:dNextNo(W, ty, orig), folder:ty, phase:P2.id, loc:lid, revs:[{ r:'R0', file:f, at:new Date().toISOString(), note:'', status:'Draft', byUp:me().name || 'You' }], comments:[] };
+//                 W.docs2.push(D); made.push(D); S.a2loc = lid; });
+//               S.a2q = ''; msg(X, P2, 'Uploaded ' + made.length + ' document' + (made.length > 1 ? 's' : '') + ' to ' + where + ': ' + made.map(function(D){ return D.title + ' (' + D.no + ')'; }).join(', '));
+//               refresh(); mpToast(made.length + ' document' + (made.length > 1 ? 's' : '') + ' saved in ' + where); };
+//             var step2 = function(kind){
+//               var files = kind === 'files', opts = (files ? [] : [MAIN]).concat(LO.map(function(o){ return o.label; })).concat([OTHER]);
+//               afModal(files ? 'Upload files' : 'Upload a folder', [
+//                   { label:files ? 'Which folder should these files go into?' : 'Put this folder inside which folder?', options:opts, value:files ? (LO.length ? labOf(c0) : OTHER) : (lFind(W, S.a2loc) ? labOf(S.a2loc) : MAIN) },
+//                   { label:'New folder name', ph:'e.g. Basement, Toilet, Client drawings' }],
+//                 function(v){
+//                   var other = v[0] === OTHER, nf = String(v[1] || '').trim();
+//                   if (other && !nf) { var e2 = document.querySelector('.af-m #afm1'); if (e2) { e2.classList.add('bad'); e2.focus(); } mpToast('Write a name for the new folder'); return false; }
+//                   afPick({ folder:!files }, function(Fs){
+//                     Fs = (Fs || []).filter(function(f){ return f && f.name; }); if (!Fs.length) return;
+//                     var base = other ? newLoc(nf, files ? '' : '') : (v[0] === MAIN ? '' : idOf(v[0]));
+//                     if (files) { save(Fs, function(){ return base; }, labOf(base)); return; }
+//                     // a folder: its own name becomes a folder inside the chosen one, and its subfolders follow it
+//                     var made = {}, placeOf = function(f){ var parts = String(f.path || f.name).split('/'); parts.pop(); var pid = base, key = '';
+//                       parts.forEach(function(nm){ key += '/' + nm; if (!made[key]) made[key] = newLoc(nm, pid); pid = made[key]; }); return pid || base; };
+//                     var top = String(Fs[0].path || '').split('/')[0] || 'folder';
+//                     save(Fs, placeOf, (base ? labOf(base) + ' › ' : '') + top);
+//                   });
+//                 },
+//                 { primary:files ? 'Choose files' : 'Choose folder', desc:files ? 'Next, your computer asks which files to upload.' : 'Next, your computer asks which folder to upload. Its subfolders come with it.' });
+//               var M = [].slice.call(document.querySelectorAll('.af-m')).pop(), sel = M && M.querySelector('#afm0'), nIn = M && M.querySelector('#afm1'), nWrap = nIn && nIn.closest('.af-f');
+//               var upd = function(){ if (nWrap) nWrap.style.display = sel.value === OTHER ? '' : 'none'; };
+//               if (sel) { sel.addEventListener('change', function(){ upd(); if (sel.value === OTHER && nIn) nIn.focus(); }); upd(); }
+//             };
+//             var d0 = pop('Upload', '<div class="a2-upc"><button type="button" data-upk="files">' + I('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>') + '<b>Upload files</b><small>One or more files into a folder</small></button><button type="button" data-upk="folder">' + I('<path d="M3 6h6l2 2h10v11H3z"/>') + '<b>Upload a folder</b><small>A whole folder from your computer, with its subfolders</small></button></div>');
+//             d0.addEventListener('click', function(e){ var b = e.target.closest('[data-upk]'); if (!b) return; d0.remove(); step2(b.dataset.upk); });
+//             return true; }
+        // XEPLR 2026-12-12 (user): the upload above now lives in A.upload, so the phase, discussion and task buttons use the same steps.
+        case 'dup': A.upload(X); return true;
         case 'dopen': docPop(X, a[1]); return true;
         case 'dview': { var Dv = findL(W.docs2, a[1]), rv = Dv.revs.find(function(x){ return x.r === a[2]; }); openFile(rv.file); return true; }
         // XEPLR (2026-12-11): a new revision of a place-named document is named too: toilet-doc-1-R1.pdf
@@ -15982,7 +16204,8 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
     if (AF2.preSync) AF2.preSync(X.W);   // Phase 0 ticks itself (2026-12-04)
     if (AF2.injectEnq) setTimeout(function(){ AF2.injectEnq(X); }, 0);
     // if (AF2.injectFollow) setTimeout(function(){ AF2.injectFollow(X); }, 0);   // the follow-up bar on the project page (2026-12-04)
-    if (AF2.injectFollow) setTimeout(function(){ AF2.injectFollow(X); if (AF2.phoneOrder) AF2.phoneOrder(X); }, 0);   // XEPLR 2026-12-11: + phone order of the top blocks
+    // if (AF2.injectFollow) setTimeout(function(){ AF2.injectFollow(X); if (AF2.phoneOrder) AF2.phoneOrder(X); }, 0);   // XEPLR 2026-12-11: + phone order of the top blocks
+    if (AF2.injectFollow) setTimeout(function(){ AF2.injectFollow(X); if (AF2.phoneOrder) AF2.phoneOrder(X); if (AF2.projMenu) AF2.projMenu(X); }, 0);   // XEPLR 2026-12-12: + the project menu
     var W = X.W; if (!W || !W.phases) return; W.msgs = W.msgs || [];
     var snap = W.tsnap || null, ns = {}, ch = false, now = new Date().toISOString(), nowT = Date.now();
     var mid = function(){ return 'm' + nowT.toString(36) + Math.random().toString(36).slice(2, 7); };
@@ -16376,6 +16599,276 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
   // project photos; on phone and tablet the overview cards and enquiry steps are one-line rows that open on a tap.
   // remember on a phone whether a phase was opened (a tap on the phase list or the workflow line); another tab closes it
   if (!AF2.phDetHook) { AF2.phDetHook = true; document.addEventListener('click', function(e){ var t = e.target; if (!t.closest) return; if (t.closest('.pv2-pl button, .pv2-steps button')) AF2.phDet = true; else if (t.closest('[data-tab], [data-top]')) AF2.phDet = false; }, true); }
+  // =====================================================================================
+  // XEPLR 2026-12-12: PROJECT MENU (user's plan, M1-M4). Inside a project one menu replaces the tabs
+  // (Enquiry / Work / Proposal / Communication / Activity), the Work tiles and the Enquiry stage list.
+  // Every item opens a screen that already exists; nothing is locked or numbered (decoupled); opening an item
+  // changes no data. Desktop: a menu on the left (xeplr's own menu is hidden by ArchFlowApp.jsx while a project is open).
+  // Tablet / phone: one row of tabs (phone: pills) + "More" with every item. The old tab rows stay in the code, hidden here.
+  // =====================================================================================
+  var PMI = {
+    home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', tasks:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    time:'<path d="M4 6h10M4 12h16M4 18h7"/>', cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    pres:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/>', quest:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>', scope:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    hand:'<path d="M3 12l4-4 4 3 3-3 7 6-4 4"/><path d="M8 15l2 2M11 14l2 2"/>', site:'<path d="M3 21h18M6 21V10l6-5 6 5v11"/><path d="M10 21v-5h4v5"/>',
+    folder:'<path d="M3 6h6l2 2h10v11H3z"/>', rfq:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', chat:'<path d="M4 5h16v11H8l-4 4z"/>', act:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', log:'<path d="M3 12h4l3-7 4 14 3-7h4"/>'
+  };
+  // [key, label, icon, top, work tab, enquiry stage, row filter]
+  AF2.PM = [
+    ['Project', [['overview', 'Overview', 'home', 'work', 'overview'], ['phases', 'Phases & Tasks', 'tasks', 'work', 'phases'], ['timeline', 'Timeline', 'time', 'work', 'timeline']]],
+    ['Client', [['meeting', 'Meetings', 'cal', 'enquiry', null, 0, 'meeting'], ['portfolio', 'Portfolio & PPT', 'pres', 'enquiry', null, 0, 'portfolio'], ['quest', 'Questionnaire', 'quest', 'enquiry', null, 0, 'quest'],
+      ['visit', 'Initial site visit', 'pin', 'enquiry', null, 1], ['brief', 'Client brief', 'list', 'enquiry', null, 2], ['proposal', 'Proposal', 'doc', 'proposal'], ['scope', 'Proposal scope', 'scope', 'work', 'scope'], ['agr', 'Agreement & Advance', 'hand', 'enquiry', null, 3]]],
+    ['Site & Work', [['site', 'Site visits & issues', 'site', 'work', 'site'], ['docs', 'Documents & Drawings', 'folder', 'work', 'docs'], ['rfq', 'RFQ & Vendors', 'rfq', 'work', 'rfq'], ['pay', 'Payments', 'pay', 'work', 'pay'], ['handover', 'Handover', 'key', 'work', 'handover']]],
+    ['Records', [['all', 'Communication', 'chat', 'all'], ['activity', 'Activity history', 'act', 'activity'], ['tasklog', 'Task history', 'log', 'work', 'activity']]]
+  ];
+  AF2.PM_MAIN = ['overview', 'phases', 'docs', 'pay', 'all'];   // the tabs shown in the row on tablet / phone; the rest are under More
+  AF2.PM_MAIN_DESK = ['overview', 'phases', 'timeline', 'docs', 'rfq', 'pay', 'all'];   // desktop has room for more
+  // 2026-12-12 (user): the left menu holds only the MAIN parts; the row on top shows only the sub-tabs of the part that is open
+  // AF2.PMG = [['enquiry', 'Enquiry', 'quest', ['meeting', 'portfolio', 'quest', 'visit', 'brief', 'proposal', 'scope', 'agr']],
+  //   ['work', 'Work', 'tasks', ['overview', 'phases', 'timeline', 'site', 'docs', 'rfq', 'pay', 'handover', 'tasklog']],
+  //   ['all', 'All communication', 'chat', ['all']], ['activity', 'Activity history', 'act', ['activity']]];
+  // 2026-12-12 (user: "like the deployed page"): the main parts are the project's five boxes, same names and order: Enquiry & pre-start, Work, Proposal, All communication, Activity
+  AF2.PMG = [['enquiry', 'Enquiry & pre-start', 'quest', ['meeting', 'portfolio', 'quest', 'visit', 'brief', 'agr']],
+    ['work', 'Work', 'tasks', ['overview', 'phases', 'timeline', 'scope', 'site', 'docs', 'rfq', 'pay', 'handover', 'tasklog']],
+    ['proposal', 'Proposal', 'doc', ['proposal']], ['all', 'All communication', 'chat', ['all']], ['activity', 'Activity', 'act', ['activity']]];
+  AF2.pmStat = function(W, S){ var o = {}; try { var d = document.createElement('div'); d.innerHTML = AF2.topNav ? AF2.topNav(W, S) : ''; [].forEach.call(d.querySelectorAll('.tb-top [data-top]'), function(b){ var em = b.querySelector('em'); o[b.dataset.top] = em ? [em.textContent, em.className.replace('tb-st', '').trim()] : null; }); } catch(e){} return o; };   // the status each box shows (Done, In progress, 3 records…)
+  AF2.pmGroupOf = function(key){ return AF2.PMG.find(function(g){ return g[3].indexOf(key) >= 0; }) || AF2.PMG[1]; };
+  AF2.pmGoGroup = function(id, gk){ var S = WK2[id], g = AF2.PMG.find(function(x){ return x[0] === gk; }); if (!S || !g) return; var last = (S.pmg || {})[gk]; AF2.pmGo(id, last && g[3].indexOf(last) >= 0 ? last : g[3][0]); };   // a part opens on the sub-tab used last
+  AF2.pmItems = function(){ var L = []; AF2.PM.forEach(function(g){ g[1].forEach(function(it){ L.push(it); }); }); return L; };
+  AF2.pmMatch = function(it, S){ return it[3] === S.top && (it[4] == null || it[4] === S.tab) && (it[5] == null || it[5] === (AF2.enSel == null ? 0 : AF2.enSel)); };
+  AF2.pmActive = function(S){ var L = AF2.pmItems(), a = S.pm && L.find(function(it){ return it[0] === S.pm; });
+    if (a && AF2.pmMatch(a, S)) return a;
+    return L.find(function(it){ return !it[6] && AF2.pmMatch(it, S); }) || L.find(function(it){ return it[3] === S.top; }) || L[0]; };
+  AF2.pmGo = function(id, key){ var it = AF2.pmItems().find(function(x){ return x[0] === key; }), S = WK2[id]; if (!it || !S) return;
+    S.pmg = S.pmg || {}; S.pmg[AF2.pmGroupOf(key)[0]] = key;   // remember the sub-tab of each part
+    S.pm = key; S.top = it[3]; if (it[4]) S.tab = it[4]; S.subv = ''; S.tp = ''; S.open = '';
+    if (it[5] != null) { AF2.enSel = it[5]; AF2.enOpen = true; }
+    try { sessionStorage.setItem('af-pm-' + id, key); } catch(e){}
+    drawWork2(current(), id); window.scrollTo(0, 0); };
+  AF2.pmIcon = function(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PMI[k] || PMI.doc) + '</svg>'; };
+  AF2.pmCss = function(){ if (document.getElementById('pm-css')) return; var st = document.createElement('style'); st.id = 'pm-css'; st.textContent = [
+    /* the old tab rows, the Work tiles and the Enquiry stage list are hidden; the screens stay */
+    'html.pm-on .pv2 > .tb-top,html.pm-on .pv2 .pv2-tabs.tb-sub,html.pm-on .ph-sw,html.pm-on .ph-en2 > .ph-en-l,html.pm-on .ph-en-back{display:none !important}',
+    'html.pm-on .ph-en2{display:block !important}html.pm-on .ph-en2 > .ph-el{display:block !important;width:auto !important}',
+    'html.pm-on .ph-en2[data-pmf] .ph-el-s:not(.ph-off) .en-subs li[data-act]:not(.pm-keep){display:none !important}',
+    /* desktop: the menu on the left */
+    '#pmn{display:none}',
+    '@media (min-width:1100px){html.pm-on body{padding-left:252px !important}html.pm-on #pmn{display:flex;flex-direction:column;position:fixed;z-index:300;left:0;top:0;bottom:0;width:252px;box-sizing:border-box;padding:16px 12px 14px;background:#2e2f24;color:#e9e6da;overflow-y:auto;scrollbar-width:thin}}',
+    '#pmn .pm-back{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:#cfcbbb;font-size:13px;text-decoration:none}#pmn .pm-back:hover{background:rgba(255,255,255,.07);color:#fff}',
+    '#pmn .pm-proj{display:flex;align-items:center;gap:10px;margin:8px 4px 14px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06)}',
+    '#pmn .pm-proj img,#pmn .pm-proj .pm-ph{flex:none;width:42px;height:42px;border-radius:9px;object-fit:cover;background:#45452a;display:grid;place-items:center;font-weight:700;color:#fff}',
+    '#pmn .pm-proj b{display:block;font-size:14.5px;font-weight:600;color:#fff;line-height:1.25}#pmn .pm-proj small{display:block;margin-top:2px;font-size:12px;color:#b9b5a4}',
+    '#pmn h6{margin:14px 10px 6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9d9984}',
+    '#pmn button{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;margin:1px 0;padding:0 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;color:#dedbcd;text-align:left;cursor:pointer}',
+    '#pmn button svg{flex:none;width:18px;height:18px;opacity:.85}#pmn button:hover{background:rgba(255,255,255,.07);color:#fff}',
+    '#pmn button.on{background:#efeadb;color:#2b2521;font-weight:600}#pmn button.on svg{opacity:1}',
+    /* tablet and phone: one row + More */
+    '.pmt{display:none}',
+    /* 2026-12-12 (user's pictures): the row of tabs shows on every device; desktop has the left menu as well */ '@media all{html.pm-on .pmt{display:flex;align-items:center;gap:4px;position:relative;margin:4px 0 14px;padding:0 0 0 6px;border-bottom:1px solid #e6dfd2}}',
+    '.pmt > button{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:14px;color:#6f655d;cursor:pointer;position:relative;white-space:nowrap}',
+    '.pmt > button svg{width:17px;height:17px}.pmt > button.on{color:#2b2521;font-weight:600}.pmt > button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:#45452a}',
+    /* (first version) '.pmt .pm-more{margin-left:auto;position:sticky !important;right:0;z-index:2;padding-left:26px !important;background:linear-gradient(90deg,rgba(243,239,232,0),#f3efe8 34%) !important}.pmt .pm-more i{font-style:normal;font-size:11px}', */
+    '.pmt-s{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cdc3b0 transparent;padding-bottom:4px}.pmt-s::-webkit-scrollbar{height:4px}.pmt-s::-webkit-scrollbar-track{background:transparent}.pmt-s::-webkit-scrollbar-thumb{background:#cdc3b0;border-radius:4px}.pmt-s > button{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:14px;color:#6f655d;cursor:pointer;position:relative;white-space:nowrap}.pmt-s > button svg{width:17px;height:17px}.pmt-s > button.on{color:#2b2521;font-weight:600}.pmt-s > button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#45452a}',
+    '.pmt .pm-more{flex:none;margin-left:4px}.pmt .pm-more i{font-style:normal;font-size:11px}',
+    '.pmt .pm-ar{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 2px;padding:0 0 2px;border:1px solid #e0d8c8;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(43,37,33,.12);font:inherit;font-size:22px;line-height:1;color:#45452a;cursor:pointer}.pmt .pm-ar:hover{background:#45452a;color:#fff;border-color:#45452a}.pmt .pm-ar.off{display:none}',
+    '.pmt-bd{position:fixed;inset:0;z-index:319;background:rgba(30,28,24,.42)}.pmt-sheet.pmt-full{left:0 !important;right:auto !important;top:0 !important;bottom:0 !important;width:min(86vw,320px) !important;max-height:none !important;border-radius:0 16px 16px 0 !important;padding:10px 10px 16px}.pmt-sheet .pm-shd{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}.pmt-sheet .pm-sx{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;font-size:24px;line-height:1;color:#4a423c;cursor:pointer;justify-content:center !important;padding:0 !important}.pmt-sheet .pm-sx:hover{background:#faf8f3}',
+    '.pmt-sheet .pm-sback{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:9px;color:#4a423c;font-size:14px;text-decoration:none}.pmt-sheet .pm-sback:hover{background:#faf8f3}.pmt-sheet .pm-stitle{margin:2px 10px 4px;font-family:var(--serif,Georgia),serif;font-size:19px;color:#2b2521}',
+    '.pmt-sheet{position:fixed;z-index:320;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:8px;background:#fff;border:1px solid #e6dfd2;border-radius:14px;box-shadow:0 12px 32px rgba(43,37,33,.16)}',
+    '.pmt-sheet h6{margin:10px 10px 4px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a7f72}',
+    '.pmt-sheet button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:15px;color:#2b2521;text-align:left;cursor:pointer}',
+    '.pmt-sheet button svg{width:18px;height:18px;color:#6f655d}.pmt-sheet button:hover{background:#faf8f3}.pmt-sheet button.on{background:#f1eedf;font-weight:600}',
+    /* 2026-12-12: the ☰ project menu on a phone has the same dark colours as the desktop menu */
+    '.pmt-sheet.pmt-full{background:#2e2f24 !important;border:0 !important;color:#e9e6da}.pmt-sheet.pmt-full h6{color:#9d9984}.pmt-sheet.pmt-full button{color:#dedbcd}.pmt-sheet.pmt-full button svg{color:#dedbcd;opacity:.85}.pmt-sheet.pmt-full button:hover{background:rgba(255,255,255,.07);color:#fff}.pmt-sheet.pmt-full button.on{background:#efeadb;color:#2b2521}.pmt-sheet.pmt-full button.on svg{color:#2b2521;opacity:1}.pmt-sheet.pmt-full .pm-sback{color:#cfcbbb}.pmt-sheet.pmt-full .pm-sback:hover{background:rgba(255,255,255,.07);color:#fff}.pmt-sheet.pmt-full .pm-stitle{color:#fff}.pmt-sheet.pmt-full .pm-sx{color:#e9e6da}.pmt-sheet.pmt-full .pm-sx:hover{background:rgba(255,255,255,.08)}',
+    /* 2026-12-12 (user: too wide, too much space): the phone menu is narrow and compact */
+    '.pmt-sheet.pmt-full{width:min(70vw,248px) !important;padding:6px 6px 12px !important}.pmt-sheet.pmt-full .pm-shd{margin:0}.pmt-sheet.pmt-full .pm-sback{min-height:36px;padding:0 8px;font-size:13px}.pmt-sheet.pmt-full .pm-sx{width:36px;height:36px;font-size:20px}.pmt-sheet.pmt-full .pm-stitle{margin:0 8px 2px;font-size:16px;line-height:1.25}.pmt-sheet.pmt-full h6{margin:8px 8px 2px;font-size:10px}.pmt-sheet.pmt-full button:not(.pm-sx){min-height:36px;gap:10px;padding:0 8px;font-size:14px;border-radius:8px}.pmt-sheet.pmt-full button svg{width:16px;height:16px}',
+    /* 2026-12-12: main parts as pills on tablet / phone (desktop has them in the left menu) */
+    '.pmm{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px 0 6px;padding:2px 0}.pmm::-webkit-scrollbar{display:none}.pmm > button{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border:1px solid #e6dfd2;border-radius:999px;background:#fff;font:inherit;font-size:14px;color:#4a423c;cursor:pointer;white-space:nowrap}.pmm > button svg{width:16px;height:16px}.pmm > button.on{background:#45452a;border-color:#45452a;color:#fff;font-weight:600}',
+    '@media (min-width:1100px){.pmm{display:none}}',
+    '#pmn button[data-pmgrp]{min-height:50px;padding:6px 10px}#pmn button[data-pmgrp] > span{display:flex;flex-direction:column;gap:2px}#pmn .pm-st{font-size:11.5px;font-weight:500;color:#b9b5a4}#pmn button.on .pm-st{color:#6f655d}#pmn .pm-st.ok{color:#a9c48a}#pmn button.on .pm-st.ok{color:#4f7a35}',
+    '@media (max-width:560px){html.pm-on .pmt{margin:2px 0 12px}}',
+    /* (before 2026-12-12 parts: the sub-tabs were pills on a phone; now the parts are pills and the sub-tabs stay underlined) */
+    '@media (max-width:0px){html.pm-on .pmt{border-bottom:0;padding:0;gap:0;margin:2px 0 12px}',
+    '.pmt-s{gap:6px}.pmt-s > button,.pmt > .pm-more{height:40px;padding:0 14px;border:1px solid #e6dfd2;border-radius:999px;background:#fff;font-size:14px}.pmt-s > button.on{background:#45452a;border-color:#45452a;color:#fff}.pmt-s > button.on::after{content:none}',
+    '.pmt .pm-more{margin-left:6px}.pmt-sheet{left:12px !important;right:12px !important;top:auto !important;bottom:12px;width:auto;max-height:75vh !important}}'
+  ].join('\n'); document.head.appendChild(st); };
+  // the full project menu as a list: under More (tablet / desktop) or from the bottom (phone); full = with Back to Projects (phone ☰)
+  AF2.pmSheet = function(W, groups, mo, full){
+    var open = document.querySelector('.pmt-sheet'); if (open) { open.remove(); [].forEach.call(document.querySelectorAll('.pmt-bd'), function(x){ x.remove(); }); if (mo) mo.setAttribute('aria-expanded', 'false'); return; }
+    var sh = document.createElement('div'); sh.className = 'pmt-sheet' + (full ? ' pmt-full' : ''); sh.setAttribute('role', 'menu');
+    // sh.innerHTML = (full ? '<a class="pm-sback" href="#/projects">&larr; Back to Projects</a><div class="pm-stitle">' + esc(W.name || '') + '</div>' : '') + groups; document.body.appendChild(sh);
+    sh.innerHTML = (full ? '<div class="pm-shd"><a class="pm-sback" href="#/projects">&larr; Back to Projects</a><button type="button" class="pm-sx" aria-label="Close the project menu">&times;</button></div><div class="pm-stitle">' + esc(W.name || '') + '</div>' : '') + groups;
+    var bd = null; if (full) { bd = document.createElement('div'); bd.className = 'pmt-bd'; document.body.appendChild(bd); bd.addEventListener('click', function(){ sh.remove(); bd.remove(); }); }   // the page is dimmed behind the menu; a tap on it closes the menu
+    document.body.appendChild(sh); var closeAll = function(){ sh.remove(); if (bd) bd.remove(); };
+    if (mo) { mo.setAttribute('aria-expanded', 'true'); var rr = mo.getBoundingClientRect(); sh.style.top = Math.round(rr.bottom + 6) + 'px'; sh.style.right = Math.max(12, Math.round(document.documentElement.clientWidth - rr.right)) + 'px'; sh.style.maxHeight = Math.max(240, Math.floor(window.innerHeight - rr.bottom - 18)) + 'px'; }
+    sh.addEventListener('click', function(ev){ if (ev.target.closest('.pm-sback') || ev.target.closest('.pm-sx')) { closeAll(); return; } var g2 = ev.target.closest('[data-pmgrp]'); if (g2) { ev.stopPropagation(); closeAll(); AF2.pmGoGroup(W.id, g2.dataset.pmgrp); return; } var b2 = ev.target.closest('[data-pmgo]'); if (!b2) return; ev.stopPropagation(); closeAll(); if (mo) mo.setAttribute('aria-expanded', 'false'); AF2.pmGo(W.id, b2.dataset.pmgo); });
+    setTimeout(function(){ document.addEventListener('click', function cl(ev){ if (!sh.isConnected) { document.removeEventListener('click', cl, true); return; } if (!sh.contains(ev.target) && !(mo && mo.contains(ev.target))) { closeAll(); if (mo) mo.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', cl, true); } }, true); }, 0);
+  };
+  // xeplr's ☰ inside a project opens the project menu (ArchFlowApp.jsx sends 'af-pm-open')
+  window.addEventListener('message', function(e){ if (!e.data || e.data.af !== 'pm-open') return; var id = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1], X = AF2.pmLastX; if (!id || !X || String(X.W.id) !== String(id)) return;
+    // var key = AF2.pmActive(X.S)[0], groups = AF2.PM.map(function(g){ return '<h6>' + esc(g[0]) + '</h6>' + g[1].map(function(it){ return '<button type="button" data-pmgo="' + it[0] + '" class="' + (it[0] === key ? 'on' : '') + '">' + AF2.pmIcon(it[2]) + '<span>' + esc(it[1]) + '</span></button>'; }).join(''); }).join('');
+    var gOn = AF2.pmGroupOf(AF2.pmActive(X.S)[0]), groups = '<h6>Project</h6>' + AF2.PMG.map(function(g){ return '<button type="button" data-pmgrp="' + g[0] + '" class="' + (g === gOn ? 'on' : '') + '">' + AF2.pmIcon(g[2]) + '<span>' + esc(g[1]) + '</span></button>'; }).join('');   // 2026-12-12: main parts only
+    AF2.pmSheet(X.W, groups, null, true); });
+  AF2.projMenu = function(X){
+    var m = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1], W = X && X.W, S = X && X.S;
+    var aside = document.getElementById('pmn');
+    if (!m || !W || !S || String(W.id) !== String(m) || !document.querySelector('.pv2')) { document.documentElement.classList.remove('pm-on'); if (aside) aside.remove(); return; }
+    AF2.pmCss(); document.documentElement.classList.add('pm-on'); AF2.pmLastX = X;
+    if (S.pm == null) { try { S.pm = sessionStorage.getItem('af-pm-' + W.id) || ''; } catch(e){ S.pm = ''; } } if (!S.pm) { S.pm = 'overview'; if (S.top !== 'work' || S.tab !== 'overview') { S.top = 'work'; S.tab = 'overview'; setTimeout(function(){ drawWork2(current(), W.id); }, 0); return; } }   // a project opens on Overview
+    var act = AF2.pmActive(S), key = act[0];
+    var btn = function(it){ return '<button type="button" data-pmgo="' + it[0] + '" class="' + (it[0] === key ? 'on' : '') + '"' + (it[0] === key ? ' aria-current="page"' : '') + '>' + AF2.pmIcon(it[2]) + '<span>' + esc(it[1]) + '</span></button>'; };
+    var groups = AF2.PM.map(function(g){ return '<h6>' + esc(g[0]) + '</h6>' + g[1].map(btn).join(''); }).join('');
+    var ph = (W.photos || [])[0], img = ph && ph.src ? '<img alt="" src="' + esc(ph.src) + '">' : '<span class="pm-ph">' + esc(String(W.name || '?').charAt(0).toUpperCase()) + '</span>';
+    var stt = W.status === 'Completed' ? 'Completed' : W.status === 'Not proceeding' ? 'Not going ahead' : (typeof isEnq === 'function' && isEnq(W)) ? 'Enquiry' : 'In progress';
+    if (!aside) { aside = document.createElement('nav'); aside.id = 'pmn'; aside.setAttribute('aria-label', 'Project menu'); document.body.appendChild(aside);
+      aside.addEventListener('click', function(e){ var id = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1]; if (!id) return; var g = e.target.closest('[data-pmgrp]'); if (g) { AF2.pmGoGroup(id, g.dataset.pmgrp); return; } var b = e.target.closest('[data-pmgo]'); if (b) AF2.pmGo(id, b.dataset.pmgo); }); }
+    // aside.innerHTML = '<a class="pm-back" href="#/projects">&larr; Back to Projects</a><div class="pm-proj">' + img + '<span><b>' + esc(W.name || '') + '</b><small>' + esc(stt) + '</small></span></div>' + groups;
+    var grp = AF2.pmGroupOf(key), PST = AF2.pmStat(W, S), mainBtn = function(g, withSt){ var st = withSt && PST[g[0]]; return '<button type="button" data-pmgrp="' + g[0] + '" class="' + (g === grp ? 'on' : '') + '"' + (g === grp ? ' aria-current="page"' : '') + '>' + AF2.pmIcon(g[2]) + '<span>' + esc(g[1]) + (st ? '<small class="pm-st ' + esc(st[1]) + '">' + esc(st[0]) + '</small>' : '') + '</span></button>'; }, mains2 = AF2.PMG.map(function(g){ return mainBtn(g); }).join('');
+    aside.innerHTML = '<a class="pm-back" href="#/projects">&larr; Back to Projects</a><div class="pm-proj">' + img + '<span><b>' + esc(W.name || '') + '</b><small>' + esc(stt) + '</small></span></div><h6>Project</h6>' + AF2.PMG.map(function(g){ return mainBtn(g, true); }).join('');   // 2026-12-12: main parts only
+    // tablet / phone row
+    var old = document.querySelector('.pv2 .pmw') || document.querySelector('.pv2 .pmt'); if (old) old.remove(); [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); });
+    var hd = document.querySelector('.pv2 > .pv2-hd') || document.querySelector('.pv2 > .ph-head'); if (!hd) return;
+    var L = AF2.pmItems(), mains = (window.matchMedia('(min-width:1100px)').matches ? AF2.PM_MAIN_DESK : AF2.PM_MAIN).map(function(k){ return L.find(function(it){ return it[0] === k; }); });
+    if (mains.indexOf(act) < 0) mains.push(act);   // the open item is always in the row, highlighted
+    var row = document.createElement('div'); row.className = 'pmt'; row.setAttribute('role', 'navigation'); row.setAttribute('aria-label', 'Project menu');
+    // (2026-12-12, first version: More sat on top of the row and could cover the open tab)
+    // row.innerHTML = mains.map(btn).join('') + '<button type="button" class="pm-more" aria-expanded="false">More <i>&#9662;</i></button>';
+    // hd.parentNode.insertBefore(row, hd.nextSibling); var onB = row.querySelector('button.on'), moB = row.querySelector('.pm-more'); if (onB && onB.offsetLeft + onB.offsetWidth > row.clientWidth - (moB ? moB.offsetWidth : 0)) row.scrollLeft = onB.offsetLeft - 8;   // the open item is always in view
+    // row.addEventListener('click', function(e){ var b = e.target.closest('[data-pmgo]'); if (b) { e.stopPropagation(); AF2.pmGo(W.id, b.dataset.pmgo); return; }
+    // var mo = e.target.closest('.pm-more'); if (!mo) return; e.stopPropagation(); var sh = row.querySelector('.pmt-sheet');
+    // if (sh) { sh.remove(); mo.setAttribute('aria-expanded', 'false'); return; }
+    // sh = document.createElement('div'); sh.className = 'pmt-sheet'; sh.innerHTML = groups; document.body.appendChild(sh); mo.setAttribute('aria-expanded', 'true'); var rr = row.getBoundingClientRect(); sh.style.top = Math.round(rr.bottom + 6) + 'px'; sh.style.right = Math.max(12, Math.round(document.documentElement.clientWidth - rr.right)) + 'px'; sh.style.maxHeight = Math.max(240, Math.floor(window.innerHeight - rr.bottom - 18)) + 'px'; sh.addEventListener('click', function(ev){ var b2 = ev.target.closest('[data-pmgo]'); if (!b2) return; ev.stopPropagation(); sh.remove(); AF2.pmGo(W.id, b2.dataset.pmgo); });
+    // setTimeout(function(){ document.addEventListener('click', function cl(ev){ if (!sh.contains(ev.target)) { sh.remove(); mo.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', cl, true); } }, true); }, 0); });
+    /* now: the tabs slide inside their own strip; More sits beside the strip, so it never covers a tab */
+    // row.innerHTML = '<div class="pmt-s">' + mains.map(btn).join('') + '</div><button type="button" class="pm-more" aria-expanded="false" aria-haspopup="true">More <i>&#9662;</i></button>';
+    /* 2026-12-12 (user): no More – every item is in the sliding row, with ‹ › arrows that show there are more tabs on that side */
+    // row.innerHTML = '<button type="button" class="pm-ar pm-al" aria-label="Previous tabs">&#8249;</button><div class="pmt-s">' + L.map(btn).join('') + '</div><button type="button" class="pm-ar pm-arr" aria-label="More tabs">&#8250;</button>';
+    // hd.parentNode.insertBefore(row, hd.nextSibling);
+    /* 2026-12-12 (user): the row holds only the sub-tabs of the open part (Enquiry or Work); tablet / phone (no left menu) also get the main parts as pills above it */
+    var subs = grp[3].map(function(k){ return L.find(function(it){ return it[0] === k; }); }).filter(Boolean), wrap = document.createElement('div'); wrap.className = 'pmw';
+    if (!window.matchMedia('(min-width:1100px)').matches) wrap.innerHTML = '<div class="pmm" role="navigation" aria-label="Project parts">' + mains2 + '</div>';
+    row.innerHTML = '<button type="button" class="pm-ar pm-al" aria-label="Previous tabs">&#8249;</button><div class="pmt-s">' + subs.map(btn).join('') + '</div><button type="button" class="pm-ar pm-arr" aria-label="More tabs">&#8250;</button>';
+    if (subs.length > 1) wrap.appendChild(row);
+    if (!wrap.children.length) return;
+    hd.parentNode.insertBefore(wrap, hd.nextSibling);
+    wrap.addEventListener('click', function(e){ var g = e.target.closest('[data-pmgrp]'); if (g) { e.stopPropagation(); AF2.pmGoGroup(W.id, g.dataset.pmgrp); } });
+    var mm = wrap.querySelector('.pmm .on'); if (mm) mm.scrollIntoView({ block:'nearest', inline:'nearest' });
+    if (subs.length < 2) return;
+    // var strip = row.querySelector('.pmt-s'), onB = strip.querySelector('button.on'); if (onB) { var sr0 = strip.getBoundingClientRect(), ob = onB.getBoundingClientRect(); if (ob.right > sr0.right - 4 || ob.left < sr0.left) strip.scrollLeft += ob.left - sr0.left - 8; }   // the open item is always in view
+    var strip = row.querySelector('.pmt-s'), showOn = function(){ var onB = strip.querySelector('button.on'); if (!onB) return; var sr0 = strip.getBoundingClientRect(), ob = onB.getBoundingClientRect(); if (ob.right > sr0.right - 4 || ob.left < sr0.left) strip.scrollLeft += ob.left - sr0.left - 8; }; showOn(); requestAnimationFrame(showOn); setTimeout(showOn, 350);   // the open item is always in full view, also after fonts and pictures load
+    var arL = row.querySelector('.pm-al'), arR = row.querySelector('.pm-arr'), arUpd = function(){ var mx = strip.scrollWidth - strip.clientWidth; arL.classList.toggle('off', strip.scrollLeft <= 2); arR.classList.toggle('off', strip.scrollLeft >= mx - 2); };
+    strip.addEventListener('scroll', arUpd, { passive:true }); window.addEventListener('resize', arUpd); arUpd(); requestAnimationFrame(arUpd); setTimeout(arUpd, 400);
+    arL.addEventListener('click', function(e){ e.stopPropagation(); strip.scrollBy({ left:-Math.round(strip.clientWidth * 0.7), behavior:'smooth' }); });
+    arR.addEventListener('click', function(e){ e.stopPropagation(); strip.scrollBy({ left:Math.round(strip.clientWidth * 0.7), behavior:'smooth' }); });
+    row.addEventListener('click', function(e){ var b = e.target.closest('[data-pmgo]'); if (b) { e.stopPropagation(); AF2.pmGo(W.id, b.dataset.pmgo); return; }
+      var mo = e.target.closest('.pm-more'); if (!mo) return; e.stopPropagation(); AF2.pmSheet(W, groups, mo, !window.matchMedia('(min-width:1100px)').matches); });   // no left menu: the list also has Back to Projects
+    // Enquiry items that are one task of a stage (Meetings, Portfolio & PPT, Questionnaire) show only that task's row
+    var en = document.querySelector('.ph-en2'); if (en) { if (act[6] && S.pm === key) { en.setAttribute('data-pmf', act[6]); [].forEach.call(en.querySelectorAll('.ph-el-s:not(.ph-off) .en-subs li[data-act]'), function(li){ li.classList.toggle('pm-keep', li.dataset.act === act[6]); }); } else en.removeAttribute('data-pmf'); }
+  };
+  // 2026-12-12 (user, pictures of the live site): the project pages stay EXACTLY as they are (Enquiry with its Stages & Tasks list, Work with its row of tiles,
+  // Proposal, Communication, Activity). The left menu holds the same five boxes with the same icons and names; a click opens that box's page as it is.
+  // Desktop: the menu on the left takes the place of the row of boxes. Tablet / phone: no left menu, the row of boxes stays, the ☰ lists the same five.
+  // (The menu above, with every item and its own sub-tab row, is kept but no longer used.)
+  AF2.projMenuV1 = AF2.projMenu;
+  AF2.pm2Css = function(){ if (document.getElementById('pm2-css')) return; var st = document.createElement('style'); st.id = 'pm2-css'; st.textContent = [
+    '#pmn2{display:none}',
+    /* (2026-12-12 full check: from 1100px the 252px menu squeezed the Enquiry rows on small laptop windows; the left menu now starts at 1280px) */
+    '@media (min-width:1280px){html.pm2-on body{padding-left:252px !important}html.pm2-on .pv2 .tb-top{display:none !important}html.pm2-on #pmn2{display:flex;flex-direction:column;position:fixed;z-index:300;left:0;top:0;bottom:0;width:252px;box-sizing:border-box;padding:16px 12px 14px;background:#2e2f24;color:#e9e6da;overflow-y:auto;scrollbar-width:thin}}',
+    '#pmn2 .pm-back{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:#cfcbbb;font-size:13px;text-decoration:none}#pmn2 .pm-back:hover{background:rgba(255,255,255,.07);color:#fff}',
+    '#pmn2 .pm-proj{display:flex;align-items:center;gap:10px;margin:8px 4px 14px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06)}',
+    '#pmn2 .pm-proj img,#pmn2 .pm-proj .pm-ph{flex:none;width:42px;height:42px;border-radius:9px;object-fit:cover;background:#45452a;display:grid;place-items:center;font-weight:700;color:#fff}',
+    '#pmn2 .pm-proj b{display:block;font-size:14.5px;font-weight:600;color:#fff;line-height:1.25}#pmn2 .pm-proj small{display:block;margin-top:2px;font-size:12px;color:#b9b5a4}',
+    '#pmn2 h6{margin:14px 10px 6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9d9984}',
+    '#pmn2 button,.pmt-sheet.pm2 button{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;margin:1px 0;padding:0 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:14.5px;color:#dedbcd;text-align:left;cursor:pointer}',
+    '#pmn2 button svg,.pmt-sheet.pm2 button svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}',
+    '#pmn2 button:hover{background:rgba(255,255,255,.07);color:#fff}#pmn2 button.on{background:#efeadb;color:#2b2521;font-weight:600}',
+    /* 2026-12-12 (full check): laptop widths with the left menu leave less room, so the Enquiry task rows use the two-line layout (name and status on top, buttons under) instead of squeezing the name */
+    '@media (min-width:1280px) and (max-width:1599px){html.in-xeplr.pm2-on .ph-el .en-subs.ph-ac li{grid-template-columns:auto 28px auto minmax(0,1fr) auto !important;grid-template-areas:"ck ic nm nm st" ". . say say say" ". . b v ." !important;min-height:0 !important;row-gap:6px !important}}',
+    /* sub-tabs of the open box, under it */
+    /* 2026-12-12: headings + always-open lists */
+    '#pmn2 .pm3-h,.pmt-sheet.pm2 .pm3-h{display:block;width:100%;min-height:0 !important;margin:16px 0 4px !important;padding:2px 10px !important;border:0;background:none !important;font:inherit;font-size:10.5px !important;font-weight:700 !important;letter-spacing:.08em;text-transform:uppercase;color:#9d9984 !important;text-align:left;cursor:pointer}',
+    '#pmn2 .pm3-h:hover,.pmt-sheet.pm2 .pm3-h:hover{color:#fff !important}#pmn2 .pm3-h.cur,.pmt-sheet.pm2 .pm3-h.cur{color:#e5dcc0 !important}.pm3-hs{cursor:default !important}',
+    '#pmn2 .pm3-i,.pmt-sheet.pm2 .pm3-i{min-height:36px !important;font-size:14px !important;gap:11px !important}#pmn2 .pm3-i svg,.pmt-sheet.pm2 .pm3-i svg{width:17px !important;height:17px !important}',
+    '#pmn2 .pm3-h,.pmt-sheet.pm2 .pm3-h{line-height:18px !important;height:auto !important;flex:none !important;overflow:visible !important;margin-bottom:6px !important}#pmn2{gap:0}#pmn2 > *{flex-shrink:0}',
+    '.pmt-sheet.pm2.pmt-full .pm3-i{min-height:34px !important}.pmt-sheet.pm2.pmt-full .pm3-h{margin:12px 0 2px !important}',
+    '.pm2-sub{margin:2px 0 8px 20px;padding-left:10px;border-left:1px solid rgba(255,255,255,.14)}#pmn2 .pm2-sub button,.pmt-sheet.pm2 .pm2-sub button{min-height:34px;font-size:13.5px;gap:9px;color:#cfcbbb;font-weight:400}',
+    '.pm2-sub button i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}.pm2-sub button svg{width:16px !important;height:16px !important}',
+    '#pmn2 .pm2-sub button.on,.pmt-sheet.pm2 .pm2-sub button.on{background:rgba(255,255,255,.1) !important;color:#fff !important;font-weight:600}.pm2-sub button.on i{opacity:1;background:#e5dcc0}'
+  ].join('\n'); document.head.appendChild(st); };
+  // (first try: '.pv2 > .tb-top' – the row sits inside .ph-sw)
+  AF2.pm2Items = function(){ return [].map.call(document.querySelectorAll('.pv2 .tb-top [data-top]'), function(b){ var sv = b.querySelector('svg'), lb = b.querySelector('b'); return { top:b.dataset.top, on:b.classList.contains('on'), icon:sv ? sv.innerHTML : '', label:(lb ? lb.textContent : b.textContent).trim() }; }); };
+  // the sub-tabs of the open box, read from the page itself: Work's row (data-tab) or Enquiry's Stages & Tasks (data-ensel)
+  AF2.pm2Subs = function(){ var o = [];
+    [].forEach.call(document.querySelectorAll('.pv2 .tb-sub [data-tab]'), function(b){ var sv = b.querySelector('svg'); o.push({ attr:'data-pm2tab', val:b.dataset.tab, on:b.classList.contains('on'), icon:sv ? sv.innerHTML : '', label:b.textContent.trim() }); });
+    if (!o.length) [].forEach.call(document.querySelectorAll('.pv2 .ph-en-l [data-ensel]'), function(b){ var lb = b.querySelector('b'); o.push({ attr:'data-pm2en', val:b.dataset.ensel, on:b.classList.contains('on'), icon:'', label:(lb ? lb.textContent : b.textContent).trim() }); });
+    return o; };
+  AF2.pm2Btns = function(L, subs){ return L.map(function(it){ return '<button type="button" data-top="' + esc(it.top) + '" class="' + (it.on ? 'on' : '') + '"' + (it.on ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + it.icon + '</svg><span>' + esc(it.label) + '</span></button>'
+    + (it.on && subs && subs.length ? '<div class="pm2-sub">' + subs.map(function(x){ return '<button type="button" ' + x.attr + '="' + esc(x.val) + '" class="' + (x.on ? 'on' : '') + '">' + (x.icon ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + x.icon + '</svg>' : '<i></i>') + '<span>' + esc(x.label) + '</span></button>'; }).join('') + '</div>' : ''); }).join(''); };
+  // a sub-tab in the menu presses the same sub-tab on the page, so it opens exactly as it does there
+  AF2.pm2Press = function(e){ var b = e.target.closest('[data-pm2tab],[data-pm2en]'); if (!b) return false; e.stopPropagation(); e.preventDefault(); [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); });
+    var t = b.hasAttribute('data-pm2tab') ? document.querySelector('.pv2 .tb-sub [data-tab="' + b.getAttribute('data-pm2tab') + '"]') : document.querySelector('.pv2 .ph-en-l [data-ensel="' + b.getAttribute('data-pm2en') + '"]'); if (t) t.click(); return true; };
+  // document.addEventListener('click', function(e){ if (e.target.closest && (e.target.closest('#pmn2') || e.target.closest('.pmt-sheet.pm2'))) AF2.pm2Press(e); }, true);
+  document.addEventListener('click', function(e){ if (e.target.closest && (e.target.closest('#pmn2') || e.target.closest('.pmt-sheet.pm2'))) (AF2.pm3Press || AF2.pm2Press)(e); }, true);
+
+  // 2026-12-12 (user, 2nd picture): every box's sub-tabs are ALWAYS listed in the menu, under the box's name as a heading; nothing folds away when another box opens.
+  // Work's sub-tabs and Enquiry's stages are remembered from the page the first time they are drawn (names as the page has them); until then the usual ones are shown.
+  AF2.pm3C = {};
+  AF2.pm3Def = { work:[['overview', 'Overview', 'home'], ['phases', 'Phases & Tasks', 'tasks'], ['timeline', 'Timeline', 'time'], ['docs', 'Documents', 'doc'], ['site', 'Site', 'site'], ['rfq', 'RFQ', 'rfq'], ['pay', 'Payments', 'pay'], ['comm', 'Discussion', 'chat'], ['activity', 'Activity', 'act'], ['scope', 'Proposal Scope', 'scope'], ['handover', 'Handover', 'key']],
+    enquiry:[['0', 'First meeting', 'cal'], ['1', 'Initial site visit', 'pin'], ['2', 'Client brief', 'list'], ['3', 'Project won', 'hand']] };
+  AF2.pm3List = function(W, L){ var id = String(W.id), C = AF2.pm3C[id] = AF2.pm3C[id] || {}, open = (L.find(function(it){ return it.on; }) || {}).top;
+    var seen = AF2.pm2Subs(); if (open && seen.length) C[open] = seen;   // what the page shows now
+    var subsOf = function(top){ var D = AF2.pm3Def[top]; if (!D) return [];
+      if (C[top]) return C[top].map(function(x, i){ var d = D.find(function(q){ return q[0] === x.val; }) || D[i] || []; return { attr:x.attr, val:x.val, label:x.label, icon:x.icon || PMI[d[2]] || '', on:top === open && x.on }; });
+      return D.map(function(d){ return { attr:top === 'work' ? 'data-pm2tab' : 'data-pm2en', val:d[0], label:d[1], icon:PMI[d[2]] || '', on:false }; }); };
+    var item = function(it){ return '<button type="button" data-top="' + esc(it.top) + '" class="pm3-i' + (it.on ? ' on' : '') + '"' + (it.on ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + it.icon + '</svg><span>' + esc(it.label) + '</span></button>'; };
+    var sub = function(top){ return function(x){ return '<button type="button" ' + x.attr + '="' + esc(x.val) + '" data-pm3top="' + top + '" class="pm3-i' + (x.on ? ' on' : '') + '"' + (x.on ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + x.icon + '</svg><span>' + esc(x.label) + '</span></button>'; }; };
+    var html = '', rest = [];
+    L.forEach(function(it){ var S2 = subsOf(it.top);
+      if (S2.length) html += '<button type="button" data-top="' + esc(it.top) + '" class="pm3-h' + (it.on ? ' cur' : '') + '">' + esc(it.label) + '</button>' + S2.map(sub(it.top)).join('');
+      else rest.push(it); });
+    if (rest.length) html += '<div class="pm3-h pm3-hs">Proposal &amp; records</div>' + rest.map(item).join('');
+    return html; };
+  // the menu is drawn again after a stage is chosen (choosing a stage does not redraw the whole page)
+  AF2.pm3Again = function(){ setTimeout(function(){ if (AF2.pm2X) AF2.projMenu(AF2.pm2X); }, 60); };
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.pv2 .ph-en-l [data-ensel]') && document.documentElement.classList.contains('pm2-on')) AF2.pm3Again(); }, true);
+  // a sub-tab of a box that is not open: open the box first, then press the sub-tab on the page
+  AF2.pm3Press = function(e){ var b = e.target.closest('[data-pm2tab],[data-pm2en]'); if (!b) return false; e.stopPropagation(); e.preventDefault(); [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); });
+    var tab = b.getAttribute('data-pm2tab'), en = b.getAttribute('data-pm2en'), sel = tab != null ? '.pv2 .tb-sub [data-tab="' + tab + '"]' : '.pv2 .ph-en-l [data-ensel="' + en + '"]', t = document.querySelector(sel);
+    if (t) { t.click(); AF2.pm3Again(); return true; }
+    AF2.pm3Pend = sel; var tb = document.querySelector('.pv2 .tb-top [data-top="' + b.getAttribute('data-pm3top') + '"]'); if (tb) tb.click(); return true; };
+  AF2.projMenu = function(X){
+    var m = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1], W = X && X.W, aside = document.getElementById('pmn2');
+    [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); });
+    var L = m && W && String(W.id) === String(m) ? AF2.pm2Items() : [];
+    if (!L.length) { document.documentElement.classList.remove('pm2-on'); if (aside) aside.remove(); return; }
+    AF2.pm2Css(); document.documentElement.classList.add('pm2-on'); AF2.pm2W = W; AF2.pm2X = X;
+    var ph = (W.photos || [])[0], img = ph && ph.src ? '<img alt="" src="' + esc(ph.src) + '">' : '<span class="pm-ph">' + esc(String(W.name || '?').charAt(0).toUpperCase()) + '</span>';
+    var stt = W.status === 'Completed' ? 'Completed' : W.status === 'Not proceeding' ? 'Not going ahead' : (typeof isEnq === 'function' && isEnq(W)) ? 'Enquiry' : 'In progress';
+    if (!aside) { aside = document.createElement('nav'); aside.id = 'pmn2'; aside.setAttribute('aria-label', 'Project menu'); document.body.appendChild(aside); }
+    aside.innerHTML = '<a class="pm-back" href="#/projects">&larr; Back to Projects</a><div class="pm-proj">' + img + '<span><b>' + esc(W.name || '') + '</b><small>' + esc(stt) + '</small></span></div>' + AF2.pm3List(W, L);   // 2026-12-12: every sub-tab always listed (was: <h6>Project</h6> + AF2.pm2Btns(L, AF2.pm2Subs()))
+    if (AF2.pm3Pend) { var pq = AF2.pm3Pend; AF2.pm3Pend = null; var pt = document.querySelector(pq); if (pt) setTimeout(function(){ pt.click(); AF2.pm3Again(); }, 0); }
+  };
+  window.addEventListener('message', function(e){ if (!e.data || e.data.af !== 'pm-open' || !document.documentElement.classList.contains('pm2-on')) return; var W = AF2.pm2W, L = AF2.pm2Items(); if (!W || !L.length) return;
+    AF2.pmCss(); AF2.pm2Css(); AF2.pmSheet(W, AF2.pm3List(W, L), null, true); var sh = document.querySelector('.pmt-sheet'); if (sh) sh.classList.add('pm2'); });   // (was: pm2Btns)
+  // 2026-12-12 (user): on a phone the menu reaches the very top of the screen. The page asks xeplr's page to let the frame cover the whole screen
+  // while the menu is open, and moves its own content down by the same amount so nothing jumps; all back to normal when the menu closes.
+  AF2.pmFull = false;
+  window.addEventListener('message', function(e){ if (e.origin !== location.origin || !e.data) return;
+    if (e.data.af === 'pm-open' && document.documentElement.classList.contains('pm2-on') && document.querySelector('.pmt-sheet.pm2') && window.parent !== window) { AF2.pmFull = true; window.parent.postMessage({ af:'pm-full', on:true }, location.origin); }
+    if (e.data.af === 'pm-full-top' && AF2.pmFull) { var de = document.documentElement; de.style.paddingTop = (e.data.top || 0) + 'px'; de.style.paddingLeft = (e.data.left || 0) + 'px'; } });
+  new MutationObserver(function(){ if (AF2.pmFull && !document.querySelector('.pmt-sheet')) { AF2.pmFull = false; var de = document.documentElement; de.style.paddingTop = ''; de.style.paddingLeft = ''; if (window.parent !== window) window.parent.postMessage({ af:'pm-full', on:false }, location.origin); } }).observe(document.body, { childList:true });
+  window.addEventListener('hashchange', function(){ if (!/^#\/project\//.test(location.hash)) { document.documentElement.classList.remove('pm2-on'); var a = document.getElementById('pmn2'); if (a) a.remove(); [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); }); } });
+  // 2026-12-12 (user: "by default anything should not be hidden"): every fold-out section (<details>) starts open; closing one by hand is remembered for this visit
+  (function(){ var key = function(d){ var sm = d.querySelector('summary'); return 'af-dc-' + ((d.className || '') + '|' + (sm ? sm.textContent : '')).replace(/\d+/g, '').replace(/\s+/g, ' ').trim().slice(0, 90); };
+    var one = function(d){ if (d.hasAttribute('data-afo')) return; d.setAttribute('data-afo', '1'); var c = null; try { c = sessionStorage.getItem(key(d)); } catch(e){} if (c !== '1' && !d.open) d.open = true; };
+    var scan = function(n){ if (n.tagName === 'DETAILS') one(n); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll('details'), one); };
+    scan(document.documentElement);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes, function(n){ if (n.nodeType === 1) scan(n); }); }); }).observe(document.documentElement, { childList:true, subtree:true });
+    document.addEventListener('toggle', function(e){ var d = e.target; if (!d || d.tagName !== 'DETAILS' || !d.hasAttribute('data-afo')) return; try { sessionStorage.setItem(key(d), d.open ? '0' : '1'); } catch(x){} }, true); })();
+  document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.classList && d.classList.contains('a2-other')) { try { sessionStorage.setItem('af-other-closed', d.open ? '0' : '1'); } catch(x){} } }, true);   // 2026-12-12: remember if "Other files shared" was closed
+  window.addEventListener('hashchange', function(){ if (!/^#\/project\//.test(location.hash)) { document.documentElement.classList.remove('pm-on'); var a = document.getElementById('pmn'); if (a) a.remove(); [].forEach.call(document.querySelectorAll('.pmt-sheet, .pmt-bd'), function(x){ x.remove(); }); } });
   AF2.phoneOrder = function(X){ var hd = document.querySelector('.pv2 > .pv2-hd'), top = document.querySelector('.pv2 > .tb-top'); if (!hd) return;
     if (hd.getAttribute('data-ph-done')) return; hd.setAttribute('data-ph-done', '1');   // once per drawn page (a quick second call made doubles, 2026-12-11)
     var phone = window.matchMedia('(max-width:760px)').matches, small = window.matchMedia('(max-width:1100px)').matches;
@@ -16505,7 +16998,9 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
     var OPEN = AF2.phOpen = AF2.phOpen || {};
     // var fold = … if (OPEN[key]) …   (all rows started closed)
     var DEFOPEN = { 'c:hierarchy':1 };   // Project Hierarchy starts open; once closed by hand it stays closed (user, 2026-12-11)
-    var fold = function(el, head, key){ el.classList.add('ph-col'); if (OPEN[key] || (OPEN[key] === undefined && DEFOPEN[key])) el.classList.add('ph-open');
+    // var fold = function(el, head, key){ el.classList.add('ph-col'); if (OPEN[key] || (OPEN[key] === undefined && DEFOPEN[key])) el.classList.add('ph-open');
+    // 2026-12-12 (user): nothing starts hidden; a row folds only when the person closes it, and stays closed after that
+    var fold = function(el, head, key){ el.classList.add('ph-col'); if (OPEN[key] !== false) el.classList.add('ph-open');
       head.addEventListener('click', function(e){ if (e.target.closest('button,a,input,select,label,textarea')) return; var o = el.classList.toggle('ph-open'); OPEN[key] = o; }); };
     if (small) document.querySelectorAll('.pv3-g section.pv2-c').forEach(function(c){ var h = c.querySelector('.pv2-ch'); if (h) fold(c, h, 'c:' + (h.querySelector('h3') || h).textContent.trim()); });   // desktop shows the overview cards open (desktop reference)
     // phone: Phases & Tasks first shows only the list of phases; tapping a phase opens its tasks and details, "All phases" goes back (user, 2026-12-11)

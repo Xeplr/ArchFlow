@@ -497,3 +497,25 @@ a.app-btn { display: inline-block; text-decoration: none; line-height: normal; }
 .xeplr-nav-drawer .xeplr-nav-drawer-link.is-current .xeplr-nav-drawer-icon { background: transparent; }
 .xeplr-nav-drawer .xeplr-nav-drawer-search input { background: #ffffff; color: #2b2521; border-color: #e3ddd2; }
 */
+
+/* XEPLR 2026-12-12: inside a project (ArchFlowApp.jsx sets af-in-project) the project menu takes the place of xeplr's menu on a computer.
+   Tablet and phone keep xeplr's menu; the project page shows its own row of tabs there. */
+@media (min-width: 1101px) {
+  html.af-in-project .xeplr-nav-drawer, html.af-in-project .xeplr-nav-drawer-backdrop { display: none !important; }
+  html.af-in-project .app { padding-left: 0 !important; }
+}
+/* Tablet, inside a project: xeplr's menu stays, and the page moves aside for it (open 240px, folded 48px) instead of hiding under it. */
+/* (first version, replaced the same day: on a tablet inside a project xeplr's menu is now hidden too)
+@media (min-width: 641px) and (max-width: 1100px) {
+  html.af-in-project .app { padding-left: var(--xeplr-nav-offset, var(--app-rail-width)); }
+}
+*/
+@media (min-width: 641px) {
+  html.af-in-project .xeplr-nav-drawer, html.af-in-project .xeplr-nav-drawer-backdrop { display: none !important; }
+  html.af-in-project .app { padding-left: 0 !important; }
+}
+/* XEPLR 2026-12-12 (full check: on tablet / computer, outside a project, xeplr's open menu (240px) covered the page's left part).
+   The page moves aside by the menu's own width: open 240px, folded 48px. */
+@media (min-width: 641px) {
+  html:not(.af-in-project) .app { padding-left: var(--xeplr-nav-offset, var(--app-rail-width, 48px)); transition: padding-left .15s; }
+}
