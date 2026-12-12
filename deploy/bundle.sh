@@ -103,6 +103,13 @@ list.forEach(function(rel) {
 console.log("  " + n + " api files");
 ' "$STAGE"
 
+# Packages the app installs from a local file (vendor/, e.g. @xeplr/ui-factory before its release on npm):
+# api/package-lock.json points at ../vendor/<file>.tgz, so npm ci on the server needs them next to api/ (2026-12-12).
+if [ -d vendor ] && [ -n "$(ls -A vendor 2>/dev/null)" ]; then
+  mkdir -p "$STAGE/vendor" && cp -R vendor/. "$STAGE/vendor/"
+  echo "  vendor: $(ls vendor | tr '\n' ' ')"
+fi
+
 # Nothing secret and nothing machine-made, even if .gitignore was changed.
 leaks="$(cd "$STAGE/api" && find . \( -name node_modules -o -path ./data -o -path ./logs -o -name SETUP_CODE -o -name FIRST_LOGIN -o \( -name '*.env' ! -name '*.env.example' \) \) -print | head -5)"
 [ -z "$leaks" ] || die "these must never go to a server in a bundle — check api/.gitignore: $leaks"

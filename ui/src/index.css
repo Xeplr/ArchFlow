@@ -427,7 +427,12 @@ a.app-btn { display: inline-block; text-decoration: none; line-height: normal; }
    (width:1px + min-width:100% stops iPhone Safari from widening an iframe to its content). */
 .archflow-frame { overflow: clip; }   /* clip, not hidden: nothing can scroll it sideways, not even scrollIntoView */
 .archflow-frame iframe { display: block; width: 1px; min-width: 100%; height: 100%; border: 0; background: #f3efe8; }
-.main:has(> .archflow-frame) { overflow-x: clip; }
+/* .main:has(> .archflow-frame) { overflow-x: clip; }   (before the page sat inside a xeplr screen) */
+.main:has(.archflow-frame) { overflow-x: clip; }
+/* the ArchFlow page inside its xeplr screen (2026-12-12): the screen adds no box, margin or padding of its own */
+.xeplr-factory-screen:has(.archflow-frame) { margin: 0; padding: 0; max-width: none; border: 0; background: none; box-shadow: none; }
+.xeplr-factory-screen:has(.archflow-frame) .xeplr-factory-page { margin: 0; padding: 0; }
+.xeplr-factory-screen:has(.archflow-frame) .xeplr-factory-node { margin: 0 !important; padding: 0; }
 @media (max-width: 640px) {
   .archflow-frame { margin: -16px -12px; height: calc(100vh - var(--xeplr-nav-bar-height, 52px)); }
 }

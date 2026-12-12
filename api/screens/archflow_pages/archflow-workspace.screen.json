@@ -1,0 +1,26 @@
+{
+  "kind": "xeplr-screen",
+  "version": 1,
+  "id": "archflow_workspace",
+  "name": "Clients",
+  "units": "fraction",
+  "aspect": 0.6,
+  "width": 800,
+  "nodes": [
+    {
+      "id": "page",
+      "type": "component",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.6,
+      "z": 0,
+      "props": {
+        "name": "archflow",
+        "params": {
+          "page": "workspace"
+        }
+      }
+    }
+  ]
+}

@@ -8669,6 +8669,33 @@ html.in-xeplr .tp2-pkl button svg{width:15px;height:15px;flex:none;color:#45452a
   html.in-xeplr .pv2-pd > aside.tdp .tdp-hd .tp2-nav button{width:28px !important;height:28px !important}
   html.in-xeplr .pv2-pd > aside.tdp .tdp-hd h3{font-size:21px !important}
 }
+/* project ID in the header (2026-12-12) */
+html.in-xeplr .ph-pid{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;color:#8a7f72}
+html.in-xeplr .ph-pid b{font-weight:600;color:#6f655d;letter-spacing:.02em}
+html.in-xeplr .ph-pid button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid #e3dccd;border-radius:6px;background:#fff;color:#6f655d;cursor:pointer}
+html.in-xeplr .ph-pid button:hover{border-color:#b9b58e}
+html.in-xeplr .ph-pid button svg{width:13px;height:13px}
+@media (max-width:760px){ html.in-xeplr .pv3-hd .ph-pid{display:none} }
+/* no copy icon by the project ID (user, 2026-12-12: "i don't want the copy icon") */
+html.in-xeplr .ph-pid button{display:none !important}
+/* the tick in front of each phase task on desktop and tablet too (2026-12-12) */
+@media (min-width:761px){
+  html.in-xeplr .pd-tasks .ph-tck{display:table-cell !important;width:44px;padding:0 0 0 14px !important;vertical-align:middle;text-align:left}
+  html.in-xeplr .pd-tasks .ph-ckb{display:grid;place-items:center;width:20px;height:20px;padding:0;border:1.5px solid #c9c1b1;border-radius:5px;background:#fff;color:#fff;cursor:pointer}
+  html.in-xeplr .pd-tasks .ph-ckb:hover{border-color:#4b4d2c}
+  html.in-xeplr .pd-tasks .ph-ckb.on{background:#4b4d2c;border-color:#4b4d2c}
+  html.in-xeplr .pd-tasks .ph-ckb svg{width:13px;height:13px;stroke-width:2.6}
+}
+@media (min-width:761px){
+  html.in-xeplr .pd-tasks th.ph-tck,html.in-xeplr .pd-tasks td.ph-tck{width:30px !important;min-width:30px;padding:0 0 0 12px !important}
+  html.in-xeplr .pd-tasks tr.tdp-row > td.ph-tck + td,html.in-xeplr .pd-tasks thead th.ph-tck + th{padding-left:10px !important}
+  html.in-xeplr .pd-tasks table.tc-t{table-layout:auto;width:100%}
+}
+@media (min-width:761px){ html.in-xeplr .pd-tasks .tc-t td.tw-w{min-width:180px !important;max-width:260px !important} }
+/* Portfolio & PPT category menu on a phone: opens from the button's LEFT edge and stays on the screen (2026-12-12; it ran off the left side) */
+@media (max-width:760px){
+  html.in-xeplr .pp2-catm{left:0 !important;right:auto !important;width:min(270px, calc(100vw - 32px)) !important;max-height:70vh;overflow:auto}
+}
 /* desktop: the same page, the rows sit in two columns */
 @media (min-width:761px){
   html.in-xeplr .pv3-hd .pv2-tt h1{font-size:28px !important}
@@ -11055,6 +11082,8 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
       clSave(function(pr){
         pr.clients = pr.clients.filter(function(c){ return String(c.id) !== b.dataset.cldel; });
         pr.engagements = pr.engagements.filter(function(e){ return String(e.clientId) !== b.dataset.cldel; });
+        // 2026-12-12: the client's proposals go too (before, a deleted client's proposal stayed, pointing at nobody)
+        if (pr.proposals) pr.proposals = pr.proposals.filter(function(p){ return String(p.clientId) !== b.dataset.cldel; });
         var gone = {}, more = true;
         (pr.works || []).forEach(function(w){ if (String(w.clientId) === b.dataset.cldel) gone[String(w.id)] = 1; });
         while (more) { more = false; (pr.works || []).forEach(function(w){ if (w.parentId != null && gone[String(w.parentId)] && !gone[String(w.id)]) { gone[String(w.id)] = 1; more = true; } }); }
@@ -13882,8 +13911,11 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
           W.info.subs = String(W.info.subs || '').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x && x !== o4; }).join(', '); W.phases.forEach(function(Q){ Q.tasks.forEach(function(t){ if (t.sub === o4) t.sub = ''; }); }); if (S.hn === k4) S.hn = ''; save(); return; }
         var dn4 = locNode(k4); if (!dn4) return; if (dn4.n.common) { mpToast('“Whole house / Common” stays — it holds work for the whole house.'); return; }
         var ids4 = locIds(k4), used5 = 0, WH = (W.locs.find(function(x){ return x.common; }) || {}).id || ''; W.phases.forEach(function(Q){ Q.tasks.forEach(function(t){ if (t.loc && ids4[t.loc]) used5++; }); });
-        if (!confirm('Remove “' + dn4.n.name + '”' + ((dn4.n.kids || []).length ? ' and everything inside it' : '') + '?' + (used5 ? '\n' + used5 + ' task(s) will move to Whole house / Common.' : ''))) return;
-        W.phases.forEach(function(Q){ Q.tasks.forEach(function(t){ if (t.loc && ids4[t.loc]) t.loc = WH; }); }); dn4.list.splice(dn4.list.indexOf(dn4.n), 1); if (ids4[S.hn]) S.hn = ''; save(); return; }
+        // if (!confirm(… used5 task(s) will move …)) return;   W.phases… t.loc = WH;   (before 2026-12-12: only TASKS moved - drawings and issues kept pointing at the removed space)
+        var KEEP4 = ['docs2', 'issues', 'visits'], used6 = 0; KEEP4.forEach(function(k){ (W[k] || []).forEach(function(x){ if (x && x.loc && ids4[x.loc]) used6++; }); });
+        if (!confirm('Remove “' + dn4.n.name + '”' + ((dn4.n.kids || []).length ? ' and everything inside it' : '') + '?' + (used5 || used6 ? '\n' + [used5 ? used5 + ' task(s)' : '', used6 ? used6 + ' drawing(s) / issue(s)' : ''].filter(Boolean).join(' and ') + ' will move to Whole house / Common.' : ''))) return;
+        W.phases.forEach(function(Q){ Q.tasks.forEach(function(t){ if (t.loc && ids4[t.loc]) t.loc = WH; }); });
+        KEEP4.forEach(function(k){ (W[k] || []).forEach(function(x){ if (x && x.loc && ids4[x.loc]) x.loc = WH; }); }); dn4.list.splice(dn4.list.indexOf(dn4.n), 1); if (ids4[S.hn]) S.hn = ''; save(); return; }
       if (e.target.closest('[data-psadd]')) { var opts = ['Sub-project (e.g. Guest House, Landscape)', 'Floor'].concat(locOpts().map(function(o){ return 'Room / space inside: ' + o.label; }));
         afModal('Add to project structure', [{ label:'Name', req:true }, { label:'What is it?', options:opts, value:opts[0] }], function(v){ var nm = v[0].trim(), kind = v[1];
           if (/^Sub-project/.test(kind)) { W.info = W.info || {}; var L2 = String(W.info.subs || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); if (L2.indexOf(nm) < 0) L2.push(nm); W.info.subs = L2.join(', '); }
@@ -16501,12 +16533,20 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
     // phone: the project's facts as a tidy labelled list inside the header card (user, 2026-12-11: 'card type … in a systematic way'); same facts as the lines above, from data-ph
     var hdP = document.querySelector('.pv2 .pv3-hd'); if (hdP && !hdP.querySelector('.ph-hinfo')) { var DP = {}; try { DP = JSON.parse(hdP.getAttribute('data-ph') || '{}'); } catch (e) {}
       var RWS = [['Type', [DP.kind, DP.type, DP.nature].filter(Boolean).join(' · '), '<path d="M4 11l8-6 8 6v9H4z"/>'], ['Location', DP.loc, '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'], ['Client', DP.client, '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'], ['Phone', DP.phone, '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>']].filter(function(r){ return r[1]; });
+      // the project's own ID, visible (user, 2026-12-12: 'id atleast hume bhi to dekhna chahiye') - phone: a row here; wider: next to the name
+      if (X && X.W && X.W.id) RWS.push(['Project ID', String(X.W.id), '<path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/>']);
       if (RWS.length) { var hi = document.createElement('dl'); hi.className = 'ph-hinfo'; hi.innerHTML = RWS.map(function(r){ return '<dt>' + svgI(r[2]) + r[0] + '</dt><dd>' + (r[0] === 'Phone' ? '<a href="tel:' + esc(String(r[1]).replace(/\s/g, '')) + '">' + esc(r[1]) + '</a>' : esc(r[1])) + '</dd>'; }).join(''); var ht = hdP.querySelector('.pv2-ht'); (ht || hdP).appendChild(hi); } }
     // phone: a tick in front of each phase task (user's phone picture, 2026-12-11) - the app's own 'mark done' (data-tdone), shown on phone only
+    // desktop / tablet too now (user, 2026-12-12: 'can you fix it'): the table's header gets an empty cell for the tick column
+    document.querySelectorAll('.pd-tasks table').forEach(function(tb){ var hr = tb.querySelector('thead tr'); if (hr && !hr.querySelector('.ph-tck')) hr.insertAdjacentHTML('afterbegin', '<th class="ph-tck" aria-label="Done"></th>'); });
     document.querySelectorAll('.pd-tasks tr.tdp-row[data-tp]').forEach(function(tr){ if (tr.querySelector('.ph-tck')) return; var ok = !!tr.querySelector('.pv2-pill.ok'); tr.classList.toggle('ph-done', ok);
       tr.insertAdjacentHTML('afterbegin', '<td class="ph-tck"><button type="button" class="ph-ckb' + (ok ? ' on' : '') + '" data-tdone="' + esc(tr.dataset.tp) + '" title="' + (ok ? 'Mark not done' : 'Mark done') + '">' + (ok ? svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>') : '') + '</button></td>');
       if (phone && !tr.querySelector('.ph-meta')) { var tds = [].slice.call(tr.children).slice(3), mt = document.createElement('td'); mt.className = 'ph-meta'; tds.forEach(function(td){ var sp = document.createElement('span'); sp.className = 'ph-mi'; [].slice.call(td.childNodes).forEach(function(n){ sp.appendChild(n); }); if ((sp.textContent.trim() && !sp.querySelector('.tb-none') && !/^[\u2014\u2013-]+$/.test(sp.textContent.trim())) || sp.querySelector('svg,.pv2-av,.pv2-pill')) mt.appendChild(sp); td.classList.add('ph-emp'); }); tr.appendChild(mt); }   // phone: person · status · comments in one self-sizing line
     });
+    // project ID next to the name (desktop / tablet), with a copy button (2026-12-12)
+    var hdI = document.querySelector('.pv2 .pv3-hd'); if (hdI && X && X.W && X.W.id && !hdI.querySelector('.ph-pid')) { var pid = String(X.W.id), tt = hdI.querySelector('.pv2-ht');
+      if (tt) { tt.insertAdjacentHTML('beforeend', '<p class="ph-pid">Project ID <b>' + esc(pid) + '</b><button type="button" title="Copy the project ID" aria-label="Copy the project ID">' + svgI('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>') + '</button></p>');
+        tt.querySelector('.ph-pid button').onclick = function(){ try { navigator.clipboard.writeText(pid); mpToast('Project ID copied'); } catch (e) {} }; } }
     // task page, right side as ONE column (user, 2026-12-11: the page did not look good): the details box and Activity stacked together, no gap between them (moved, not copied)
     if (tdp && pdw && !tdp.querySelector('.tp2-side')) { var bd2 = tdp.querySelector('.tdp-bd'), fx2 = bd2 && bd2.querySelector(':scope > .tp2-facts'), ls2 = bd2 && bd2.querySelector(':scope > .tp2-last');
       if (bd2 && (fx2 || ls2)) { var sd2 = document.createElement('div'); sd2.className = 'tp2-side'; if (fx2) sd2.appendChild(fx2); if (ls2) sd2.appendChild(ls2); bd2.appendChild(sd2); tdp.classList.add('tp2-has-side'); } }
@@ -17947,6 +17987,22 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
   // as they are (status, sub-tasks, comments, files); its messages follow; the empty phase is removed. Nothing is deleted.
   // Runs once per project (flag ssMoved).
   // =====================================================================================
+  // ONE-TIME REPAIR (2026-12-12, the relationship check): (a) projects already moved above kept drawings / RFQs / payments /
+  // issues / visits pointing at the removed phase - they go to Enquiry & pre-start like its tasks did; (b) a proposal whose
+  // client was deleted (it stayed behind) is removed. Runs once (flag relFix1212).
+  AF2.relFixOnce = function(){
+    try {
+      var u = current(); if (!u || !u.email || (u.profile || {}).relFix1212) return;
+      glSaveProf(function(pr){
+        (pr.works || []).forEach(function(W){ var ids = {}; (W.phases || []).forEach(function(P){ ids[P.id] = 1; }); if (!ids.pre) return;
+          ['docs2', 'rfqs', 'pays', 'issues', 'visits'].forEach(function(k){ (W[k] || []).forEach(function(x){ if (x && x.phase && !ids[x.phase]) x.phase = 'pre'; }); });
+          (W.msgs || []).forEach(function(m){ if (m.phase && !ids[m.phase]) m.phase = 'pre'; }); });
+        var cl = {}; (pr.clients || []).forEach(function(c){ cl[String(c.id)] = 1; });
+        if (pr.proposals) pr.proposals = pr.proposals.filter(function(p){ return !p.clientId || cl[String(p.clientId)]; });
+        pr.relFix1212 = true;
+      });
+    } catch (e) {}
+  };
   (function(){
     AF2.ssMoveOnce = function(){
       try {
@@ -17963,13 +18019,15 @@ html.in-xeplr,html.in-xeplr body{overflow-x:clip;max-width:100%}   /* clip, not 
             if (!pre) { pre = AF2.prePhase(); pre.tasks.forEach(function(t){ t.done = true; t.prog = 100; t.notNeeded = true; }); W.phases.unshift(pre); }
             (W1.tasks || []).forEach(function(t){ pre.tasks.push(t); });
             (W.msgs || []).forEach(function(m){ if (m.phase === W1.id) m.phase = 'pre'; });
+            // 2026-12-12: everything else of that phase follows too (it stayed behind before: drawings, RFQs, payments… pointed at a phase that was gone)
+            ['docs2', 'rfqs', 'pays', 'issues', 'visits'].forEach(function(k){ (W[k] || []).forEach(function(x){ if (x && x.phase === W1.id) x.phase = 'pre'; }); });
             W.phases = W.phases.filter(function(P){ return P !== W1; });
           });
         });
       } catch (e) {}
     };
     var mo2 = AF2.moOnce;
-    AF2.moOnce = function(){ if (mo2) mo2(); setTimeout(function(){ AF2.ssMoveOnce(); var m = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1]; if (m && typeof drawWork2 === 'function') drawWork2(current(), m); }, 200); };
+    AF2.moOnce = function(){ if (mo2) mo2(); setTimeout(function(){ AF2.ssMoveOnce(); if (AF2.relFixOnce) AF2.relFixOnce(); var m = (location.hash.match(/^#\/project\/([^/?]+)/) || [])[1]; if (m && typeof drawWork2 === 'function') drawWork2(current(), m); }, 200); };
   })();
 
 
